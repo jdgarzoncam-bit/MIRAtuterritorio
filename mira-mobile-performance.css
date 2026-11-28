@@ -18,44 +18,40 @@
     transition: opacity .12s linear, background-color .12s linear !important;
   }
 }
-.mobile-ops-back {
-  width: 46px !important;
-  height: 46px !important;
-  min-width: 46px !important;
-  min-height: 46px !important;
-  display: grid !important;
-  place-items: center !important;
-  padding: 0 !important;
-  border-radius: 15px !important;
-}
-.mobile-ops-back > span {
-  display: block;
-  font-size: 1.55rem;
-  line-height: 1;
-}
-.mobile-ops-back .sr-only {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0,0,0,0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
+/* Botón «Módulos»: solo se muestra con .is-visible (style.css). Esta hoja ya no fuerza display/tamaño
+   porque anulaba el display:none original y dejaba dos botones «Módulos» superpuestos en la portada. */
 @media (max-width: 600px) {
-  .mobile-ops-back {
-    top: max(10px, env(safe-area-inset-top, 0px)) !important;
-    left: 12px !important;
-    z-index: 6500 !important;
-    background: rgba(8,27,49,.92) !important;
+  .mobile-ops-back.is-visible {
+    background: rgba(8,27,49,.94) !important;
     border: 1px solid rgba(116,198,246,.38) !important;
     color: #d9f2ff !important;
-    box-shadow: 0 8px 24px rgba(0,0,0,.25) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    backdrop-filter: blur(12px) !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,.28) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
+
+  /* Carrusel del Centro de Operaciones: solo transform/opacity se animan.
+     Antes cada una de las 7 tarjetas apiladas aplicaba backdrop-filter: blur(30px) (+ blur(10px) en el icono)
+     y una sombra de 55px sobre tres luces blur(150px): el desenfoque se recalculaba en cada fotograma. */
+  #mobileOpsCarousel { transition: none !important; }
+  .mobile-ops-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 10px 24px rgba(0,0,0,.34) !important;
+    contain: layout paint;
+  }
+  .mobile-ops-card.is-active {
+    filter: none !important;
+    box-shadow: 0 14px 30px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16) !important;
+  }
+  /* Sin backdrop-filter las tarjetas necesitan una base opaca: si no, el texto de la tarjeta de atrás se transparenta. */
+  #mobileOperationsHome .mobile-ops-card[class*="tone-"] { background-color: #0a1328 !important; }
+  .mobile-ops-card-icon {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* Las luces decorativas (blur 150px) quedan ocultas detrás del Centro de Operaciones: no aportan y cuestan GPU. */
+  body.pmu-neomorphic .ambient-glow { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   #mainSidebar .neo-tactile-sidebar > .mira-module-flyout,
@@ -68,4 +64,9 @@
     scroll-behavior: auto !important;
     will-change: auto !important;
   }
+}
+
+/* Pantallas pequeñas: el pulso infinito de las tarjetas de estadísticas repintaba sus bordes sin parar. */
+@media (max-width: 900px) {
+  .activity-stat-card { animation: none !important; }
 }

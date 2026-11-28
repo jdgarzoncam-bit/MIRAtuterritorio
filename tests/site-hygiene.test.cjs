@@ -45,3 +45,53 @@ test("no se versionan copias empaquetadas del proyecto", () => {
   const tracked = fs.readdirSync(root).filter((n) => /^MIRAtuterritorio-preview-/.test(n));
   assert.deepEqual(tracked, []);
 });
+
+// La URL de Neon Auth / Data API y la versión del cliente de autenticación están repetidas en varios
+// archivos. Si una se desalinea, una página puede hablar con otra base de datos o con otra versión.
+test("todos los archivos usan el mismo endpoint de Neon y la misma versión del cliente de autenticación", () => {
+  const files = fs.readdirSync(root).filter((n) => /\.(html|js)$/.test(n));
+  const hosts = new Set();
+  const esm = new Set();
+  for (const name of files) {
+    const text = read(name);
+    for (const m of text.matchAll(/https:\/\/(ep-[a-z0-9-]+)\.(?:neonauth|apirest)\./g)) hosts.add(m[1]);
+    for (const m of text.matchAll(/https:\/\/esm\.sh\/@neondatabase\/auth@[^"'` )]+/g)) esm.add(m[0]);
+  }
+  assert.equal(hosts.size, 1, "endpoints distintos: " + [...hosts].join(", "));
+  assert.equal(esm.size, 1, "versiones distintas del cliente: " + [...esm].join(", "));
+});
+
+// Todas las páginas deben pedir la misma versión de style.css para no mezclar hojas viejas en caché.
+test("todas las páginas piden la misma versión de style.css", () => {
+  const versions = new Set();
+  for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
+    const m = read(name).match(/href="style\.css\?v=([^"]+)"/);
+    if (m) versions.add(m[1]);
+  }
+  assert.equal(versions.size, 1, "versiones de style.css: " + [...versions].join(", "));
+});
+
+// Regresión: mira-mobile-performance.css forzaba display:grid en .mobile-ops-back, lo que dejaba el botón
+// «Módulos» visible y superpuesto en la portada pública.
+test("el botón Módulos móvil solo se muestra con .is-visible", () => {
+  const css = read("mira-mobile-performance.css");
+  assert.doesNotMatch(css, /\.mobile-ops-back\s*\{[^}]*display\s*:\s*(grid|flex|block)/, "no forzar display en .mobile-ops-back");
+});
+
+// Regresión: el carrusel móvil apilaba 7 tarjetas con backdrop-filter y sombras grandes (jank).
+test("las tarjetas del carrusel móvil no usan backdrop-filter", () => {
+  const css = read("mira-mobile-performance.css");
+  assert.match(css, /\.mobile-ops-card\s*\{[^}]*backdrop-filter:\s*none/);
+});
+
+// Regresión: el mismo listener de mira:pmu-ready estaba registrado dos veces.
+test("mobile-operations.js registra una sola vez el listener de mira:pmu-ready", () => {
+  const js = read("mobile-operations.js");
+  assert.equal((js.match(/addEventListener\('mira:pmu-ready'/g) || []).length, 1);
+});
+
+// Regresión: la transición de la barra lateral tenía 0,82 s con rebote y animaba border-radius.
+test("la barra lateral no usa transiciones de 0,82 s con rebote", () => {
+  const css = read("style.css");
+  assert.doesNotMatch(css, /cubic-bezier\(\.22,\s*1\.35,\s*\.36,\s*1\)/);
+});

@@ -6777,7 +6777,8 @@ body.theme-light #mainSidebar .sidebar-content > details.custom-dropdown .databa
   overflow: visible !important;
   overflow-x: visible !important;
   overflow-y: visible !important;
-  transition: width .82s cubic-bezier(.22,1.35,.36,1), transform .82s cubic-bezier(.22,1.35,.36,1), opacity .38s ease !important;
+  /* Antes: .82s con rebote (overshoot) sobre width/transform; forzaba layout en cada fotograma. */
+  transition: width .34s cubic-bezier(.2,.75,.25,1), transform .34s cubic-bezier(.2,.75,.25,1), opacity .2s ease !important;
   will-change: width, transform;
 }
 #mainSidebar.sidebar-wrapper-group.collapsed {
@@ -6791,7 +6792,7 @@ body.theme-light #mainSidebar .sidebar-content > details.custom-dropdown .databa
 #mainSidebar .neo-tactile-sidebar {
   position: relative !important;
   overflow: visible !important;
-  transition: width .82s cubic-bezier(.22,1.35,.36,1), min-width .82s cubic-bezier(.22,1.35,.36,1), border-radius .82s cubic-bezier(.22,1.35,.36,1), filter .65s ease !important;
+  transition: width .34s cubic-bezier(.2,.75,.25,1), min-width .34s cubic-bezier(.2,.75,.25,1), border-radius .34s ease !important;
 }
 #mainSidebar.collapsed .neo-tactile-sidebar {
   width: 76px !important;
@@ -6803,13 +6804,12 @@ body.theme-light #mainSidebar .sidebar-content > details.custom-dropdown .databa
   overflow: visible !important;
   border-radius: 36px !important;
   filter: drop-shadow(0 15px 26px rgba(0,0,0,.22));
-  animation: miraLiquidRail .82s cubic-bezier(.22,1.35,.36,1) both;
+  animation: miraLiquidRail .34s cubic-bezier(.2,.75,.25,1) both;
 }
+/* Solo transform: antes también animaba border-radius (repintado por fotograma). */
 @keyframes miraLiquidRail {
-  0% { border-radius: 24px; transform: scaleX(1); }
-  42% { border-radius: 48% 30% 34% 48% / 18% 18% 18% 18%; transform: scaleX(.88); }
-  72% { border-radius: 40px; transform: scaleX(1.035); }
-  100% { border-radius: 36px; transform: scaleX(1); }
+  0% { transform: scaleX(.94); }
+  100% { transform: scaleX(1); }
 }
 #mainSidebar.collapsed .sidebar-content {
   width: 100% !important;
@@ -8615,4 +8615,31 @@ input,select,textarea,button { max-width:100%; }
  .landing-modules-btn{position:absolute!important;left:18px!important;right:auto!important;top:0!important;min-height:42px!important;padding:0 14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;border:1px solid rgba(66,190,255,.75)!important;border-radius:15px!important;background:rgba(5,20,49,.82)!important;color:#dff4ff!important;font:800 .78rem/1 system-ui,-apple-system,sans-serif!important;box-shadow:0 0 14px rgba(0,145,255,.22),inset 0 1px 0 rgba(255,255,255,.12)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);touch-action:manipulation!important;z-index:2!important;}
  .landing-modules-btn:active{transform:scale(.97)!important;background:rgba(12,48,93,.96)!important;}
  .landing-modules-btn span{display:inline!important;white-space:nowrap!important;}
+}
+
+/* Plataforma autenticada: la regla genérica de body.pmu-neomorphic reiniciaba background-image en todos los
+   <select> y eliminaba la flecha (el texto además se recortaba por el padding reservado para ella). */
+body.pmu-neomorphic select:not([multiple]):not([size]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233bd8e8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  padding-right: 36px !important;
+  text-overflow: ellipsis;
+}
+
+/* Móvil: objetivos táctiles de 44px, campos de 16px (iOS hace zoom al enfocar campos menores) y filtros electorales legibles. */
+@media (max-width: 600px) {
+  .electoral-filters { grid-template-columns: 1fr; }
+  #sidebarToggleBtn, #platformHomeBtn { min-width: 44px !important; width: 44px !important; min-height: 44px !important; }
+  #concejalWorkspace input:not([type="checkbox"]):not([type="radio"]),
+  #concejalWorkspace textarea,
+  #concejalWorkspace select { font-size: 16px !important; }
+  /* Objetivos táctiles de 44px en filtros, buscador, pestañas y botones de cierre detectados a 36–40px. */
+  .electoral-filters select,
+  #barriosSearchInput,
+  .reset-barrios-filters,
+  .activity-mobile-tab,
+  #closeConcejalModuleBtn { min-height: 44px !important; }
+  .reset-barrios-filters,
+  #closeConcejalModuleBtn { min-width: 44px !important; }
 }

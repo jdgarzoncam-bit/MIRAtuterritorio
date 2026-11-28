@@ -47,7 +47,7 @@ El mismo organizador tiene otros dos proyectos (`laus-accesorios-qa`, regiones `
 5. **`package.json`, `scripts/check-syntax.cjs` y README**: se añadieron comandos `npm run validate`, y el README (estaba vacío) documenta estructura y reglas.
 6. **Pruebas nuevas** (`tests/site-hygiene.test.cjs`, `tests/module-version-consistency.test.cjs`): referencias locales existentes, portal sin `innerHTML` interpolado, versión única del cliente de datos. Total: 42 pruebas, todas pasan.
 
-### Pendiente — requiere decisión o acceso del propietario
+### Pendiente (estado del 2026-11-27 — ver «Actualización 2026-11-28» al final, donde casi todo quedó ejecutado)
 | Prioridad | Hallazgo | Acción recomendada |
 | --- | --- | --- |
 | Alta | **No hay snapshots ni programación de respaldo** en Neon y la retención de historial es de 6 horas | Crear un snapshot manual de `production` ya y programar uno periódico; exportar `personas` y `asistencias` cifradas fuera de Neon |
@@ -71,3 +71,79 @@ El mismo organizador tiene otros dos proyectos (`laus-accesorios-qa`, regiones `
 2. **Próximas dos semanas**: migración de consentimiento (primero en QA), política de tratamiento de datos visible en los formularios públicos, limpieza de ramas obsoletas.
 3. **Siguiente mes**: SRI y CSP, actualizar SheetJS, dividir `app.js`, y una prueba de humo automatizada con navegador (Playwright) para los flujos de registro y de administración.
 4. **Producto**: panel de tendencias de participación por barrio, recordatorio por WhatsApp a inscritos, y un reporte mensual automático para el concejal. Estas ideas dependen de la consolidación del consentimiento y de los respaldos.
+
+
+---
+
+## Actualización 2026-11-28 — ejecución de los puntos pendientes
+
+Antes de cualquier cambio en producción se creó el snapshot `production-antes-de-hardening-2026-11-27` (`snap-aged-wind-b7u41l6e`). Los cambios de base de datos se probaron en una rama temporal creada desde `production` (ya eliminada) y después se aplicaron a producción. Todas las sentencias están en `migrations/`.
+
+### Corrección de hallazgos anteriores de este informe
+- **Consentimiento:** sí quedaba una huella (texto en `asistencias.observaciones`) y la RPC ya rechazaba registros sin consentimiento. Lo que faltaba eran campos estructurados y la versión de la política.
+- **Verificación de correo en Auth:** no era una contradicción. El cliente envía el código a mano tras el registro (`registro-usuario.js`); activar el envío automático duplicaría los correos, por lo que se dejó como estaba.
+- **SRI:** Leaflet (CSS y JS) ya lo tenía. Solo faltan SheetJS y el CSS de MapLibre.
+- **`reportes_ciudadanos`:** no había un fallo para usuarios con sesión; el cliente siempre envía el reporte con el rol anónimo. El permiso `INSERT` de `authenticated` no se usaba y se retiró.
+
+### Neon — hecho
+| Punto | Resultado |
+| --- | --- |
+| Respaldo | Snapshot manual creado. **El plan gratuito no permite programar snapshots** (`backup schedule creation is not enabled`) ni proteger ramas (límite de ramas protegidas). Hay que repetir el snapshot manual antes de cada migración o subir de plan |
+| Consentimiento | Columnas `consentimiento_datos/en/version` en `personas` y `asistencias`; la RPC las escribe (política `v1-2026-11`). **Corrige además un bug:** una persona que ya existía y se volvía a inscribir sin teléfono perdía el teléfono guardado. Los registros anteriores no se modificaron |
+| Neon Auth | `revoke_sessions_on_password_reset` activado, `allow_localhost` desactivado y orígenes `localhost` retirados, nombre de aplicación en los correos: «MIRA TU TERRITORIO» |
+| Ramas | Eliminadas `qa-control-admin-2026-11-17`, `qa-audit-export-reportes-cleanup`, `qa-personas-integrity-2026-11-18` y `sync-test-production-2026-11-24`. Quedan `production`, `qa-role-capabilities-2026-11-10`, `pre-sync-production-2026-11-24` y 2 archivadas |
+| Seguridad RLS | Política de inserción anónima de reportes limitada a `estado='recibido'` y categorías válidas; `INSERT` de `authenticated` retirado; `PUBLIC` ya no ejecuta dos RPC |
+| Integridad | CHECK de consentimiento consistente, correo único (sin distinguir mayúsculas) y una sola cuenta `admin` |
+| Trigger que faltaba | `module_permissions_guard_last_view` activa la regla «no retirar el último permiso de consulta de una cuenta activa» |
+| Limpieza | Eliminados `public.playing_with_neon`, `public_person_exists`, `public_person_exists_v2` e `idx_asistencias_persona` (redundante) |
+
+### Neon — no se hizo, y por qué
+- **Triggers de auditoría específicos** (`*_change_audit`): se conservan porque la interfaz lee esas tablas (`listPeopleAudit`, `listAttendanceAudit`, `listActivitiesAudit`).
+- **`public_lookup_participant`** devuelve datos personales completos a quien tenga el PIN y un token válido. Es el diseño actual del formulario de actividades; enmascarar campos cambia la API y la interfaz, y requiere una decisión de producto.
+- **`infomira_red`:** 34 cédulas aparecen repetidas (68 filas). Son datos importados y limpiarlos requiere decidir cuál registro conservar.
+- **Correos de prueba:** no se envió ninguno. La herramienta solo funciona con un proveedor SMTP propio y no se dispuso de una dirección indicada por el propietario. Prueba manual recomendada: registrar una cuenta nueva (código OTP), pedir un restablecimiento de contraseña y comprobar que el enlace abre `reset-password.html` y que las sesiones anteriores se cierran.
+- **Proveedor de correo:** sigue el compartido de Neon (`auth@mail.myneon.app`). Para producción conviene un SMTP propio para evitar Spam y límites.
+- **Proyectos `laus-accesorios-qa`:** no pertenecen a este sistema; no se tocaron.
+
+### Frontend — hecho
+- Botón «Módulos» superpuesto en la portada móvil: `mira-mobile-performance.css` forzaba `display:grid` sobre un botón que debía estar oculto.
+- Listener `mira:pmu-ready` registrado dos veces en `mobile-operations.js` y funciones de escape HTML duplicadas en `app.js` (ahora una sola).
+- Objetivos táctiles de 44 px en filtros, buscador, pestañas y botones de cierre; campos de 16 px (evita el zoom de iOS); flecha de los `<select>` en el panel autenticado.
+- Registro de usuario: enfriamiento de 30 s al reenviar el código y reintento si el correo ya tenía un registro sin confirmar (misma respuesta exista o no la cuenta, para no revelar correos registrados). Contraseña mínima unificada en 10 caracteres en el formulario de restablecimiento.
+- Versiones de caché unificadas (`style.css`, `app.js`, `mobile-operations.js`, CSS móvil).
+
+### Jank de transiciones — medido
+Mismo recorrido con la CPU limitada 4× y renderizado por software, versión anterior frente a la corregida:
+
+| Escenario | Fotograma medio | p95 | Fotogramas > 50 ms |
+| --- | --- | --- | --- |
+| Móvil: carrusel + abrir/cerrar 3 módulos | 26,0 → 18,4 ms | 66,7 → 33,2 ms | 33 → 5 |
+| Móvil: solo el carrusel (6 pasos) | — | 17 ms | 0 (60 fps estables) |
+| Escritorio: colapsar/expandir barra lateral ×6 | 18,9 → 18,3 ms | 33 → 33 ms | 4 → 1 (recálculo de estilos 385 → 201 ms) |
+
+Causas corregidas: `backdrop-filter: blur(30px)` y sombras de 55 px en cada una de las 7 tarjetas apiladas, luces ambientales con `blur(150px)` activas detrás del panel, transiciones de 0,82 s con rebote sobre `width`/`min-width`/`border-radius`/`filter` en la barra lateral, y un pulso infinito sobre los bordes de las tarjetas de estadísticas.
+
+Limitación: son mediciones sintéticas en un navegador de escritorio con la CPU limitada, no en un teléfono real. Aun así, la mejora relativa es la referencia útil.
+
+### Evaluación por módulo (puntos a favor y en contra)
+Revisión visual a 390 px con datos simulados (sin desbordes horizontales en los 7 módulos del Centro de Operaciones). No se probaron escrituras reales contra la base de datos desde la interfaz.
+
+| Módulo | A favor | En contra / pendiente |
+| --- | --- | --- |
+| Centro de Operaciones (carrusel) | Navegación clara, 60 fps tras la corrección, historial del navegador integrado | Las flechas se ocultan en móvil (solo gesto y puntos) |
+| InfoMIRA | Panel + mapa, datos enlazados con `personas` (618 de 636 filas) | 34 cédulas repetidas en la red importada; 18 filas sin cédula |
+| Actividades y portal público | Registro con PIN, consentimiento estructurado, exportación a Excel, un solo flujo atómico | El formulario público muestra datos personales a quien tenga PIN y token; sin límite de consultas por token |
+| PQRS | Política anónima con longitudes y estado inicial acotados | Un usuario autenticado podría insertar con otro estado (el CHECK de tabla lo cubre parcialmente) |
+| Reportes ciudadanos | Política anónima endurecida | Sin notificación al concejal cuando entra un reporte |
+| Concejal | Registro y seguimiento de gestión; formularios a 16 px en móvil | Sincronización cada 10 s mientras el módulo está abierto |
+| Info Electoral / Barrios y puestos | Datos de puestos incrustados, sin latencia de red | Los puestos son una lista estática en `app.js`; actualizarlos requiere un despliegue |
+| Testigos y Auditoría E-14 | Bloqueado en producción (RLS y `has_module_permission`) | Código local heredado (`faca_evidencias_testigos`, `localStorage`) aún referenciado; retirar en bloque cuando se descarte el módulo |
+| Control administrativo | Roles, permisos por módulo y bitácora con RPC `SECURITY DEFINER` | El UUID del administrador principal está repetido en 6 archivos del cliente; una sola cuenta admin forzada por índice |
+| Autenticación y correos | OTP por correo, restablecimiento con revocación de sesiones, aprobación administrativa | Remitente compartido de Neon; correos sin probar de extremo a extremo |
+
+### Todavía pendiente
+1. SRI para SheetJS (`xlsx@0.18.5`, pasar a 0.20.x) y para el CSS de MapLibre; una CSP. La sesión no tiene salida a las CDN para calcular los hashes.
+2. Probar en un teléfono real y con la base de producción: login, registro con PIN, PQRS y reporte ciudadano.
+3. Prueba de extremo a extremo de los correos (registro y restablecimiento) y SMTP propio.
+4. Decidir el enmascaramiento de datos en `public_lookup_participant` y la limpieza de `infomira_red`.
+5. Plan de pago de Neon si se necesitan snapshots programados y ramas protegidas.

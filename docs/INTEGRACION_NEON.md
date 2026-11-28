@@ -1,4 +1,4 @@
-# Integración Neon — MIRA TU TERRITORIO (estado verificado 2026-11-27)
+# Integración Neon — MIRA TU TERRITORIO (estado verificado 2026-11-28)
 
 ## Fuente de verdad de producción
 
@@ -26,8 +26,8 @@ No guardar contraseñas, DATABASE_URL, API keys, JWT ni PIN en el repositorio.
 ## Datos verificados en producción (2026-11-27)
 
 - `mira.actividades`: 1 fila (activa).
-- `mira.asistencias`: 43 filas, sin huérfanas ni duplicadas.
-- `mira.personas`: 596 filas, sin cédulas normalizadas duplicadas ni nulas.
+- `mira.asistencias`: 99 filas, sin huérfanas ni duplicadas.
+- `mira.personas`: 616 filas (el uso real sigue creciendo), sin cédulas normalizadas duplicadas ni nulas.
 - `mira.user_profiles`: 8 filas.
 - Historial: el 2026-11-25 se eliminaron las actividades de prueba Jornada y Jornada embellecimiento; se conservaron todas las fichas personales.
 
