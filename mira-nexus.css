@@ -174,3 +174,23 @@ body.theme-light #adminCardContainer .login-btn { color: #fff; }
   .nx-skeleton { animation: none; opacity: .6; }
   .nx-btn, #adminCardContainer .login-btn { transition: none; }
 }
+
+/* ---------- 7. Tabla avanzada y gráficos ---------- */
+.nx-table-host { color: var(--nx-text); font-family: var(--nx-font); }
+.nx-table-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.nx-table-bar .nx-input { width: auto; flex: 1 1 200px; max-width: 320px; }
+.nx-table-colmenu { position: absolute; z-index: var(--nx-z2); display: grid; gap: 6px; padding: 12px; margin-top: 6px; background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-sm); box-shadow: var(--nx-shadow-2); }
+.nx-table-cols { position: relative; }
+.nx-table-scroll { overflow: auto; border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-md); position: relative; }
+.nx-head { position: sticky; top: 0; z-index: var(--nx-z1); background: var(--nx-solid-2); }
+.nx-tr { display: flex; align-items: center; border-bottom: 1px solid var(--nx-glass-border); }
+.nx-body .nx-tr:hover { background: color-mix(in srgb, var(--nx-cyan) 8%, transparent); }
+.nx-tr.is-selected { background: color-mix(in srgb, var(--nx-cyan) 14%, transparent); }
+.nx-td { flex: none; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--nx-fs-sm); }
+.nx-th .nx-td { padding: 8px 12px; color: var(--nx-text-muted); font-weight: 600; }
+.nx-sortbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; min-height: 24px; }
+.nx-colfilter { display: block; width: 100%; margin-top: 4px; min-height: 28px; font-size: 12px; color: var(--nx-text); background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); border-radius: 8px; padding: 0 8px; }
+.nx-table-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: var(--nx-fs-sm); color: var(--nx-text-muted); }
+.nx-table-pager { display: inline-flex; align-items: center; gap: 6px; }
+.nx-chart-bar { fill: var(--nx-cyan); } .nx-chart-label, .nx-chart-value { fill: var(--nx-text); font: 500 12px var(--nx-font); font-variant-numeric: tabular-nums; }
+.nx-chart-empty { color: var(--nx-text-muted); }

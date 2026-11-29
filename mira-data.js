@@ -319,6 +319,12 @@ export const MIRA_DATA = {
     return miraRequest("asistencias",{method:"POST",body:payload});
   },
   updateAttendance(id,payload) { return miraRequest("asistencias",{method:"PATCH",query:qs({id:`eq.${id}`}),body:payload}); },
+  // Visor de esquema (solo lectura, solo administrador). La función existe únicamente donde se haya aplicado
+  // migrations/qa/20261128_admin_schema_overview.sql; si no existe, se informa en lugar de fallar en silencio.
+  async getSchemaOverview() {
+    try { return await miraRequest("rpc/admin_schema_overview",{method:"POST",body:{}}); }
+    catch (e) { if (/404|not found|does not exist|PGRST202/i.test(String(e && e.message))) throw new Error("El visor de esquema no está habilitado en este entorno."); throw e; }
+  },
   deleteAttendance(id) { if(!id) throw new Error("Identificador de asistencia no válido."); return miraRequest("rpc/delete_attendance",{method:"POST",body:{p_attendance_id:id},requireRows:true}); },
   annulAttendance(id) { return this.deleteAttendance(id); },
   async listPeopleAudit({personaId,limit=100,offset=0}={}) { const params={select:"*",order:"created_at.desc",limit:String(Math.min(Math.max(limit,1),500)),offset:String(Math.max(0,Number(offset)||0))}; if(personaId) params.persona_id=`eq.${personaId}`; return miraRequest("personas_change_audit",{query:qs(params)}); },
