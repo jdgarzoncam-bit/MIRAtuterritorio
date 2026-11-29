@@ -63,7 +63,7 @@
   const home=document.createElement('section');home.id='mobileOperationsHome';home.className='mobile-operations-home';home.setAttribute('aria-label','Centro de Operaciones móvil');
   home.innerHTML=`<header class="mobile-ops-header"><div class="mobile-ops-brand"><span class="mobile-ops-brand-mark">TF</span><div><small>TERRITORIO FACA</small><h1>Centro de Operaciones</h1></div></div><div class="mobile-ops-header-actions"><span class="mobile-ops-live"><i></i> EN LÍNEA</span><button class="mobile-ops-exit" id="mobileOpsExit" type="button" aria-label="Salir del Centro de Operaciones">Salir <span>↗</span></button></div></header>
   <div class="mobile-ops-intro"><span>PLATAFORMA DE GESTIÓN TERRITORIAL</span><h2>¿Qué necesitas gestionar?</h2><p>Desliza las tarjetas para explorar los módulos.</p></div>
-  <div class="mobile-ops-carousel-wrap"><button class="mobile-ops-arrow mobile-ops-prev" type="button" aria-label="Módulo anterior">‹</button><div class="mobile-ops-carousel" id="mobileOpsCarousel" tabindex="0" aria-label="Carrusel de módulos">${cards.map((c,i)=>`<button class="mobile-ops-card tone-${c.tone}" type="button" data-index="${i}" data-target="${c.id}" aria-label="Abrir ${c.title}"><span class="mobile-ops-card-top"><span class="mobile-ops-card-icon">${c.icon}</span><span class="mobile-ops-card-number">${String(i+1).padStart(2,'0')} / 07</span></span><span class="mobile-ops-card-content"><small>${c.map?'ACCESO TERRITORIAL':'MÓDULO DE GESTIÓN'}</small><strong>${c.title}</strong><span>${c.desc}</span></span><span class="mobile-ops-card-open">Tocar para abrir <b>↗</b></span></button>`).join('')}</div><button class="mobile-ops-arrow mobile-ops-next" type="button" aria-label="Módulo siguiente">›</button></div>
+  <div class="mobile-ops-carousel-wrap"><button class="mobile-ops-arrow mobile-ops-prev" type="button" aria-label="Módulo anterior">‹</button><div class="mobile-ops-carousel" id="mobileOpsCarousel" tabindex="0" aria-label="Carrusel de módulos">${cards.map((c,i)=>`<button class="mobile-ops-card tone-${c.tone}" type="button" data-index="${i}" data-target="${c.id}" aria-label="Abrir ${c.title}"><span class="mobile-ops-card-top"><span class="mobile-ops-card-icon">${c.icon}</span><span class="mobile-ops-card-number">${String(i+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}</span></span><span class="mobile-ops-card-content"><small>${c.map?'ACCESO TERRITORIAL':'MÓDULO DE GESTIÓN'}</small><strong>${c.title}</strong><span>${c.desc}</span></span><span class="mobile-ops-card-open">Tocar para abrir <b>↗</b></span></button>`).join('')}</div><button class="mobile-ops-arrow mobile-ops-next" type="button" aria-label="Módulo siguiente">›</button></div>
   <div class="mobile-ops-pagination" id="mobileOpsPagination">${cards.map((_,i)=>`<button type="button" data-index="${i}" aria-label="Ir al módulo ${i+1}"></button>`).join('')}</div><footer class="mobile-ops-footer"><span>Desliza para cambiar de módulo</span></footer>`;
   app.insertBefore(home,app.firstChild);
   let back=document.getElementById('mobileOpsBack');
@@ -209,9 +209,6 @@
   window.addEventListener('mira:authenticated',()=>requestAnimationFrame(()=>{
    if(mobile()&&!mobileLoginRequested){restorePublicLanding();return;}
    showOperationsHome();
-  }));
-  window.addEventListener('mira:pmu-ready',()=>requestAnimationFrame(()=>{
-   if(mobile()&&mobileLoginRequested&&window.MIRA_CURRENT_USER)showOperationsHome();
   }));
   // La autenticación se emite antes de activar el PMU; este evento confirma
   // que el contenedor ya está visible y permite abrir el menú sin carreras.

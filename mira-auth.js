@@ -229,6 +229,7 @@ async function loginWithNeon() {
     if(result?.error) {
       const code=String(result.error.code||"").toUpperCase();
       const status=Number(result.error.status||result.error.statusCode||0);
+      if(window.miraIsOriginError?.(result.error)) throw new Error(window.miraAuthMessage(result.error));
       if(code.includes("EMAIL_NOT_VERIFIED")||status===403) throw new Error("Primero confirma tu correo electrónico. Revisa tu bandeja de entrada y Spam.");
       throw new Error("No fue posible iniciar sesión. Verifica tus credenciales.");
     }
@@ -267,7 +268,7 @@ async function loginWithNeon() {
     } else {
       clearAuthenticatedState();
     }
-    showLoginError(error?.message || "No fue posible completar el inicio de sesión.");
+    showLoginError(window.miraAuthMessage?.(error,"No fue posible completar el inicio de sesión.") || error?.message || "No fue posible completar el inicio de sesión.");
   } finally {
     if(loginRevision===authFlowRevision) loginInProgress=false;
     if(button) button.disabled=false;
@@ -299,10 +300,10 @@ document.addEventListener("DOMContentLoaded",()=>{
         email,
         redirectTo:new URL("reset-password.html",window.location.href).href
       });
-      if(result?.error) throw new Error(result.error.message||"No fue posible solicitar el restablecimiento.");
+      if(result?.error) throw new Error(window.miraAuthMessage?.(result.error,"No fue posible solicitar el restablecimiento.")||result.error.message);
       showLoginError("Si el correo está registrado, Neon Auth enviará un enlace para crear una contraseña nueva. Revisa también Spam.");
     }catch(error){
-      showLoginError(error?.message||"No fue posible enviar el enlace de recuperación.");
+      showLoginError(window.miraAuthMessage?.(error,"No fue posible enviar el enlace de recuperación.")||error?.message);
     }finally{reset.disabled=false;}
   },true);
   const create=document.getElementById("createUserBtn");

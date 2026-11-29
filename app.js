@@ -1859,10 +1859,10 @@ function inicializarSistemaMapa() {
                 poligonosPorNombre[nombre] = layer;
                 const construirFichaPopup = () => `
                     <div style="min-width:240px;max-width:310px;font-family:system-ui,sans-serif;color:#172033">
-                      <strong style="display:block;font-size:14px;margin-bottom:9px">🏘️ ${escapeHtml(nombre)}</strong>
+                      <strong style="display:block;font-size:14px;margin-bottom:9px">🏘️ ${escapeActivityHtml(nombre)}</strong>
                       <div style="font-size:12px;line-height:1.65">
-                        <div><b>Líder del barrio:</b> <span>${escapeHtml(feature.properties?.lider || feature.properties?.LIDER || 'Por registrar')}</span></div>
-                        <div><b>JAC:</b> <span>${escapeHtml(feature.properties?.jac || feature.properties?.JAC || 'Por registrar')}</span></div>
+                        <div><b>Líder del barrio:</b> <span>${escapeActivityHtml(feature.properties?.lider || feature.properties?.LIDER || 'Por registrar')}</span></div>
+                        <div><b>JAC:</b> <span>${escapeActivityHtml(feature.properties?.jac || feature.properties?.JAC || 'Por registrar')}</span></div>
                         <div style="margin-top:6px"><b>Actividad del partido:</b><br><span>${htmlResumenActividad(nombre, 'partido')}</span></div>
                         <div style="margin-top:6px"><b>Actividad concejal:</b><br><span>${htmlResumenActividad(nombre, 'concejal')}</span></div>
                       </div>
@@ -2758,7 +2758,7 @@ function inicializarSistemaMapa() {
         const datosElectorales2019 = buscarDatosElectorales(window.MTT_ELECTORAL_2019);
         const datosElectorales2023 = buscarDatosElectorales(window.MTT_ELECTORAL_2023);
         const fmtVotos = n => Number(n || 0).toLocaleString('es-CO');
-        const renderGanadores = items => (!items || !items.length) ? '<span class="placeholder-text">Sin registro</span>' : items.map(item => '<span class="electoral-winner-name">' + escapeHtml(item.nombre) + ' <b>' + fmtVotos(item.votos) + ' votos</b></span>').join('');
+        const renderGanadores = items => (!items || !items.length) ? '<span class="placeholder-text">Sin registro</span>' : items.map(item => '<span class="electoral-winner-name">' + escapeActivityHtml(item.nombre) + ' <b>' + fmtVotos(item.votos) + ' votos</b></span>').join('');
         const renderBloqueElectoral = (datos, anio) => {
             if (!datos) return '<p class="placeholder-text">No hay resultados de ' + anio + ' asociados a este código de zona y puesto.</p>';
             const winnerPost = window.MTT_ELECTORAL_WINNERS?.[String(anio)]?.puestos?.[puesto.zona + '-' + puesto.numero];
@@ -2768,7 +2768,7 @@ function inicializarSistemaMapa() {
             const filasMesas = Object.entries(datos.detalleMesas || {}).map(([mesa,v]) => {
                 const winnerMesa = winnerPost?.mesas?.[String(mesa)];
                 const ganadoresMesa = winnerMesa ? '<div class="electoral-mesa-winners"><span><b>Candidato:</b> ' + renderGanadores(winnerMesa.candidato) + '</span><span><b>Partido:</b> ' + renderGanadores(winnerMesa.partido) + '</span></div>' : '';
-                return '<div class="electoral-mesa-row"><strong>Mesa ' + escapeHtml(mesa) + '</strong><span>Total: ' + fmtVotos(v.votosTotales) + '</span><small>Nulos ' + fmtVotos(v.votosNulos) + ' · Blanco ' + fmtVotos(v.votosBlanco) + ' · No marcados ' + fmtVotos(v.votosNoMarcados) + ' · Diana ' + fmtVotos(v.votosDiana) + '</small>' + ganadoresMesa + '</div>';
+                return '<div class="electoral-mesa-row"><strong>Mesa ' + escapeActivityHtml(mesa) + '</strong><span>Total: ' + fmtVotos(v.votosTotales) + '</span><small>Nulos ' + fmtVotos(v.votosNulos) + ' · Blanco ' + fmtVotos(v.votosBlanco) + ' · No marcados ' + fmtVotos(v.votosNoMarcados) + ' · Diana ' + fmtVotos(v.votosDiana) + '</small>' + ganadoresMesa + '</div>';
             }).join('');
             return '<details class="electoral-year-result"><summary>🗳️ Resultados electorales ' + anio + ' · Concejo</summary>' + resumenGanadores +
               '<div class="electoral-post-kpis"><div><strong>' + fmtVotos(datos.votosNulos) + '</strong><small>Votos nulos</small></div><div><strong>' + fmtVotos(datos.votosBlanco) + '</strong><small>Votos en blanco</small></div><div><strong>' + fmtVotos(datos.votosNoMarcados) + '</strong><small>No marcados</small></div><div><strong>' + fmtVotos(datos.votosDiana) + '</strong><small>Diana Marcela Morales Gutiérrez</small></div><div class="total"><strong>' + fmtVotos(datos.votosTotales) + '</strong><small>Total de votos</small></div></div>' +
@@ -2831,7 +2831,7 @@ function inicializarSistemaMapa() {
                     <span class="dash-icon">🏘️</span>
                     <div>
                         <small>Barrio / sector asociado</small>
-                        <strong>${relacionTerritorial ? escapeHtml(relacionTerritorial.nombre) : 'No se encontró una coincidencia espacial'}</strong>
+                        <strong>${relacionTerritorial ? escapeActivityHtml(relacionTerritorial.nombre) : 'No se encontró una coincidencia espacial'}</strong>
                     </div>
                 </div>
             </div>
@@ -2908,7 +2908,7 @@ function inicializarSistemaMapa() {
             statusNode.textContent = message;
             statusNode.style.color = error ? '#ffaaa3' : 'var(--text-muted)';
         };
-        const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const esc = escapeActivityHtml;
         // El marcador técnico identifica migraciones y no debe mostrarse como observación al usuario.
         const notaVisibleE14 = value => String(value ?? '').replace(/\[MIRA-LOCAL-ID:[^\]]+\]/g,'').trim();
         const descargarRespaldoLocal = async registros => {
@@ -3249,9 +3249,7 @@ function inicializarSistemaMapa() {
         });
 
 
-        const escInfo = value => String(value ?? '').replace(/[&<>"']/g, char => ({
-            '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-        })[char]);
+        const escInfo = escapeActivityHtml;
         const mostrarValor = value => value === null || value === undefined || String(value).trim() === ''
             ? 'Sin registrar' : escInfo(value);
         const personaDe = row => Array.isArray(row.personas) ? (row.personas[0] || null) : (row.personas || null);
@@ -3518,7 +3516,7 @@ function inicializarSistemaMapa() {
     function htmlResumenActividad(nombreBarrio, tipo) {
         const actividad = obtenerUltimaActividadPorBarrio(nombreBarrio, tipo);
         if (!actividad || !actividad.nombre) return 'Por registrar';
-        return `${escapeHtml(actividad.nombre)}${actividad.fecha ? ` · ${escapeHtml(actividad.fecha)}` : ''}`;
+        return `${escapeActivityHtml(actividad.nombre)}${actividad.fecha ? ` · ${escapeActivityHtml(actividad.fecha)}` : ''}`;
     }
 
 
@@ -3549,18 +3547,18 @@ function inicializarSistemaMapa() {
         const nombresPersonas = personas.slice(0, 12).map(persona => {
             const nombrePersona = persona.NOMBRE_COMPLETO || persona.nombre_completo || persona.NOMBRE || persona.Nombre || persona.nombre || 'Persona sin nombre disponible';
             const rol = persona.ROL || persona.Rol || persona.Estado || persona.ESTADO || '';
-            return `<div class="territory-person-row"><span>👤 ${escapeHtml(nombrePersona)}</span>${rol ? `<small>${escapeHtml(rol)}</small>` : ''}</div>`;
+            return `<div class="territory-person-row"><span>👤 ${escapeActivityHtml(nombrePersona)}</span>${rol ? `<small>${escapeActivityHtml(rol)}</small>` : ''}</div>`;
         }).join('');
         const ultimaConcejal = (window.MiraConcejalActivities && window.MiraConcejalActivities.getLatestForBarrio(nombre)) || null;
         const ultimaTexto = ultimaConcejal ? `${ultimaConcejal.description || ultimaConcejal.actividad || 'Actividad registrada'}${ultimaConcejal.date ? ' · ' + ultimaConcejal.date : ''}` : 'Por registrar';
         content.innerHTML = `
-          <div class="territory-card-header"><div><h3>🏘️ ${escapeHtml(nombre)}</h3><span class="dash-badge">FICHA TERRITORIAL</span></div></div>
+          <div class="territory-card-header"><div><h3>🏘️ ${escapeActivityHtml(nombre)}</h3><span class="dash-badge">FICHA TERRITORIAL</span></div></div>
           <div class="territory-card-fields">
-            <div><small>Líder del barrio</small><strong>${escapeHtml(propiedades.lider || propiedades.LIDER || 'Por registrar')}</strong></div>
-            <div><small>Junta de Acción Comunal (JAC)</small><strong>${escapeHtml(propiedades.jac || propiedades.JAC || 'Por registrar')}</strong></div>
-            <div><small>Última actividad de la concejal</small><strong>${escapeHtml(ultimaTexto)}</strong></div>
+            <div><small>Líder del barrio</small><strong>${escapeActivityHtml(propiedades.lider || propiedades.LIDER || 'Por registrar')}</strong></div>
+            <div><small>Junta de Acción Comunal (JAC)</small><strong>${escapeActivityHtml(propiedades.jac || propiedades.JAC || 'Por registrar')}</strong></div>
+            <div><small>Última actividad de la concejal</small><strong>${escapeActivityHtml(ultimaTexto)}</strong></div>
           </div>
-          <div class="activity-actions" style="margin:10px 0"><button type="button" class="activity-secondary-btn" data-open-concejal-barrio="${escapeHtml(nombre)}">Ver historial de este barrio</button></div>
+          <div class="activity-actions" style="margin:10px 0"><button type="button" class="activity-secondary-btn" data-open-concejal-barrio="${escapeActivityHtml(nombre)}">Ver historial de este barrio</button></div>
           <div class="dash-divider"></div>
           <div class="territory-people-title">👥 Personas registradas en este sector <b>${personas.length}</b></div>
           <div class="territory-people-list">${nombresPersonas || '<p class="placeholder-text">No hay personas asociadas explícitamente a este barrio en la base cargada. No se asignan personas por aproximación.</p>'}</div>
@@ -3587,12 +3585,6 @@ function inicializarSistemaMapa() {
         widget.style.visibility = 'visible';
         widget.style.opacity = '1';
         widget.setAttribute('aria-live', 'polite');
-    }
-
-    function escapeHtml(value) {
-        return String(value ?? '').replace(/[&<>"']/g, function(char) {
-            return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]);
-        });
     }
 
     setTimeout(() => { if (map) map.invalidateSize(); }, 200);
@@ -3675,7 +3667,7 @@ if(homeReturnButton){
     }finally{concejalLoading=false}
   }
   window.addEventListener('mira:authenticated',()=>loadConcejalFromNeon().catch(error=>console.error('[MIRA Concejal] Error cargando Neon:',error)));
-  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function esc(v){return escapeActivityHtml(v)}
   function norm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
   function getNames(){return Object.keys(poligonosPorNombre||{}).sort((a,b)=>a.localeCompare(b,'es'))}
   function populateNames(){const names=getNames(); options.innerHTML=names.map(n=>'<option value="'+esc(n)+'"></option>').join(''); if(!names.length) fetch('./barrios_poligonos_kml_aportado.geojson').then(r=>r.ok?r.json():Promise.reject()).then(fc=>{featureCollection=fc;const ns=(fc.features||[]).map(f=>(f.properties&&(f.properties.name||f.properties.Name||f.properties.nombre||f.properties.NOMBRE))||'').filter(Boolean);options.innerHTML=[...new Set(ns)].sort((a,b)=>a.localeCompare(b,'es')).map(n=>'<option value="'+esc(n)+'"></option>').join('');}).catch(()=>{});else if(!featureCollection)fetch('./barrios_poligonos_kml_aportado.geojson').then(r=>r.ok?r.json():Promise.reject()).then(fc=>{featureCollection=fc;}).catch(()=>{});}
