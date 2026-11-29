@@ -27,7 +27,7 @@ function startResendCooldown(seconds=30){
 async function sendCode(){
   if(!registeredEmail)throw new Error("Primero completa el formulario de registro.");
   const result=await auth.sendVerificationEmail({email:registeredEmail,callbackURL:new URL("index.html",window.location.href).href});
-  if(result?.error)throw new Error(result.error.message||"No fue posible enviar el código.");
+  if(result?.error)throw new Error(window.miraAuthMessage?result.error&&window.miraAuthMessage(result.error,"No fue posible enviar el código."):(result.error.message||"No fue posible enviar el código."));
 }
 form.addEventListener("submit",async event=>{
  event.preventDefault();
@@ -37,7 +37,7 @@ form.addEventListener("submit",async event=>{
  registeredEmail=form.elements.email.value.trim().toLowerCase();
  try{
   const result=await auth.signUp.email({name:registeredName,email:registeredEmail,password:form.elements.password.value});
-  if(result?.error)throw new Error(result.error.message||"No se pudo crear la cuenta.");
+  if(result?.error)throw new Error(window.miraAuthMessage?window.miraAuthMessage(result.error,"No se pudo crear la cuenta."):(result.error.message||"No se pudo crear la cuenta."));
   if(result?.data?.user?.emailVerified===true){
     setStatus("Correo confirmado. Tu solicitud quedó pendiente de aprobación administrativa. No podrás ingresar hasta que el administrador active tu cuenta y asigne permisos.");
     signupFields.classList.add("signup-hidden");

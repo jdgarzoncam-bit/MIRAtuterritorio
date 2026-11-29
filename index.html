@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script src="mira-errors.js?v=20261129-origin-1"></script>
     <script>document.documentElement.classList.add("mira-auth-restoring"); window.__miraAuthBootstrapFallback = window.setTimeout(() => document.documentElement.classList.remove("mira-auth-restoring"), 8000);</script>
     <script>window.MIRA_AUTH_LOGIN_READY=false;document.addEventListener("submit",function(event){if(event.target&&event.target.id==="adminLoginFormInline"&&!window.MIRA_AUTH_LOGIN_READY){event.preventDefault();var notice=document.getElementById("loginError");if(notice){notice.textContent="El acceso seguro está terminando de cargar. Espera un momento y vuelve a pulsar Ingresar.";notice.style.display="block";}}},true);</script>
     <title>MIRA TU TERRITORIO — Inteligencia Electoral & Operativa</title>
@@ -30,7 +31,7 @@
     <!-- BOTONES GLOBALES DE HEADER LANDING (TEMA + IDIOMA) -->
     <div class="top-header-controls" id="landingHeaderControls">
         <button id="landingModulesBtn" class="landing-modules-btn" type="button" aria-label="Abrir módulos del Centro de Operaciones">☰ <span>Módulos</span></button>
-        <button id="landingLoginBtn" class="landing-login-btn" type="button">Ingresar <span aria-hidden="true">↗</span></button>
+        <button id="landingLoginBtn" class="landing-login-btn" type="button">Ingresar <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
     </div>
 
 
@@ -46,6 +47,7 @@
             <div class="landing-hero-content">
                 
                 <h1 class="hero-title">MIRA <span class="hero-title-cyan">TU TERRITORIO</span></h1>
+                <p class="nx-hero-lead">Participación ciudadana, gestión territorial y control administrativo en una sola plataforma.</p>
                 
             </div>
 
@@ -54,8 +56,8 @@
                 
                 <!-- ACCESO PÚBLICO 1: REPORTES CIUDADANOS -->
                 <div class="hero-module-card" id="btnSelectReportes" role="button" tabindex="0" aria-label="Reportes ciudadanos">
-                    <div class="card-arrow-badge">↗</div>
-                    <div class="card-icon-glow">📍</div>
+                    <div class="card-arrow-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+                    <div class="card-icon-glow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
                     <div class="card-text-block">
                         <h3>Reportes ciudadanos</h3>
                         <p>Informa novedades del territorio para su revisión y seguimiento.</p>
@@ -64,7 +66,7 @@
 
                 <!-- ACCESO PÚBLICO 2: PQRS -->
                 <div class="hero-module-card" id="btnSelectPQRS" role="button" tabindex="0" aria-label="PQRS">
-                    <div class="card-arrow-badge">↗</div><div class="card-icon-glow">💬</div>
+                    <div class="card-arrow-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></div><div class="card-icon-glow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
                     <div class="card-text-block"><h3>PQRS</h3><p>Envía peticiones, quejas, reclamos y sugerencias sobre los módulos.</p></div>
                 </div>
                 <!-- Capa modal de acceso: desenfoca toda la portada sin reemplazarla -->
@@ -413,7 +415,7 @@
                     <!-- MÓDULO 1: InfoMIRA -->
                     <details class="custom-dropdown" id="dropdown-infomira">
                         <summary>
-                            <span class="summary-title"><i class="neo-icon">💙</i> InfoMIRA · Red</span>
+                            <span class="summary-title"><i class="neo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></i> InfoMIRA · Red</span>
                             <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
                         <div class="dropdown-content">
@@ -450,7 +452,7 @@
 
                     <!-- EXPLORADOR CENTRAL DE BASES AUTORIZADAS -->
                     <details class="custom-dropdown" id="dropdown-base-datos-general">
-                        <summary><span class="summary-title"><i class="neo-icon">🗄️</i> Base de datos general</span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
+                        <summary><span class="summary-title"><i class="neo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></i> Base de datos general</span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
                         <div class="dropdown-content">
                             <section class="database-home" id="databaseExplorer" aria-label="Base de datos general">
                                 <div class="mira-label">GESTIÓN CENTRALIZADA DE INFORMACIÓN</div>
@@ -482,7 +484,7 @@
                     <!-- MÓDULO TEMPORALMENTE BLOQUEADO: TESTIGOS / AUDITORÍA E-14 -->
                     <details class="custom-dropdown module-access-restricted" id="dropdown-testigos" aria-disabled="true">
                         <summary>
-                            <span class="summary-title"><i class="neo-icon">🗳️</i> Testigos y Auditoría E-14</span>
+                            <span class="summary-title"><i class="neo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5Z"/><path d="M22 19H2"/></svg></i> Testigos y Auditoría E-14</span>
                             <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
                         <div class="dropdown-content">
@@ -499,7 +501,7 @@
                     <!-- MÓDULO: Info Electoral (vacío temporalmente) -->
                     <details class="custom-dropdown" id="dropdown-puestos">
                         <summary>
-                            <span class="summary-title"><i class="neo-icon">📍</i> Info Electoral</span>
+                            <span class="summary-title"><i class="neo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i> Info Electoral</span>
                             <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
                         <div class="dropdown-content" id="info-electoral-empty" aria-label="Info Electoral">
@@ -523,7 +525,7 @@
                     <!-- MÓDULO UNIFICADO: Barrios y puestos -->
                     <details class="custom-dropdown" id="dropdown-barrios-puestos">
                         <summary>
-                            <span class="summary-title"><i class="neo-icon">🏘️</i> Barrios y puestos</span>
+                            <span class="summary-title"><i class="neo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l5-4 5 4v12M13 21V12l4-3 4 3v9M2 21h20"/></svg></i> Barrios y puestos</span>
                             <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
                         <div class="dropdown-content barrios-puestos-content">
@@ -567,7 +569,7 @@
                     <!-- MÓDULO 6: Actividades -->
                     <details class="custom-dropdown" id="dropdown-actividades">
                         <summary>
-                            <span class="summary-title"><i class="neo-icon">📋</i> Actividades</span>
+                            <span class="summary-title"><i class="neo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></i> Actividades</span>
                             <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
                         <div class="dropdown-content activity-sidebar-content">
@@ -589,7 +591,7 @@
 
                     <!-- MÓDULO PQRS: bandeja administrativa -->
                     <details class="custom-dropdown hidden" id="dropdown-pqrs-admin">
-                        <summary><span class="summary-title"><i class="neo-icon">💬</i> PQRS</span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
+                        <summary><span class="summary-title"><i class="neo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i> PQRS</span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
                         <div class="dropdown-content pqrs-sidebar-content"><p class="concejal-sidebar-description">Bandeja de peticiones, quejas, reclamos y sugerencias recibidas.</p>
                             <button class="activity-sidebar-tile" id="openPqrsAdminBtn" type="button"><span class="activity-side-icon">▤</span><span><strong>Gestionar PQRS</strong><small id="pqrsSidebarCount">Consultar solicitudes</small></span><b>›</b></button>
                         </div>
@@ -597,7 +599,7 @@
                     <!-- MÓDULO CONCEJAL: seguimiento territorial independiente -->
                     <details class="custom-dropdown" id="dropdown-concejal">
                         <summary>
-                            <span class="summary-title"><i class="neo-icon">🗓️</i> Concejal · Gestión territorial</span>
+                            <span class="summary-title"><i class="neo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i> Concejal · Gestión territorial</span>
                             <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
                         <div class="dropdown-content concejal-sidebar-content">

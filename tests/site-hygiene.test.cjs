@@ -132,3 +132,12 @@ test("los módulos NEXUS cargados existen y la barra superior no define permisos
   assert.match(js, /nx-topbar/);
   assert.match(js, /pmu-neomorphic/);
 });
+
+test("las páginas de cuenta cargan el sistema NEXUS y el traductor de errores de origen", () => {
+  for (const name of ["registro-usuario.html", "reset-password.html", "actividad.html"]) assert.match(read(name), /mira-nexus\.css/, name);
+  for (const name of ["index.html", "registro-usuario.html", "reset-password.html"]) assert.match(read(name), /mira-errors\.js/, name);
+  const errs = read("mira-errors.js");
+  assert.match(errs, /invalid\[ _\]origin/i);
+  // El mensaje no debe sugerir debilitar la seguridad: solo orienta a la dirección oficial.
+  assert.doesNotMatch(errs, /allow_localhost|trusted_origins\s*[:=]/);
+});
