@@ -95,3 +95,32 @@ test("la barra lateral no usa transiciones de 0,82 s con rebote", () => {
   const css = read("style.css");
   assert.doesNotMatch(css, /cubic-bezier\(\.22,\s*1\.35,\s*\.36,\s*1\)/);
 });
+
+// MIRA NEXUS: el sistema de diseño debe ser autocontenido, accesible y conservar el acceso existente.
+test("mira-nexus.css es autocontenido y respeta accesibilidad y movimiento reducido", () => {
+  const css = read("mira-nexus.css");
+  assert.doesNotMatch(css, /@import|url\(\s*["']?https?:/, "sin fuentes ni recursos remotos");
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /@supports\s*\(\(backdrop-filter/, "debe haber respaldo sin backdrop-filter");
+  assert.doesNotMatch(css, /transition:\s*all\b/, "sin transition: all");
+  for (const token of ["#080D18", "#101827", "#17243A", "#23354E", "#61D9FF", "#829BFF", "#A78BFA", "#55D6A0"]) {
+    assert.ok(css.toUpperCase().includes(token), "falta el token " + token);
+  }
+  const html = read("index.html");
+  assert.match(html, /mira-nexus\.css\?v=/);
+  assert.match(html, /mira-nexus\.js\?v=/);
+});
+
+test("el rediseño del acceso conserva los ids que usa la autenticación", () => {
+  const html = read("index.html");
+  for (const id of ["adminCardContainer", "adminLoginFormInline", "username", "password", "loginBtn", "loginError", "forgotPasswordBtn", "createUserBtn", "cancelAdminInlineBtn", "closePasswordRecoveryBtn"]) {
+    assert.match(html, new RegExp(`id="${id}"`), "falta #" + id);
+  }
+});
+
+test("la paleta de comandos no define permisos propios: solo activa accesos ya visibles", () => {
+  const js = read("mira-nexus.js").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.doesNotMatch(js, /\b(role|rol|isAdmin|permission|permiso)s?\b\s*[=:!]/i, "no debe codificar permisos en JavaScript");
+  assert.match(js, /visible\(/);
+  assert.match(js, /\.click\(\)/);
+});
