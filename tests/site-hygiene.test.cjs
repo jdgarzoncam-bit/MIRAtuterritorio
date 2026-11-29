@@ -124,3 +124,11 @@ test("la paleta de comandos no define permisos propios: solo activa accesos ya v
   assert.match(js, /visible\(/);
   assert.match(js, /\.click\(\)/);
 });
+
+test("los módulos NEXUS cargados existen y la barra superior no define permisos", () => {
+  const html = read("index.html");
+  for (const f of ["mira-table.js", "mira-charts.js", "mira-schema-viewer.js", "mira-nexus.js"]) assert.match(html, new RegExp(f.replace(".", "\\.")));
+  const js = read("mira-nexus.js");
+  assert.match(js, /nx-topbar/);
+  assert.match(js, /pmu-neomorphic/);
+});

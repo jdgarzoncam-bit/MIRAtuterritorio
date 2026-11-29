@@ -17,10 +17,14 @@ Licencias: Geist (SIL OFL 1.1) y Lucide (ISC) permiten uso libre; en esta fase *
 - Acceso rediseñado (mismos ids y lógica; PIN, sesión y bloqueos no cambian), iconos SVG en lugar de emojis en esa vista, objetivos táctiles ≥ 44 px.
 - Paleta de comandos: lista únicamente accesos que **ya están visibles y habilitados** para el usuario y los activa con `click()`; cada módulo conserva su autorización y la base de datos su RLS.
 
-## Pendiente (siguientes fases, en este orden)
-1. Barra superior + navegación lateral colapsable + migas de pan (reutilizando la navegación existente).
-2. Tabla avanzada propia sin dependencias (virtualizada, paginación en servidor, filtros, columnas, CSV/Excel) — se descartó AG Grid porque Excel/servidor/agrupación son de pago.
-3. Rediseño por módulo (Actividades, Participantes, InfoMIRA solo lectura, Testigos, Mapa, Reporte ciudadano, Control administrativo).
-4. Visor de esquema de solo lectura (requiere una RPC solo-admin en QA; no se crea en producción sin autorización).
-5. Gráficos con datos reales (SVG propio o Chart.js/ECharts, ambos gratuitos), evaluación MapLibre + OpenFreeMap.
-6. Deuda: `style.css` tiene reglas `!important` superpuestas del login (líneas ~2633, 2790, 7436) y 146 `backdrop-filter`; se consolidarán al migrar cada vista.
+## Fase 2 (2026-11-29)
+| # | Punto | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Barra superior, migas, búsqueda universal, estado de conexión | Hecho (escritorio; en móvil se conserva la navegación actual) | Capturas Playwright; migas = módulo desplegado; el menú lateral colapsable ya existía y se reutiliza |
+| 2 | Tabla avanzada propia (`mira-table.js`) | Componente hecho y probado; **aún sin conectar a un módulo** | 100 000 filas sintéticas → 16 filas en el DOM; ordenar, filtrar, paginar, columnas, densidad, CSV seguro (anti-fórmulas); 6 pruebas unitarias |
+| 3 | Rediseño por módulo | **Pendiente**: requiere conectar cada módulo a la tabla/estados nuevos y datos QA | Se hará módulo por módulo para no romper reglas de negocio |
+| 4 | Visor de esquema solo lectura | Hecho en QA: `migrations/qa/20261128_admin_schema_overview.sql` + `mira-schema-viewer.js` + `getSchemaOverview()` | Probada en transacción revertida (22 tablas, 34 funciones, no admin → 42501); **no aplicada en producción** (requiere autorización) |
+| 5 | Gráficos con datos reales | Componente SVG listo (`mira-charts.js`, estado vacío sin inventar datos); falta alimentarlo desde cada módulo. MapLibre: sin evaluar (sin red para medir) | Prueba unitaria |
+| 6 | Control administrativo | Ya existen aprobar/suspender/reactivar, roles, matriz de permisos por módulo y auditoría con RLS. **Falta** revocar sesiones: Neon Auth lo hace con su API de administración (clave de servidor), que no puede vivir en el frontend | Requiere una función de borde/servidor y tu autorización |
+
+Siguientes pasos sugeridos: conectar la tabla a «Base de datos general» (lectura paginada en servidor con `fetchPage`), luego Actividades y Testigos; activar el visor de esquema en QA dentro de Control administrativo.

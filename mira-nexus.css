@@ -194,3 +194,17 @@ body.theme-light #adminCardContainer .login-btn { color: #fff; }
 .nx-table-pager { display: inline-flex; align-items: center; gap: 6px; }
 .nx-chart-bar { fill: var(--nx-cyan); } .nx-chart-label, .nx-chart-value { fill: var(--nx-text); font: 500 12px var(--nx-font); font-variant-numeric: tabular-nums; }
 .nx-chart-empty { color: var(--nx-text-muted); }
+
+/* ---------- 8. Barra superior ---------- */
+.nx-topbar { position: fixed; top: 16px; left: 350px; right: 16px; z-index: var(--nx-z2); display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 8px 4px 18px; border-radius: 999px; background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-shadow-1); color: var(--nx-text); font-family: var(--nx-font); max-width: 720px; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nx-topbar { background: var(--nx-glass-1); -webkit-backdrop-filter: blur(var(--nx-blur)) saturate(140%); backdrop-filter: blur(var(--nx-blur)) saturate(140%); } }
+.nx-topbar[hidden] { display: none; }
+.nx-crumbs { flex: 1; min-width: 0; } .nx-crumbs ol { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: var(--nx-fs-sm); color: var(--nx-text-muted); white-space: nowrap; overflow: hidden; }
+.nx-crumbs li + li::before { content: "›"; margin-right: 8px; color: var(--nx-text-faint); }
+.nx-crumbs li[aria-current="page"] { color: var(--nx-text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.nx-topbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--nx-glass-border); background: var(--nx-glass-2); color: var(--nx-text); font: 500 var(--nx-fs-sm) var(--nx-font); cursor: pointer; transition: border-color var(--nx-d-micro) var(--nx-ease); }
+.nx-topbtn:hover { border-color: var(--nx-cyan); } .nx-topbtn svg { width: 16px; height: 16px; color: var(--nx-cyan); }
+.nx-conn { display: inline-flex; align-items: center; gap: 6px; padding-right: 8px; font-size: var(--nx-fs-xs); color: var(--nx-text-muted); }
+.nx-conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nx-success); }
+.nx-topbar[data-online="false"] .nx-conn-dot { background: var(--nx-danger); }
+@media (max-width: 900px) { .nx-topbar { display: none !important; } }

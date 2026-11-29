@@ -119,3 +119,48 @@
   });
   window.MiraNexus = { openCommandPalette: open, closeCommandPalette: close };
 })();
+
+/* ---- Barra superior NEXUS (solo escritorio, solo Centro de Operaciones) ----
+   Migas de pan = módulo desplegado en la navegación existente; búsqueda universal = paleta de comandos;
+   estado de conexión = navigator.onLine. No reemplaza la navegación ni la ubicación/volver actuales. */
+(function () {
+  "use strict";
+  var bar, crumb, dot, label;
+  function icon(path) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>"; }
+  function build() {
+    bar = document.createElement("header");
+    bar.className = "nx-topbar";
+    bar.setAttribute("role", "banner");
+    bar.hidden = true;
+    bar.innerHTML =
+      '<nav class="nx-crumbs" aria-label="Ubicación"><ol><li>Centro de Operaciones</li></ol></nav>' +
+      '<button type="button" class="nx-topbtn nx-top-search" aria-label="Buscar módulos (Ctrl K)">' + icon('<path d="m21 21-4.3-4.3"/><circle cx="11" cy="11" r="8"/>') + '<span>Buscar</span><kbd class="nx-cmdk-kbd">Ctrl K</kbd></button>' +
+      '<span class="nx-conn" role="status"><i class="nx-conn-dot"></i><span class="nx-conn-label"></span></span>';
+    document.body.appendChild(bar);
+    crumb = bar.querySelector("ol");
+    dot = bar.querySelector(".nx-conn-dot");
+    label = bar.querySelector(".nx-conn-label");
+    bar.querySelector(".nx-top-search").addEventListener("click", function () { window.MiraNexus.openCommandPalette(); });
+    window.addEventListener("online", conn); window.addEventListener("offline", conn);
+    document.addEventListener("toggle", sync, true);
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    conn(); sync();
+  }
+  function conn() { var on = navigator.onLine; bar.dataset.online = on; label.textContent = on ? "Conectado" : "Sin conexión"; }
+  function sync() {
+    var inOps = document.body.classList.contains("pmu-neomorphic");
+    bar.hidden = !inOps;
+    if (!inOps) return;
+    var items = ["Centro de Operaciones"];
+    var open = document.querySelector("sidebar details.custom-dropdown[open] .summary-title");
+    if (open) { var c = open.cloneNode(true); var ic = c.querySelector(".neo-icon"); if (ic) ic.remove(); items.push(c.textContent.replace(/\s+/g, " ").trim()); }
+    crumb.innerHTML = "";
+    items.forEach(function (txt, i) {
+      var li = document.createElement("li");
+      li.textContent = txt;
+      if (i === items.length - 1) li.setAttribute("aria-current", "page");
+      crumb.appendChild(li);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
