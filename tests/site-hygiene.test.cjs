@@ -141,3 +141,10 @@ test("las páginas de cuenta cargan el sistema NEXUS y el traductor de errores d
   // El mensaje no debe sugerir debilitar la seguridad: solo orienta a la dirección oficial.
   assert.doesNotMatch(errs, /allow_localhost|trusted_origins\s*[:=]/);
 });
+
+test("el explorador de Base de datos general pagina en servidor con tamaño de página seleccionable", () => {
+  const app = read("app.js");
+  assert.match(app, /databasePageSize/);
+  assert.match(app, /limit:size\+1,offset:page\*size/);
+  assert.doesNotMatch(app, /listExplorerRows\([^)]*limit:26,offset:page\*25/);
+});

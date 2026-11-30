@@ -473,3 +473,27 @@ body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > 
 body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .concejal-mini-map-wrap { order: 2; }
 body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .activity-actions { order: 3; }
 body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .activity-notice { order: 4; }
+
+/* ---------- 15. Actividades: carpetas y archivos ---------- */
+body .activity-folders-grid, body #activitiesFolders { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-items: stretch; }
+body .activity-folder, body .activity-file-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; min-height: 0; text-align: left; border-radius: var(--nx-r-lg); }
+body .activity-file-card { background: var(--nx-glass-2) !important; border: 1px dashed var(--nx-glass-border) !important; color: var(--nx-text); cursor: pointer; transition: border-color var(--nx-d-panel) var(--nx-ease), transform var(--nx-d-panel) var(--nx-ease); }
+body .activity-file-card:hover { border-color: var(--nx-success) !important; transform: translateY(-3px); }
+body .activity-file-card .file-type { margin-top: auto; color: var(--nx-success); font: 700 var(--nx-fs-xs)/1 var(--nx-font); letter-spacing: .1em; }
+body .folder-icon, body .file-icon, body .empty-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 14px; font-size: 0; }
+body .folder-icon { color: var(--nx-cyan); background: color-mix(in srgb, var(--nx-cyan) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nx-cyan) 28%, transparent); }
+body .file-icon { color: var(--nx-success); background: color-mix(in srgb, var(--nx-success) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nx-success) 28%, transparent); }
+body .empty-icon { color: var(--nx-text-muted); background: var(--nx-glass-2); border: 1px solid var(--nx-glass-border); width: 56px; height: 56px; }
+body .folder-icon svg, body .file-icon svg { width: 26px; height: 26px; } body .empty-icon svg { width: 28px; height: 28px; }
+body .activity-row-btn svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+body .activity-folder-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+body .activity-state-pill { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font: 600 var(--nx-fs-xs)/1 var(--nx-font); }
+body .activity-state-pill.active { color: var(--nx-success); background: color-mix(in srgb, var(--nx-success) 14%, transparent); border: 1px solid color-mix(in srgb, var(--nx-success) 32%, transparent); }
+body .activity-state-pill.closed { color: var(--nx-text-muted); background: var(--nx-glass-2); border: 1px solid var(--nx-glass-border); }
+body .activity-state-pill.cancelled { color: var(--nx-danger); background: color-mix(in srgb, var(--nx-danger) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nx-danger) 30%, transparent); }
+body .activities-header { background: var(--nx-solid-1) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-xl) !important; box-shadow: var(--nx-shadow-1) !important; }
+body .activities-header h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); background: linear-gradient(100deg, var(--nx-cyan), var(--nx-blue) 60%, var(--nx-violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+body .activity-mobile-tabs, body .activity-tabs { background: var(--nx-glass-2) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: 999px !important; padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+body .activity-mobile-tab { min-height: 40px; border-radius: 999px !important; background: transparent !important; border: 1px solid transparent !important; color: var(--nx-text-muted) !important; box-shadow: none !important; transition: background-color var(--nx-d-micro) var(--nx-ease), color var(--nx-d-micro) var(--nx-ease); }
+body .activity-mobile-tab.active, body .activity-mobile-tab[aria-selected="true"] { background: color-mix(in srgb, var(--nx-cyan) 16%, transparent) !important; color: var(--nx-text) !important; border-color: color-mix(in srgb, var(--nx-cyan) 40%, transparent) !important; }
+body .activity-folder .folder-icon, body .activity-file-card .file-icon { width: 48px !important; height: 48px !important; align-self: flex-start; flex: none; margin: 0 0 8px !important; }
