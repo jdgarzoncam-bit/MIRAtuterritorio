@@ -274,8 +274,8 @@ body #landing-hero-overlay .hero-module-card:nth-of-type(1) { animation-delay: 1
 @media (max-width: 640px) { body .hero-modules-grid { grid-template-columns: 1fr; } body .hero-module-card:not(.admin-login-modal) { min-height: 0; padding: 18px; } .nx-hero-lead { margin-bottom: 24px; } }
 @media (prefers-reduced-motion: reduce) { body #landing-hero-overlay * { animation: none !important; } }
 
-/* Portada: un único botón «Módulos» (el interruptor rápido se activa por programa desde #landingModulesBtn) */
-body.mira-mobile-public-landing .mira-quick-toggle[aria-expanded="false"] { visibility: hidden; }
+/* Portada: botón «Módulos». En móvil se usa #landingModulesBtn (activa el interruptor por programa) y se oculta el duplicado; en escritorio se usa el interruptor rápido. */
+@media (max-width: 900px) { body.mira-mobile-public-landing .mira-quick-toggle[aria-expanded="false"] { visibility: hidden; } }
 
 /* La hoja móvil heredada vuelve a pintar iconos, flechas y separadores: se neutraliza en la portada */
 @media (max-width: 900px) {
@@ -383,3 +383,93 @@ body.pmu-neomorphic #mainSidebar details.custom-dropdown > summary { background:
 body.pmu-neomorphic #mainSidebar details.custom-dropdown > summary:hover { background: var(--nx-glass-1) !important; }
 body.pmu-neomorphic #mainSidebar details.custom-dropdown[open] > summary { background: color-mix(in srgb, var(--nx-cyan) 12%, transparent) !important; }
 body.pmu-neomorphic #mainSidebar details.custom-dropdown, body.pmu-neomorphic #mainSidebar details.custom-dropdown > summary, body.pmu-neomorphic #mainSidebar .summary-title { background-image: none !important; }
+
+/* ---------- 12. Menú superior de módulos (escritorio) ---------- */
+.nx-topbar { left: 16px; right: 16px; max-width: none; gap: 12px; min-height: 56px; padding: 6px 10px 6px 8px; }
+.nx-home { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--nx-glass-border); background: var(--nx-glass-2); color: var(--nx-text); cursor: pointer; transition: border-color var(--nx-d-micro) var(--nx-ease), color var(--nx-d-micro) var(--nx-ease); }
+.nx-home:hover { border-color: var(--nx-cyan); color: var(--nx-cyan); } .nx-home svg { width: 20px; height: 20px; }
+.nx-brand { display: flex; flex-direction: column; gap: 2px; flex: none; min-width: 0; max-width: 220px; line-height: 1.1; }
+.nx-brand strong { font: 700 var(--nx-fs-md)/1.1 var(--nx-font); letter-spacing: -.01em; white-space: nowrap; }
+.nx-brand .nx-crumbs { flex: none; } .nx-brand .nx-crumbs ol { font-size: var(--nx-fs-xs); gap: 6px; }
+.nx-brand .nx-crumbs li:last-child { max-width: 150px; text-overflow: ellipsis; overflow: hidden; }
+.nx-modnav { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 2px 4px; }
+.nx-modnav::-webkit-scrollbar { display: none; }
+.nx-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--nx-text-muted); font: 600 var(--nx-fs-sm)/1 var(--nx-font); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--nx-d-micro) var(--nx-ease), color var(--nx-d-micro) var(--nx-ease), border-color var(--nx-d-micro) var(--nx-ease); }
+.nx-chip svg { width: 18px; height: 18px; flex: none; color: var(--nx-cyan); }
+.nx-chip:hover { background: var(--nx-glass-1); color: var(--nx-text); }
+.nx-chip.is-active { color: var(--nx-text); background: color-mix(in srgb, var(--nx-cyan) 14%, transparent); border-color: color-mix(in srgb, var(--nx-cyan) 38%, transparent); }
+@media (max-width: 1500px) { .nx-chip:not(.is-active) span { display: none; } .nx-chip { padding: 0 11px; } }
+@media (max-width: 1100px) { .nx-brand { display: none; } .nx-top-search span, .nx-top-search kbd { display: none; } }
+
+/* El rail lateral deja de verse; sus paneles flotantes se anclan bajo la barra superior */
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar { visibility: hidden !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; pointer-events: none !important; }
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout { visibility: hidden; }
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible { visibility: visible !important; pointer-events: auto !important; top: 64px !important; left: 0 !important; width: min(380px, calc(100vw - 32px)) !important; max-width: min(380px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 140px) !important;
+  background: var(--nx-solid-1) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-lg) !important; box-shadow: var(--nx-shadow-3) !important; clip-path: none !important; transform: none !important; }
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout { transition: opacity var(--nx-d-menu) var(--nx-ease) !important; clip-path: none !important; transform: none !important; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible { background: color-mix(in srgb, var(--nx-panel) 90%, transparent) !important; -webkit-backdrop-filter: blur(22px) saturate(140%) !important; backdrop-filter: blur(22px) saturate(140%) !important; } }
+/* Tarjeta de metas: abajo a la izquierda, compacta */
+body.nx-topnav-on #adminDashboardCard { left: 16px !important; bottom: 16px !important; top: auto !important; width: 300px; border-radius: var(--nx-r-lg) !important; border: 1px solid var(--nx-glass-border) !important; background: var(--nx-solid-1) !important; box-shadow: var(--nx-shadow-1) !important; }
+
+/* ---------- 13. Dinamismo del título y de las tarjetas ---------- */
+body .hero-title { font-weight: 800; letter-spacing: -.035em; text-transform: uppercase; text-shadow: 0 0 40px color-mix(in srgb, var(--nx-blue) 35%, transparent); animation: nxRise var(--nx-d-screen) var(--nx-ease-out) both, nxBreath 6s ease-in-out 1s infinite; }
+body .hero-title-cyan { background: linear-gradient(100deg, var(--nx-cyan), var(--nx-blue) 40%, var(--nx-violet) 60%, var(--nx-cyan)); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: none; text-shadow: none; animation: nxShine 7s linear infinite; }
+@keyframes nxShine { from { background-position: 0% 0 } to { background-position: -220% 0 } }
+@keyframes nxBreath { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+.hero-module-card:not(.admin-login-modal)::before, .activity-folder::before { background: radial-gradient(260px 200px at var(--mx, 30%) var(--my, 0%), color-mix(in srgb, var(--nx-cyan) 22%, transparent), transparent 70%) !important; }
+.activity-folder { position: relative; overflow: hidden; }
+.activity-folder::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--nx-d-panel) var(--nx-ease); }
+.activity-folder:hover::before { opacity: 1; }
+/* Aurora ambiental lenta (solo transform; se detiene con movimiento reducido o en móvil) */
+body #landing-hero-overlay { position: relative; }
+@media (min-width: 901px) {
+  body #landing-hero-overlay::after { display: block !important; content: ""; position: absolute; left: 50%; top: -20%; width: 70vmax; height: 70vmax; margin-left: -35vmax; z-index: -1; pointer-events: none; height: 70vmax; bottom: auto;
+    background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--nx-cyan) 14%, transparent), transparent 35%, color-mix(in srgb, var(--nx-violet) 14%, transparent), transparent 70%); filter: blur(60px); border-radius: 50%; animation: nxSpin 60s linear infinite; }
+}
+@keyframes nxSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { body .hero-title, body .hero-title-cyan, body #landing-hero-overlay::after { animation: none !important; } }
+@media (max-width: 900px) { body .hero-title-cyan { animation-duration: 9s; } }
+
+/* Botón «Módulos» y panel rápido de la portada con el mismo lenguaje de la barra superior */
+body .mira-quick-toggle { min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); color: var(--nx-text); font: 600 var(--nx-fs-md)/1 var(--nx-font); box-shadow: var(--nx-shadow-1); transition: border-color var(--nx-d-micro) var(--nx-ease), transform var(--nx-d-button) var(--nx-ease); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body .mira-quick-toggle { background: var(--nx-glass-1); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); } }
+body .mira-quick-toggle:hover { border-color: var(--nx-cyan); } body .mira-quick-toggle:active { transform: scale(.97); }
+body .mira-quick-toggle-icon { color: var(--nx-cyan); }
+body .mira-quick-panel { background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-lg); box-shadow: var(--nx-shadow-3); }
+body .mira-quick-item { min-height: 48px; border-radius: var(--nx-r-sm); background: var(--nx-glass-2); }
+body .mira-quick-item:hover:not(:disabled) { border-color: var(--nx-cyan); background: color-mix(in srgb, var(--nx-cyan) 10%, transparent); }
+
+/* ---------- 14. Estructura común de formularios ----------
+   Rejilla de 2 columnas en escritorio (1 en móvil), campos alineados por la base, campos largos y avisos a ancho completo,
+   y botones con ancho natural (nunca estirados a toda la fila en pantallas grandes). */
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; align-items: start; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .concejal-field { margin: 8px 0; min-width: 0; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > :is(.concejal-mini-map-wrap, .activity-actions, .activity-notice, h2, h3, h4, p, fieldset, .concejal-field:has(textarea), .full) { grid-column: 1 / -1; }
+body .activity-form-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); align-items: end; gap: 16px 20px; }
+body .activity-form-grid > label { margin: 0; min-width: 0; }
+body .activity-form-grid > .activity-lookup-btn, body .activity-public-lookup button { min-height: 44px; width: 100%; align-self: end; }
+body .activity-public-form { align-items: end; }
+body .activity-actions, body .activity-public-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+body .activity-actions > button, body .activity-public-actions > button, body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) .login-btn {
+  flex: 0 0 auto; width: auto !important; min-width: 180px; max-width: 100%; min-height: 46px; padding: 0 24px; border-radius: var(--nx-r-sm); font: 700 var(--nx-fs-md)/1 var(--nx-font);
+}
+body .activity-actions > button.login-btn, body .activity-public-actions > button:not(.secondary), body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) .login-btn { color: #04101C; border: 0; background: linear-gradient(135deg, var(--nx-cyan), var(--nx-blue)); }
+body.theme-light .activity-actions > button.login-btn, body.theme-light .activity-public-actions > button:not(.secondary) { color: #fff; }
+body .activity-public-actions > button:disabled { opacity: .55; }
+body .activity-public-actions > button.secondary { background: var(--nx-glass-2); color: var(--nx-text); border: 1px solid var(--nx-glass-border); }
+body .concejal-field input, body .concejal-field textarea, body .concejal-field select, body .pqrs-form-grid :is(input, select, textarea), body .activity-public-form :is(input:not([type=checkbox]), select) {
+  min-height: 44px; font: 400 16px var(--nx-font); color: var(--nx-text); background: var(--nx-solid-2) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-sm) !important; box-sizing: border-box;
+}
+body .concejal-field textarea, body .pqrs-form-grid textarea { min-height: 96px; }
+body :is(.concejal-field, .pqrs-form-grid, .activity-public-form) :is(input, select, textarea):focus { border-color: var(--nx-cyan) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-cyan) 28%, transparent) !important; outline: none; }
+body .pqrs-form-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 20px; align-items: start; }
+@media (max-width: 760px) {
+  body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) { grid-template-columns: 1fr; }
+  body .activity-actions > button, body .activity-public-actions > button { flex: 1 1 100%; }
+}
+/* Orden visual: campos cortos en pareja, texto largo debajo, luego mapa, acciones y avisos */
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .concejal-field:has(textarea) { order: 1; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .concejal-mini-map-wrap { order: 2; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .activity-actions { order: 3; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .activity-notice { order: 4; }

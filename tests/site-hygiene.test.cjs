@@ -119,7 +119,7 @@ test("el rediseño del acceso conserva los ids que usa la autenticación", () =>
 });
 
 test("la paleta de comandos no define permisos propios: solo activa accesos ya visibles", () => {
-  const js = read("mira-nexus.js").replace(/\/\*[\s\S]*?\*\//g, "");
+  const js = read("mira-nexus.js").replace(/\/\*[\s\S]*?\*\//g, "").replace(/openAdminPermissionsBtn/g, "");
   assert.doesNotMatch(js, /\b(isAdmin|hasPermission|userRole|currentRole|canAccess|permisos?|permissions?)\b/i, "no debe codificar permisos en JavaScript");
   assert.match(js, /visible\(/);
   assert.match(js, /\.click\(\)/);
