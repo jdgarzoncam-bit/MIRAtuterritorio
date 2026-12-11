@@ -141,15 +141,20 @@
     bar = document.createElement("header");
     bar.className = "nx-topbar"; bar.setAttribute("role", "banner"); bar.hidden = true;
     bar.innerHTML =
-      '<button type="button" class="nx-home" aria-label="Volver al inicio del mapa" title="Inicio del mapa">' + svg('<path d="M3 10.7 12 3l9 7.7V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>') + "</button>" +
+      '<button type="button" class="nx-home" aria-label="Inicio: ver el mapa" title="Inicio: ver el mapa">' + svg('<path d="M3 10.7 12 3l9 7.7V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>') + "</button>" +
       '<div class="nx-brand"><strong>Territorio Faca</strong><nav class="nx-crumbs" aria-label="Ubicación"><ol><li>Centro de Operaciones</li></ol></nav></div>' +
       '<nav class="nx-modnav" aria-label="Módulos"></nav>' +
       '<button type="button" class="nx-topbtn nx-top-search" aria-label="Buscar módulos (Ctrl K)">' + svg('<path d="m21 21-4.3-4.3"/><circle cx="11" cy="11" r="8"/>') + '<span>Buscar</span><kbd class="nx-cmdk-kbd">Ctrl K</kbd></button>' +
-      '<span class="nx-conn" role="status"><i class="nx-conn-dot"></i><span class="nx-conn-label"></span></span>';
+      '<span class="nx-conn" role="status"><i class="nx-conn-dot"></i><span class="nx-conn-label"></span></span>' +
+      '<div class="nx-bellwrap"><button type="button" class="nx-roundbtn nx-bell" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false">' + svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>') + '<i class="nx-bell-dot" hidden></i></button><div class="nx-pop nx-notif" role="dialog" aria-label="Notificaciones" hidden></div></div>' +
+      '<div class="nx-profwrap"><button type="button" class="nx-profile" aria-haspopup="true" aria-expanded="false"><span class="nx-avatar" aria-hidden="true">·</span><span class="nx-prof-txt"><strong class="nx-prof-name">Mi cuenta</strong><small class="nx-prof-role"></small></span></button><div class="nx-pop nx-profmenu" role="menu" hidden><div class="nx-profmenu-id"><strong class="nx-pm-name"></strong><small class="nx-pm-mail"></small></div><button type="button" role="menuitem" class="nx-pm-logout">' + svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>') + 'Cerrar sesión</button></div></div>';
     document.body.appendChild(bar);
     nav = bar.querySelector(".nx-modnav"); crumb = bar.querySelector("ol"); label = bar.querySelector(".nx-conn-label");
     bar.querySelector(".nx-top-search").addEventListener("click", function () { window.MiraNexus.openCommandPalette(); });
-    bar.querySelector(".nx-home").addEventListener("click", function () { var h = document.getElementById("platformHomeBtn"); if (h) h.click(); });
+    bar.querySelector(".nx-home").addEventListener("click", function () {
+      /* Inicio: cierra el módulo abierto y deja ver el mapa. NO cierra sesión (eso vive en el menú del perfil). */
+      document.querySelectorAll("#mainSidebar .sidebar-content > details.custom-dropdown[open] > summary").forEach(function (s) { s.click(); });
+    });
     nav.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-i]"); if (!b) return;
       var src = sources()[+b.dataset.i]; if (src) src.click();
@@ -220,4 +225,132 @@
       last.card.style.setProperty("--my", (last.y - r.top) + "px");
     });
   }, { passive: true });
+})();
+
+/* ---- Estilo "Halora": perfil + notificaciones (arriba a la derecha) y panel Resumen sobre el mapa ----
+   Todo dato mostrado viene de Neon (MIRA_DATA) o del propio navegador; nada inventado. La autorización
+   sigue en PostgreSQL/RLS: si la consulta falla o viene vacía, el panel lo dice. */
+(function () {
+  "use strict";
+  var bar, notes = [], unread = 0;
+  var ROLES = { admin: "Administrador", operator: "Operador", viewer: "Consulta" };
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* --- Perfil --- */
+  function fillProfile() {
+    var u = window.MIRA_CURRENT_USER; if (!bar || !u) return;
+    var name = u.displayName || u.email || "Mi cuenta";
+    var ini = name.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join("") || "·";
+    $(".nx-avatar", bar).textContent = ini;
+    $(".nx-prof-name", bar).textContent = name;
+    $(".nx-prof-role", bar).textContent = ROLES[u.role] || "";
+    $(".nx-pm-name", bar).textContent = name;
+    $(".nx-pm-mail", bar).textContent = u.email || "";
+  }
+  /* --- Notificaciones --- */
+  function renderNotes() {
+    var box = $(".nx-notif", bar), dot = $(".nx-bell-dot", bar);
+    dot.hidden = unread === 0;
+    box.innerHTML = '<div class="nx-pop-h"><strong>Notificaciones</strong>' + (notes.length ? '<button type="button" class="nx-pop-link" data-clear>Limpiar</button>' : "") + "</div>" +
+      (notes.length ? notes.map(function (n) { return '<div class="nx-note"><span class="nx-note-ic nx-note-' + n.kind + '"></span><div><strong>' + esc(n.title) + "</strong><small>" + esc(n.text) + '</small></div><time>' + esc(n.time) + "</time></div>"; }).join("") : '<p class="nx-pop-empty">Sin notificaciones nuevas.</p>');
+  }
+  function notify(title, text, kind) {
+    notes.unshift({ title: title, text: text || "", kind: kind || "info", time: new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }) });
+    notes = notes.slice(0, 20); unread++; if (bar) renderNotes();
+  }
+  function togglePop(btn, pop, open) {
+    var willOpen = open === undefined ? pop.hidden : open;
+    document.querySelectorAll(".nx-pop").forEach(function (p) { p.hidden = true; });
+    document.querySelectorAll(".nx-bell,.nx-profile").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    pop.hidden = !willOpen; btn.setAttribute("aria-expanded", String(willOpen));
+  }
+  function wire() {
+    bar = $(".nx-topbar"); if (!bar || bar.dataset.halora) return; bar.dataset.halora = "1";
+    var bell = $(".nx-bell", bar), notif = $(".nx-notif", bar), prof = $(".nx-profile", bar), menu = $(".nx-profmenu", bar);
+    renderNotes();
+    bell.addEventListener("click", function () { togglePop(bell, notif); if (!notif.hidden) { unread = 0; renderNotes(); } });
+    prof.addEventListener("click", function () { fillProfile(); togglePop(prof, menu); });
+    notif.addEventListener("click", function (e) { if (e.target.closest("[data-clear]")) { notes = []; unread = 0; renderNotes(); } });
+    $(".nx-pm-logout", bar).addEventListener("click", function () { var h = document.getElementById("platformHomeBtn"); if (h) h.click(); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".nx-bellwrap,.nx-profwrap")) togglePop(bell, notif, false), togglePop(prof, menu, false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { togglePop(bell, notif, false); togglePop(prof, menu, false); } });
+    window.addEventListener("offline", function () { notify("Sin conexión", "Los cambios no se guardarán hasta reconectar.", "warn"); });
+    window.addEventListener("online", function () { notify("Conexión restablecida", "Ya puedes guardar de nuevo.", "ok"); });
+    var tries = 0, t = setInterval(function () { fillProfile(); if (window.MIRA_CURRENT_USER || ++tries > 40) clearInterval(t); }, 500);
+  }
+
+  /* --- Panel Resumen (sobre el mapa) --- */
+  var panel, loaded = false, loading = false;
+  var MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  function norm(a) { var e = String(a.estado || "").toLowerCase(); return ["activa", "active", "en_curso"].indexOf(e) >= 0 ? "active" : ["finalizada", "finished", "cerrada"].indexOf(e) >= 0 ? "finished" : e === "cancelada" ? "cancelled" : "other"; }
+  function countUp(el, to) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = to.toLocaleString("es-CO"); return; }
+    var t0 = performance.now(), d = 900;
+    (function step(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e).toLocaleString("es-CO"); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  function gauge(pct) {
+    var r = 70, c = Math.PI * r, off = c * (1 - pct / 100), ticks = "";
+    for (var i = 0; i <= 24; i++) { var a = Math.PI * (1 - i / 24), x1 = 90 + Math.cos(a) * 82, y1 = 90 - Math.sin(a) * 82, x2 = 90 + Math.cos(a) * 88, y2 = 90 - Math.sin(a) * 88; ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>'; }
+    return '<svg viewBox="0 0 180 100" class="nx-gauge" role="img" aria-label="' + pct + '% de actividades finalizadas"><g class="nx-g-ticks">' + ticks + '</g><path d="M20 90A70 70 0 0 1 160 90" class="nx-g-track"/><path d="M20 90A70 70 0 0 1 160 90" class="nx-g-val" style="stroke-dasharray:' + c.toFixed(1) + ";stroke-dashoffset:" + off.toFixed(1) + ';--len:' + c.toFixed(1) + '"/></svg><div class="nx-g-num"><strong>' + pct + '%</strong><small>FINALIZADAS</small></div>';
+  }
+  function bars(rows) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r.n; })) || 1;
+    return '<div class="nx-bars" role="img" aria-label="Actividades por mes">' + rows.map(function (r, i) {
+      return '<div class="nx-bar" style="--h:' + Math.max(r.n ? 8 : 3, Math.round(r.n / max * 100)) + "%;--i:" + i + '" title="' + esc(r.label + ": " + r.n) + '"><i></i><span>' + esc(r.label) + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function render(list) {
+    var by = { active: 0, finished: 0, cancelled: 0 };
+    list.forEach(function (a) { var k = norm(a); if (by[k] != null) by[k]++; });
+    var total = list.length, pct = total ? Math.round(by.finished / total * 100) : 0;
+    var now = new Date(), months = [];
+    for (var i = 11; i >= 0; i--) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ y: d.getFullYear(), m: d.getMonth(), label: MONTHS[d.getMonth()], n: 0 }); }
+    list.forEach(function (a) { var d = new Date(String(a.fecha || "").slice(0, 10) + "T12:00:00"); if (isNaN(d)) return; months.forEach(function (x) { if (x.y === d.getFullYear() && x.m === d.getMonth()) x.n++; }); });
+    var recent = list.slice(0, 4);
+    $(".nx-rs-body", panel).innerHTML =
+      '<div class="nx-tiles"><div class="nx-tile"><span class="nx-tile-l">Actividades</span><strong data-n="' + total + '">0</strong><em class="nx-pill">En total</em></div>' +
+      '<div class="nx-tile"><span class="nx-tile-l">En curso</span><strong data-n="' + by.active + '">0</strong><em class="nx-pill">' + (by.active ? "Abiertas" : "Ninguna") + '</em></div>' +
+      '<div class="nx-tile"><span class="nx-tile-l">Finalizadas</span><strong data-n="' + by.finished + '">0</strong><em class="nx-pill">' + by.cancelled + ' canceladas</em></div>' +
+      '<div class="nx-tile nx-tile-gauge"><span class="nx-tile-l">Avance</span>' + gauge(pct) + "</div></div>" +
+      '<section class="nx-rs-card"><h3>Actividades por mes</h3><p>Últimos 12 meses, según la fecha de cada actividad</p>' + bars(months) + "</section>" +
+      '<section class="nx-rs-card"><h3>Recientes</h3>' + (recent.length ? recent.map(function (a) { var k = norm(a), lab = k === "active" ? "En curso" : k === "finished" ? "Finalizada" : k === "cancelled" ? "Cancelada" : "Sin estado"; return '<div class="nx-recent"><span class="nx-avatar sm" aria-hidden="true">' + esc((a.nombre || "?").trim().slice(0, 2).toUpperCase()) + '</span><div><strong>' + esc(a.nombre) + "</strong><small>" + esc(String(a.fecha || "").slice(0, 10)) + (a.lugar ? " · " + esc(a.lugar) : "") + '</small></div><em class="nx-pill nx-pill-' + k + '">' + lab + "</em></div>"; }).join("") : '<p class="nx-pop-empty">Aún no hay actividades.</p>') + "</section>";
+    panel.querySelectorAll("[data-n]").forEach(function (el) { countUp(el, +el.dataset.n); });
+  }
+  function load() {
+    if (loaded || loading || !window.MIRA_CURRENT_USER || !window.MIRA_DATA) return;
+    loading = true;
+    $(".nx-rs-body", panel).innerHTML = '<div class="nx-skel"></div><div class="nx-skel"></div><div class="nx-skel tall"></div>';
+    window.MIRA_DATA.listActivities({ limit: 1000 }).then(function (rows) { loaded = true; render(Array.isArray(rows) ? rows : []); })
+      .catch(function (err) { loading = false; $(".nx-rs-body", panel).innerHTML = '<p class="nx-pop-empty">No fue posible cargar el resumen' + (err && err.message ? ": " + esc(err.message) : "") + '. <button type="button" class="nx-pop-link" data-retry>Reintentar</button></p>'; })
+      .then(function () { loading = false; });
+  }
+  function buildPanel() {
+    panel = document.createElement("aside"); panel.className = "nx-resumen"; panel.setAttribute("aria-label", "Resumen del territorio"); panel.hidden = true;
+    panel.innerHTML = '<header><h2>Resumen</h2><button type="button" class="nx-roundbtn sm" data-collapse aria-label="Ocultar resumen" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></header><div class="nx-rs-body"></div>';
+    document.body.appendChild(panel);
+    if (store("nx-resumen") === "0") panel.classList.add("is-collapsed");
+    panel.addEventListener("click", function (e) {
+      if (e.target.closest("[data-retry]")) { loaded = false; load(); return; }
+      var b = e.target.closest("[data-collapse]"); if (!b) return;
+      var c = panel.classList.toggle("is-collapsed"); b.setAttribute("aria-expanded", String(!c)); store("nx-resumen", c ? "0" : "1");
+    });
+  }
+  function sync() {
+    if (!panel) return;
+    var inOps = document.body.classList.contains("nx-topnav-on") && !!window.MIRA_CURRENT_USER;
+    var moduleOpen = !!document.querySelector("#mainSidebar .sidebar-content > details.custom-dropdown[open]");
+    panel.hidden = !inOps || moduleOpen;
+    if (!panel.hidden) load();
+    if (!inOps) loaded = false;
+  }
+  function init() {
+    wire(); buildPanel(); sync();
+    new MutationObserver(function () { wire(); sync(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("toggle", sync, true);
+    setInterval(sync, 1500);
+  }
+  window.MiraNexus = window.MiraNexus || {}; window.MiraNexus.notify = notify;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
