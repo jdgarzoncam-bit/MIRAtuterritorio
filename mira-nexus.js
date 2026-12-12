@@ -281,74 +281,71 @@
     var tries = 0, t = setInterval(function () { fillProfile(); if (window.MIRA_CURRENT_USER || ++tries > 40) clearInterval(t); }, 500);
   }
 
-  /* --- Panel Resumen (sobre el mapa) --- */
-  var panel, loaded = false, loading = false;
-  var MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
-  function norm(a) { var e = String(a.estado || "").toLowerCase(); return ["activa", "active", "en_curso"].indexOf(e) >= 0 ? "active" : ["finalizada", "finished", "cerrada"].indexOf(e) >= 0 ? "finished" : e === "cancelada" ? "cancelled" : "other"; }
+  /* --- Panel Resumen electoral (sobre el mapa): datos de la base electoral Concejo Facatativá 2019/2023 --- */
+  var panel, year = "2023";
+  var fmt = function (n) { return Number(n || 0).toLocaleString("es-CO"); };
   function countUp(el, to) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = to.toLocaleString("es-CO"); return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt(to); return; }
     var t0 = performance.now(), d = 900;
-    (function step(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e).toLocaleString("es-CO"); if (k < 1) requestAnimationFrame(step); })(t0);
+    (function step(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); })(t0);
   }
-  function gauge(pct) {
-    var r = 70, c = Math.PI * r, off = c * (1 - pct / 100), ticks = "";
+  function gauge(pct, text, sub) {
+    var r = 70, c = Math.PI * r, shown = Math.max(0, Math.min(100, pct)), off = c * (1 - shown / 100), ticks = "";
     for (var i = 0; i <= 24; i++) { var a = Math.PI * (1 - i / 24), x1 = 90 + Math.cos(a) * 82, y1 = 90 - Math.sin(a) * 82, x2 = 90 + Math.cos(a) * 88, y2 = 90 - Math.sin(a) * 88; ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>'; }
-    return '<svg viewBox="0 0 180 100" class="nx-gauge" role="img" aria-label="' + pct + '% de actividades finalizadas"><g class="nx-g-ticks">' + ticks + '</g><path d="M20 90A70 70 0 0 1 160 90" class="nx-g-track"/><path d="M20 90A70 70 0 0 1 160 90" class="nx-g-val" style="stroke-dasharray:' + c.toFixed(1) + ";stroke-dashoffset:" + off.toFixed(1) + ';--len:' + c.toFixed(1) + '"/></svg><div class="nx-g-num"><strong>' + pct + '%</strong><small>FINALIZADAS</small></div>';
+    return '<svg viewBox="0 0 180 100" class="nx-gauge" role="img" aria-label="' + esc(text + " " + sub) + '"><g class="nx-g-ticks">' + ticks + '</g><path d="M20 90A70 70 0 0 1 160 90" class="nx-g-track"/><path d="M20 90A70 70 0 0 1 160 90" class="nx-g-val" style="stroke-dasharray:' + c.toFixed(1) + ";stroke-dashoffset:" + off.toFixed(1) + ';--len:' + c.toFixed(1) + '"/></svg><div class="nx-g-num"><strong>' + esc(text) + "</strong><small>" + esc(sub) + "</small></div>";
   }
   function bars(rows) {
     var max = Math.max.apply(null, rows.map(function (r) { return r.n; })) || 1;
-    return '<div class="nx-bars" role="img" aria-label="Actividades por mes">' + rows.map(function (r, i) {
-      return '<div class="nx-bar" style="--h:' + Math.max(r.n ? 8 : 3, Math.round(r.n / max * 100)) + "%;--i:" + i + '" title="' + esc(r.label + ": " + r.n) + '"><i></i><span>' + esc(r.label) + "</span></div>";
+    return '<div class="nx-bars" style="grid-template-columns:repeat(' + rows.length + ',1fr)" role="img" aria-label="Votos por zona">' + rows.map(function (r, i) {
+      return '<div class="nx-bar" style="--h:' + Math.max(r.n ? 8 : 3, Math.round(r.n / max * 100)) + "%;--i:" + i + '" title="' + esc(r.label + ": " + fmt(r.n) + " votos") + '"><b>' + fmt(r.n) + "</b><i></i><span>" + esc(r.label) + "</span></div>";
     }).join("") + "</div>";
   }
-  function render(list) {
-    var by = { active: 0, finished: 0, cancelled: 0 };
-    list.forEach(function (a) { var k = norm(a); if (by[k] != null) by[k]++; });
-    var total = list.length, pct = total ? Math.round(by.finished / total * 100) : 0;
-    var now = new Date(), months = [];
-    for (var i = 11; i >= 0; i--) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ y: d.getFullYear(), m: d.getMonth(), label: MONTHS[d.getMonth()], n: 0 }); }
-    list.forEach(function (a) { var d = new Date(String(a.fecha || "").slice(0, 10) + "T12:00:00"); if (isNaN(d)) return; months.forEach(function (x) { if (x.y === d.getFullYear() && x.m === d.getMonth()) x.n++; }); });
-    var recent = list.slice(0, 4);
-    $(".nx-rs-body", panel).innerHTML =
-      '<div class="nx-tiles"><div class="nx-tile"><span class="nx-tile-l">Actividades</span><strong data-n="' + total + '">0</strong><em class="nx-pill">En total</em></div>' +
-      '<div class="nx-tile"><span class="nx-tile-l">En curso</span><strong data-n="' + by.active + '">0</strong><em class="nx-pill">' + (by.active ? "Abiertas" : "Ninguna") + '</em></div>' +
-      '<div class="nx-tile"><span class="nx-tile-l">Finalizadas</span><strong data-n="' + by.finished + '">0</strong><em class="nx-pill">' + by.cancelled + ' canceladas</em></div>' +
-      '<div class="nx-tile nx-tile-gauge"><span class="nx-tile-l">Avance</span>' + gauge(pct) + "</div></div>" +
-      '<section class="nx-rs-card"><h3>Actividades por mes</h3><p>Últimos 12 meses, según la fecha de cada actividad</p>' + bars(months) + "</section>" +
-      '<section class="nx-rs-card"><h3>Recientes</h3>' + (recent.length ? recent.map(function (a) { var k = norm(a), lab = k === "active" ? "En curso" : k === "finished" ? "Finalizada" : k === "cancelled" ? "Cancelada" : "Sin estado"; return '<div class="nx-recent"><span class="nx-avatar sm" aria-hidden="true">' + esc((a.nombre || "?").trim().slice(0, 2).toUpperCase()) + '</span><div><strong>' + esc(a.nombre) + "</strong><small>" + esc(String(a.fecha || "").slice(0, 10)) + (a.lugar ? " · " + esc(a.lugar) : "") + '</small></div><em class="nx-pill nx-pill-' + k + '">' + lab + "</em></div>"; }).join("") : '<p class="nx-pop-empty">Aún no hay actividades.</p>') + "</section>";
-    panel.querySelectorAll("[data-n]").forEach(function (el) { countUp(el, +el.dataset.n); });
-  }
-  function load() {
-    if (loaded || loading || !window.MIRA_CURRENT_USER || !window.MIRA_DATA) return;
-    loading = true;
-    $(".nx-rs-body", panel).innerHTML = '<div class="nx-skel"></div><div class="nx-skel"></div><div class="nx-skel tall"></div>';
-    window.MIRA_DATA.listActivities({ limit: 1000 }).then(function (rows) { loaded = true; render(Array.isArray(rows) ? rows : []); })
-      .catch(function (err) { loading = false; $(".nx-rs-body", panel).innerHTML = '<p class="nx-pop-empty">No fue posible cargar el resumen' + (err && err.message ? ": " + esc(err.message) : "") + '. <button type="button" class="nx-pop-link" data-retry>Reintentar</button></p>'; })
-      .then(function () { loading = false; });
+  function render() {
+    var data = window["MTT_ELECTORAL_" + year], body = $(".nx-rs-body", panel);
+    panel.querySelectorAll("[data-year]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.year === year)); });
+    if (!data || !Array.isArray(data.puestos) || !data.puestos.length) { body.innerHTML = '<p class="nx-pop-empty">No hay datos electorales disponibles para ' + esc(year) + ".</p>"; return; }
+    var P = data.puestos, sum = function (k) { return P.reduce(function (a, x) { return a + Number(x[k] || 0); }, 0); };
+    var total = sum("votosTotales"), mesas = sum("mesas"), blanco = sum("votosBlanco"), nulos = sum("votosNulos"), diana = sum("votosDiana");
+    var pct = total ? diana / total * 100 : 0;
+    var zonas = {}; P.forEach(function (x) { zonas[x.zona] = (zonas[x.zona] || 0) + Number(x.votosTotales || 0); });
+    var zrows = Object.keys(zonas).sort(function (a, b) { return a - b; }).map(function (z) { return { label: "Z" + z, n: zonas[z] }; });
+    var top = P.slice().sort(function (a, b) { return b.votosTotales - a.votosTotales; }).slice(0, 4);
+    body.innerHTML =
+      '<div class="nx-tiles"><div class="nx-tile"><span class="nx-tile-l">Votos totales</span><strong data-n="' + total + '">0</strong><em class="nx-pill">Concejo ' + esc(year) + '</em></div>' +
+      '<div class="nx-tile"><span class="nx-tile-l">Puestos</span><strong data-n="' + P.length + '">0</strong><em class="nx-pill">' + zrows.length + ' zonas</em></div>' +
+      '<div class="nx-tile"><span class="nx-tile-l">Mesas</span><strong data-n="' + mesas + '">0</strong><em class="nx-pill">' + fmt(Math.round(total / (mesas || 1))) + ' votos/mesa</em></div>' +
+      '<div class="nx-tile nx-tile-gauge"><span class="nx-tile-l">Diana M. Morales</span>' + gauge(pct, pct.toFixed(1).replace(".", ",") + "%", fmt(diana) + " VOTOS") + "</div></div>" +
+      '<section class="nx-rs-card"><h3>Votos por zona</h3><p>Suma de los puestos de cada zona · ' + fmt(blanco) + ' en blanco · ' + fmt(nulos) + ' nulos</p>' + bars(zrows) + "</section>" +
+      '<section class="nx-rs-card"><h3>Puestos con más votos</h3>' + top.map(function (x) { return '<div class="nx-recent"><span class="nx-avatar sm" aria-hidden="true">P' + esc(x.puesto) + '</span><div><strong>' + esc(x.nombre) + "</strong><small>Zona " + esc(x.zona) + " · " + fmt(x.mesas) + ' mesas</small></div><em class="nx-pill">' + fmt(x.votosTotales) + "</em></div>"; }).join("") + '</section>' +
+      '<p class="nx-rs-src">Fuente: base electoral suministrada (Hoja Elecciones_' + esc(year) + "). Sin doble conteo de agrupaciones.</p>";
+    body.querySelectorAll("[data-n]").forEach(function (el) { countUp(el, +el.dataset.n); });
   }
   function buildPanel() {
-    panel = document.createElement("aside"); panel.className = "nx-resumen"; panel.setAttribute("aria-label", "Resumen del territorio"); panel.hidden = true;
-    panel.innerHTML = '<header><h2>Resumen</h2><button type="button" class="nx-roundbtn sm" data-collapse aria-label="Ocultar resumen" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></header><div class="nx-rs-body"></div>';
+    panel = document.createElement("aside"); panel.className = "nx-resumen"; panel.setAttribute("aria-label", "Resumen electoral"); panel.hidden = true;
+    panel.innerHTML = '<header><h2>Electoral</h2><div class="nx-seg" role="group" aria-label="Año de la elección"><button type="button" data-year="2023" aria-pressed="true">2023</button><button type="button" data-year="2019" aria-pressed="false">2019</button></div><button type="button" class="nx-roundbtn sm" data-collapse aria-label="Ocultar resumen" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></header><div class="nx-rs-body"></div>';
     document.body.appendChild(panel);
     if (store("nx-resumen") === "0") panel.classList.add("is-collapsed");
     panel.addEventListener("click", function (e) {
-      if (e.target.closest("[data-retry]")) { loaded = false; load(); return; }
+      var yb = e.target.closest("[data-year]"); if (yb) { year = yb.dataset.year; render(); return; }
       var b = e.target.closest("[data-collapse]"); if (!b) return;
       var c = panel.classList.toggle("is-collapsed"); b.setAttribute("aria-expanded", String(!c)); store("nx-resumen", c ? "0" : "1");
     });
   }
   function sync() {
     if (!panel) return;
-    var inOps = document.body.classList.contains("nx-topnav-on") && !!window.MIRA_CURRENT_USER;
+    var inOps = document.body.classList.contains("nx-topnav-on");
     var moduleOpen = !!document.querySelector("#mainSidebar .sidebar-content > details.custom-dropdown[open]");
-    panel.hidden = !inOps || moduleOpen;
-    if (!panel.hidden) load();
-    if (!inOps) loaded = false;
+    var w = document.getElementById("floatingPuestoWidget");
+    var cardOpen = !!(w && !w.classList.contains("hidden"));
+    var show = inOps && !moduleOpen && !cardOpen; /* la ficha de un puesto ocupa el mismo lugar: se cede el sitio */
+    if (show && panel.hidden) { panel.hidden = false; render(); } else if (!show) panel.hidden = true;
   }
   function init() {
     wire(); buildPanel(); sync();
     new MutationObserver(function () { wire(); sync(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("toggle", sync, true);
+    var fw = document.getElementById("floatingPuestoWidget");
+    if (fw) new MutationObserver(sync).observe(fw, { attributes: true, attributeFilter: ["class"] });
     setInterval(sync, 1500);
   }
   window.MiraNexus = window.MiraNexus || {}; window.MiraNexus.notify = notify;

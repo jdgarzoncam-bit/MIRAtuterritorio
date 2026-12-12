@@ -1,3 +1,15 @@
+/* Encuadre del mapa adaptado al tamaño real de la ventana: deja libre la barra superior y el panel derecho
+   (Resumen / ficha) en lugar del antiguo margen fijo de 410 px del menú lateral. */
+window.miraFitOptions=function(maxZoom){
+  var w=window.innerWidth||1280,h=window.innerHeight||800,wide=w>=1100;
+  var right=wide?Math.min(420,Math.round(w*.3)):24,top=w>900?Math.min(96,Math.round(h*.13)):60;
+  return {paddingTopLeft:[Math.max(24,Math.round(w*.03)),top],paddingBottomRight:[right,Math.max(24,Math.round(h*.04))],maxZoom:maxZoom};
+};
+(function(){var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){
+  /* Reencuadra al cambiar el tamaño de la ventana, salvo que la persona ya haya movido el mapa. */
+  if(typeof map!=='undefined'&&map&&typeof geojsonLayer!=='undefined'&&geojsonLayer&&!window.__MIRA_USER_MOVED_MAP&&!document.querySelector('#floatingPuestoWidget:not(.hidden)')){
+    try{map.invalidateSize({pan:false,animate:false});var b=geojsonLayer.getBounds();if(b&&b.isValid()&&!window.matchMedia('(max-width: 600px)').matches)map.fitBounds(b,window.miraFitOptions(14));}catch(e){}
+  }},250);});})();
 // Desactivación temporal e irreversible desde la UI hasta validación expresa.
 window.MIRA_TESTIGOS_TEMP_DISABLED = true;
 let map = null;
@@ -1785,6 +1797,7 @@ function inicializarSistemaMapa() {
 
     map = L.map('map', { zoomControl: false, preferCanvas: true }).setView([4.8123, -74.3542], 14);
     asegurarRenderizadorTerritorial();
+    map.on('dragstart', () => { window.__MIRA_USER_MOVED_MAP = true; });
     L.control.zoom({ position: 'topright' }).addTo(map);
 
     // V39: restaurar la cartografía base satelital. Sin esta capa Leaflet deja
@@ -2096,7 +2109,7 @@ function inicializarSistemaMapa() {
                     const mobileMap = window.matchMedia('(max-width: 600px)').matches;
                     map.fitBounds(initialBounds, mobileMap
                         ? { padding: [22, 22], maxZoom: 14 }
-                        : { paddingTopLeft: [410, 45], paddingBottomRight: [45, 45], maxZoom: 14 });
+                        : window.miraFitOptions(14));
                     window.__MIRA_INITIAL_TERRITORY_FIT_DONE = true;
                 }
             }
@@ -2137,7 +2150,7 @@ function inicializarSistemaMapa() {
                 if (fallbackBounds && fallbackBounds.isValid()) {
                     map.fitBounds(fallbackBounds, window.matchMedia('(max-width: 600px)').matches
                         ? { padding: [22, 22], maxZoom: 14 }
-                        : { paddingTopLeft: [410, 45], paddingBottomRight: [45, 45], maxZoom: 14 });
+                        : window.miraFitOptions(14));
                 }
                 fallbackRendered = true;
                 window.MIRA_TERRITORIO_DIAGNOSTICO = {
@@ -2272,7 +2285,7 @@ function inicializarSistemaMapa() {
                     if (bounds.isValid()) {
                         const isSingle = poligonosCoincidenciaActiva.size === 1;
                         const mobileMap = window.matchMedia('(max-width: 600px)').matches;
-                        map.fitBounds(bounds, mobileMap ? { padding: [22, 64], maxZoom: isSingle ? 17 : 16 } : { paddingTopLeft: [410, 55], paddingBottomRight: [55, 55], maxZoom: isSingle ? 17 : 16 });
+                        map.fitBounds(bounds, mobileMap ? { padding: [22, 64], maxZoom: isSingle ? 17 : 16 } : window.miraFitOptions(isSingle ? 17 : 16));
                     }
                 }
             });
@@ -2764,19 +2777,19 @@ function inicializarSistemaMapa() {
             if (!datos) return '<p class="placeholder-text">No hay resultados de ' + anio + ' asociados a este código de zona y puesto.</p>';
             const winnerPost = window.MTT_ELECTORAL_WINNERS?.[String(anio)]?.puestos?.[puesto.zona + '-' + puesto.numero];
             const resumenGanadores = winnerPost
-                ? '<div class="electoral-winners-grid"><div class="electoral-winner-card"><small>🏆 Candidato más votado del puesto</small>' + renderGanadores(winnerPost.candidato) + '</div><div class="electoral-winner-card"><small>🏛️ Partido más votado del puesto</small>' + renderGanadores(winnerPost.partido) + '</div></div>'
+                ? '<div class="electoral-winners-grid"><div class="electoral-winner-card"><small><svg class="nx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4a1 1 0 0 1-1-1V5h3M18 9h2a1 1 0 0 0 1-1V5h-3"/><path d="M6 4h12v5a6 6 0 0 1-12 0z"/><path d="M12 15v4M8 21h8"/></svg> Candidato más votado del puesto</small>' + renderGanadores(winnerPost.candidato) + '</div><div class="electoral-winner-card"><small>🏛️ Partido más votado del puesto</small>' + renderGanadores(winnerPost.partido) + '</div></div>'
                 : '<p class="placeholder-text">No se encontró el detalle de candidatos y partidos para este puesto.</p>';
             const filasMesas = Object.entries(datos.detalleMesas || {}).map(([mesa,v]) => {
                 const winnerMesa = winnerPost?.mesas?.[String(mesa)];
                 const ganadoresMesa = winnerMesa ? '<div class="electoral-mesa-winners"><span><b>Candidato:</b> ' + renderGanadores(winnerMesa.candidato) + '</span><span><b>Partido:</b> ' + renderGanadores(winnerMesa.partido) + '</span></div>' : '';
                 return '<div class="electoral-mesa-row"><strong>Mesa ' + escapeActivityHtml(mesa) + '</strong><span>Total: ' + fmtVotos(v.votosTotales) + '</span><small>Nulos ' + fmtVotos(v.votosNulos) + ' · Blanco ' + fmtVotos(v.votosBlanco) + ' · No marcados ' + fmtVotos(v.votosNoMarcados) + ' · Diana ' + fmtVotos(v.votosDiana) + '</small>' + ganadoresMesa + '</div>';
             }).join('');
-            return '<details class="electoral-year-result"><summary>🗳️ Resultados electorales ' + anio + ' · Concejo</summary>' + resumenGanadores +
+            return '<details class="electoral-year-result"><summary><svg class="nx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z"/><path d="M22 19H2"/></svg> Resultados electorales ' + anio + ' · Concejo</summary>' + resumenGanadores +
               '<div class="electoral-post-kpis"><div><strong>' + fmtVotos(datos.votosNulos) + '</strong><small>Votos nulos</small></div><div><strong>' + fmtVotos(datos.votosBlanco) + '</strong><small>Votos en blanco</small></div><div><strong>' + fmtVotos(datos.votosNoMarcados) + '</strong><small>No marcados</small></div><div><strong>' + fmtVotos(datos.votosDiana) + '</strong><small>Diana Marcela Morales Gutiérrez</small></div><div class="total"><strong>' + fmtVotos(datos.votosTotales) + '</strong><small>Total de votos</small></div></div>' +
               '<details class="electoral-mesa-details"><summary>Ver resultados por mesa (' + (datos.mesas || Object.keys(datos.detalleMesas || {}).length) + ')</summary><div class="electoral-mesa-list">' + filasMesas + '</div></details></details>';
         };
         const bloqueElectoral = datosElectorales2019 || datosElectorales2023 ? `
-            <div class="dash-divider"></div><div class="dash-section-title">🗳️ Historial de resultados electorales · Concejo</div>
+            <div class="dash-divider"></div><div class="dash-section-title"><svg class="nx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z"/><path d="M22 19H2"/></svg> Historial de resultados electorales · Concejo</div>
             ${renderBloqueElectoral(datosElectorales2019,2019)}
             ${renderBloqueElectoral(datosElectorales2023,2023)}` : '<p class="placeholder-text">No hay resultados electorales asociados a este código de zona y puesto.</p>';
 
@@ -2784,7 +2797,7 @@ function inicializarSistemaMapa() {
         widgetContent.innerHTML = `
             <div class="dash-header">
                 <div class="dash-title-group">
-                    <h3>🗳️ ${puesto.nombre}</h3>
+                    <h3><svg class="nx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z"/><path d="M22 19H2"/></svg> ${puesto.nombre}</h3>
                     <span class="dash-badge">ZONA ${puesto.zona} · PUESTO ${puesto.numero}</span>
                     <span class="dash-badge">PUESTO OFICIAL</span>
                 </div>
@@ -2817,7 +2830,7 @@ function inicializarSistemaMapa() {
 
             <div class="dash-info-group">
                 <div class="dash-info-item">
-                    <span class="dash-icon">📍</span>
+                    <span class="dash-icon"><svg class="nx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
                     <div>
                         <small>Ubicación / Dirección</small>
                         <strong>${puesto.direccion}</strong>
@@ -2829,7 +2842,7 @@ function inicializarSistemaMapa() {
 
             <div class="dash-info-group">
                 <div class="dash-info-item">
-                    <span class="dash-icon">🏘️</span>
+                    <span class="dash-icon"><svg class="nx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.7 12 3l9 7.7V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg></span>
                     <div>
                         <small>Barrio / sector asociado</small>
                         <strong>${relacionTerritorial ? escapeActivityHtml(relacionTerritorial.nombre) : 'No se encontró una coincidencia espacial'}</strong>
@@ -2842,7 +2855,7 @@ function inicializarSistemaMapa() {
             ${bloqueElectoral}
 
             <div class="dash-section-title">
-                <span class="dash-icon">📊</span> Distribución de Censo por Mesas
+                <span class="dash-icon"><svg class="nx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-3"/></svg></span> Distribución de Censo por Mesas
             </div>
             <div class="dash-progress-container">
                 ${htmlMesas || '<p class="placeholder-text" style="font-size:0.75rem; color:var(--text-muted); text-align:center; padding:10px;">Sin mesas asignadas en la base.</p>'}

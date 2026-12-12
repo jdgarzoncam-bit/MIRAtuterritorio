@@ -103,7 +103,7 @@ test("mira-nexus.css es autocontenido y respeta accesibilidad y movimiento reduc
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /@supports\s*\(\(backdrop-filter/, "debe haber respaldo sin backdrop-filter");
   assert.doesNotMatch(css, /transition:\s*all\b/, "sin transition: all");
-  for (const token of ["#080D18", "#101827", "#17243A", "#23354E", "#61D9FF", "#829BFF", "#A78BFA", "#55D6A0"]) {
+  for (const token of ["#022EDA", "#020B33", "#04134F", "#6F96FF", "#6FE0B4"]) {
     assert.ok(css.toUpperCase().includes(token), "falta el token " + token);
   }
   const html = read("index.html");
