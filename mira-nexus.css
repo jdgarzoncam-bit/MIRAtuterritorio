@@ -690,3 +690,108 @@ body .floating-puesto-card .dash-title-group h3 .nx-ico { display: none; }
   .nx-modnav { flex: 1; max-width: none; margin: 0; justify-content: flex-start; }
 }
 body .floating-puesto-card .dash-circle-item.active .dash-circle-ring, body .floating-puesto-card .dash-circle-ring.primary { border: 0 !important; background: none !important; box-shadow: none !important; width: auto !important; height: auto !important; }
+
+/* =====================================================================
+   18. Mapa visible, barra siempre arriba, módulos como ventana central, Estadística Electoral delgada,
+       estado de sesión en el avatar y despedida
+   ===================================================================== */
+/* 1) Mapa: sombra mínima para que se vea */
+body.nx-topnav-on #map .leaflet-tile-pane { filter: saturate(.92) brightness(.9) contrast(1.02); }
+body.nx-topnav-on #map::after { background: linear-gradient(180deg, rgba(2,11,51,.38) 0, transparent 14%), radial-gradient(130% 100% at 50% 50%, transparent 72%, rgba(2,11,51,.22) 100%); }
+
+/* 2) Barra superior: por encima de cualquier módulo, nunca más ancha que la ventana */
+body.nx-topnav-on .nx-topbar { z-index: 10050; left: 16px; right: 16px; max-width: none; width: auto; }
+.nx-modnav { flex: 1 1 auto; min-width: 0; max-width: none; margin: 0; overflow-x: auto; scrollbar-width: none; }
+.nx-brand, .nx-top-search, .nx-bellwrap, .nx-profwrap { flex: none; }
+.nx-brand { max-width: 250px; } .nx-brand strong, .nx-crumbs { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-top-search { width: 190px; }
+@media (min-width: 1501px) { .nx-chip:not(.is-active) span { display: none; } }
+@media (min-width: 1800px) { .nx-chip:not(.is-active) span { display: inline; } .nx-chip { padding: 0 14px; } }
+@media (max-width: 1500px) { .nx-chip:not(.is-active) span { display: none; } }
+
+/* Controles de zoom de Leaflet: abajo de la barra y a la izquierda (antes quedaban detrás de "Mi cuenta") */
+body.nx-topnav-on .leaflet-top { top: 84px; }
+body.nx-topnav-on .leaflet-top.leaflet-right { right: auto; left: 0; }
+body.nx-topnav-on .leaflet-top.leaflet-right .leaflet-control { float: left; clear: left; margin: 0 0 10px 16px; }
+
+/* 3) Punto de estado en el avatar */
+.nx-avwrap { position: relative; flex: none; display: inline-flex; }
+.nx-presence { position: absolute; right: -2px; bottom: -2px; width: 15px; height: 15px; border-radius: 50%; border: 3px solid #04134F; background: var(--nx-success); box-shadow: 0 0 10px rgba(111,224,180,.6); transition: background-color 300ms var(--nx-ease), box-shadow 300ms var(--nx-ease); }
+.nx-presence[data-state="paused"] { background: #FFC857; box-shadow: 0 0 10px rgba(255,200,87,.55); }
+.nx-presence[data-state="offline"] { background: #FF7A8A; box-shadow: 0 0 10px rgba(255,122,138,.55); }
+.nx-pm-state { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12.5px var(--nx-font); color: var(--nx-success); }
+.nx-pm-state::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.nx-pm-state[data-state="paused"] { color: #FFC857; } .nx-pm-state[data-state="offline"] { color: #FF7A8A; }
+
+/* 4) Estadística Electoral: panel delgado a la derecha; plegado = ficha pequeña con los votos de Diana Morales (2023) */
+body .nx-resumen { top: 84px; right: 12px; bottom: 12px; width: 312px; padding: 16px; border-radius: 28px; }
+.nx-resumen > header { margin: 0 0 10px; } .nx-resumen h2 { font: 600 17px var(--nx-font); letter-spacing: 0; }
+.nx-resumen .nx-seg { align-self: flex-start; margin: 0 0 12px; }
+.nx-resumen .nx-tiles { gap: 10px; margin-bottom: 12px; } .nx-resumen .nx-tile { min-height: 104px; padding: 12px 14px; } .nx-resumen .nx-tile strong { font-size: 30px; }
+.nx-tile-wide { grid-column: 1 / -1; align-items: center; min-height: 0; } .nx-tile-wide .nx-gauge { max-width: 170px; }
+.nx-tile-foot { margin-top: 6px; color: var(--nx-text-muted); font-size: 12px; text-align: center; }
+.nx-rs-card { padding: 14px; margin-bottom: 12px; border-radius: 22px; } .nx-rs-card h3 { font-size: 16px; } .nx-rs-card p { font-size: 12px; line-height: 1.35; }
+.nx-hbars { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.nx-hbars li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; font-size: 12.5px; }
+.nx-hb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nx-text); } .nx-hbars b { font: 600 12.5px var(--nx-font); font-variant-numeric: tabular-nums; color: var(--nx-cyan); }
+.nx-hbars i { grid-column: 1 / -1; display: block; height: 7px; width: var(--w); border-radius: 999px; background: linear-gradient(90deg, #022EDA, #8FAEFF); transform-origin: left; animation: nxGrowX 700ms var(--nx-spring) calc(var(--i) * 70ms + 200ms) both; box-shadow: 0 0 10px rgba(111,150,255,.35); }
+@keyframes nxGrowX { from { transform: scaleX(.02); opacity: 0; } }
+.nx-skel.sm { height: 90px; }
+.nx-rs-mini { display: none; }
+.nx-resumen.is-collapsed { transform: none !important; width: auto; height: auto; bottom: auto; padding: 6px; border-radius: 999px; animation: nxPanelIn 320ms var(--nx-spring) both; }
+.nx-resumen.is-collapsed > header, .nx-resumen.is-collapsed > .nx-seg, .nx-resumen.is-collapsed > .nx-rs-body { display: none; }
+.nx-resumen.is-collapsed .nx-rs-mini { display: flex; align-items: center; gap: 12px; padding: 0 18px 0 0; border: 0; background: none; color: var(--nx-text); font-family: var(--nx-font); cursor: pointer; text-align: left; }
+.nx-rs-mini .nx-avatar { width: 46px; height: 46px; font-size: 14px; }
+.nx-rs-mini-txt { display: flex; flex-direction: column; line-height: 1.25; } .nx-rs-mini-txt small { color: var(--nx-text-muted); font-size: 11.5px; } .nx-rs-mini-txt span { font-size: 13px; color: var(--nx-text-muted); } .nx-rs-mini-txt b { font: 600 20px var(--nx-font); color: var(--nx-text); font-variant-numeric: tabular-nums; }
+.nx-resumen.is-collapsed:hover { border-color: rgba(111,150,255,.55); }
+
+/* 5) Módulos como ventana central + mapa desenfocado detrás (la barra superior queda visible) */
+.nx-backdrop { position: fixed; inset: 0; z-index: 2100; background: rgba(2,11,51,.34); -webkit-backdrop-filter: blur(12px) saturate(115%); backdrop-filter: blur(12px) saturate(115%); animation: nxFade 260ms var(--nx-ease) both; }
+.nx-backdrop[hidden] { display: none; }
+@keyframes nxFade { from { opacity: 0; } }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout {
+  position: fixed !important; z-index: 2200 !important; top: 92px !important; bottom: auto !important; left: 50% !important; right: auto !important;
+  width: min(820px, calc(100vw - 32px)) !important; max-width: min(820px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 112px) !important; display: flex; flex-direction: column;
+  border-radius: 28px !important; clip-path: none !important; transform: translate3d(0, 18px, 0) scale(.97) !important; transform-origin: top center !important;
+  transition: opacity 260ms var(--nx-ease), transform 420ms var(--nx-spring) !important;
+}
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout[data-mod="dropdown-base-datos-general"],
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout[data-mod="dropdown-puestos"] { width: min(1120px, calc(100vw - 32px)) !important; max-width: min(1120px, calc(100vw - 32px)) !important; }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout.is-visible { transform: translate3d(0, 0, 0) scale(1) !important; animation: none; }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout > .dropdown-content { flex: 1; min-height: 0; overflow-y: auto; max-height: none !important; width: auto !important; padding: 6px 22px 22px !important; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+.nx-win-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 12px 24px; flex: none; }
+.nx-win-title { font: 600 20px var(--nx-font); letter-spacing: -.01em; color: var(--nx-text); }
+.nx-win-actions { display: inline-flex; gap: 8px; }
+.nx-win-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.06); color: var(--nx-text); font: 600 13px var(--nx-font); cursor: pointer; transition: background-color 160ms var(--nx-ease), transform 200ms var(--nx-spring); }
+.nx-win-btn:hover { background: rgba(111,150,255,.22); } .nx-win-btn:active { transform: scale(.96); } .nx-win-btn svg { width: 17px; height: 17px; } .nx-win-btn.icon { width: 40px; padding: 0; justify-content: center; border-radius: 14px; }
+/* "Ver mapa": la ventana baja y deja libre el mapa */
+html body.nx-win-peek.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout.is-visible { transform: translate3d(0, calc(100dvh - 92px - 70px), 0) !important; }
+html body.nx-win-peek.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout > .dropdown-content { visibility: hidden; }
+/* Módulos de pantalla completa (Actividades, PQRS, Concejal, Permisos…): debajo de la barra, mapa desenfocado detrás */
+body.nx-topnav-on .activities-workspace, body.nx-topnav-on .admin-permissions-overlay { z-index: 2300 !important; padding-top: 92px !important; background: rgba(2,11,51,.34) !important; -webkit-backdrop-filter: blur(12px) saturate(115%) !important; backdrop-filter: blur(12px) saturate(115%) !important; }
+@media (max-width: 900px) { body .activities-workspace { padding-top: 12px !important; } }
+
+/* 7) Despedida a pantalla completa */
+.nx-farewell { position: fixed; inset: 0; z-index: 2147483200; display: grid; place-items: center; padding: 24px; background: radial-gradient(90% 70% at 50% 20%, rgba(2,46,218,.5), transparent 70%), rgba(2,11,51,.82); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: nxFade 360ms var(--nx-ease) both; transition: opacity 240ms var(--nx-ease); font-family: var(--nx-font); }
+.nx-farewell.is-leaving { opacity: 0; }
+.nx-farewell-card { width: min(640px, 100%); padding: clamp(28px, 5vw, 52px); text-align: center; border-radius: 34px; color: var(--nx-text); background: linear-gradient(180deg, rgba(14,42,156,.55), rgba(3,15,66,.88)); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-hl-inset), 0 40px 100px rgba(0,0,0,.55); animation: nxPanelIn 520ms var(--nx-spring) both; }
+.nx-farewell-ic { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 20px; border-radius: 50%; background: rgba(111,150,255,.16); color: #B9CBFF; } .nx-farewell-ic svg { width: 40px; height: 40px; }
+.nx-farewell h1 { margin: 0 0 30px; font: 500 clamp(24px, 4vw, 36px)/1.25 var(--nx-font); letter-spacing: -.02em; }
+.nx-farewell-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nx-fw-btn { min-height: 56px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.07); color: var(--nx-text); font: 600 15px var(--nx-font); cursor: pointer; transition: transform 200ms var(--nx-spring), background-color 160ms var(--nx-ease); }
+.nx-fw-btn:hover { transform: translateY(-2px); background: rgba(111,150,255,.2); }
+.nx-fw-btn.primary { border: 0; background: linear-gradient(180deg, #5C86FF, #022EDA); color: #fff; box-shadow: 0 12px 30px rgba(2,46,218,.5); }
+@media (max-width: 560px) { .nx-farewell-actions { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .nx-farewell, .nx-farewell-card, .nx-backdrop, .nx-hbars i { animation: none !important; } }
+/* La ventana central se posiciona respecto al navegador (no respecto al riel oculto) y el desenfoque va debajo de ella */
+html body.nx-topnav-on.pmu-neomorphic #mainSidebar#mainSidebar { transform: none !important; will-change: auto !important; contain: none !important; }
+html body.nx-topnav-on.pmu-neomorphic #mainSidebar#mainSidebar .neo-tactile-sidebar { filter: none !important; transform: none !important; will-change: auto !important; contain: none !important; }
+.nx-backdrop { z-index: 900; }
+
+/* 9) Colorimetría unificada: botones principales en azul MIRA con texto blanco; secundarios en vidrio azul */
+body :is(.login-btn, .primary-btn, .terminal-btn):not(.secondary):not(.ghost):not(.hidden) { background: linear-gradient(180deg, #5C86FF, #022EDA) !important; color: #fff !important; border: 0 !important; box-shadow: 0 10px 26px rgba(2,46,218,.45) !important; }
+body :is(.login-btn, .primary-btn, .terminal-btn):not(.secondary):not(.ghost):hover { filter: brightness(1.08); }
+body :is(.login-btn.secondary, .secondary-btn, button.secondary, .activity-actions .secondary) { background: rgba(255,255,255,.06) !important; border: 1px solid var(--nx-glass-border) !important; color: var(--nx-text) !important; }
+body :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { background-color: rgba(2,11,51,.55); border-color: rgba(160,185,255,.22); color: var(--nx-text); }
+body :is(input, select, textarea):focus-visible { outline: 2px solid #6F96FF; outline-offset: 2px; border-color: #6F96FF; }
+body ::placeholder { color: #7387C4; }

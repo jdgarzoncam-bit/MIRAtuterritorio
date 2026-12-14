@@ -126,7 +126,7 @@
    oculto visualmente (no eliminado) para conservar la ubicación/volver y los paneles flotantes. */
 (function () {
   "use strict";
-  var bar, nav, crumb, label, adminBtn, built = false;
+  var bar, nav, crumb, built = false;
   var MOBILE = window.matchMedia("(max-width: 900px)");
   function svg(path) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>"; }
   function visible(el) { return !!(el && !el.closest(".hidden, [hidden]") && (el.offsetWidth || el.offsetHeight || el.getClientRects().length)); }
@@ -141,31 +141,24 @@
     bar = document.createElement("header");
     bar.className = "nx-topbar"; bar.setAttribute("role", "banner"); bar.hidden = true;
     bar.innerHTML =
-      '<button type="button" class="nx-home" aria-label="Inicio: ver el mapa" title="Inicio: ver el mapa">' + svg('<path d="M3 10.7 12 3l9 7.7V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>') + "</button>" +
       '<div class="nx-brand"><strong>Territorio Faca</strong><nav class="nx-crumbs" aria-label="Ubicación"><ol><li>Centro de Operaciones</li></ol></nav></div>' +
       '<nav class="nx-modnav" aria-label="Módulos"></nav>' +
       '<button type="button" class="nx-topbtn nx-top-search" aria-label="Buscar módulos (Ctrl K)">' + svg('<path d="m21 21-4.3-4.3"/><circle cx="11" cy="11" r="8"/>') + '<span>Buscar</span><kbd class="nx-cmdk-kbd">Ctrl K</kbd></button>' +
-      '<span class="nx-conn" role="status"><i class="nx-conn-dot"></i><span class="nx-conn-label"></span></span>' +
       '<div class="nx-bellwrap"><button type="button" class="nx-roundbtn nx-bell" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false">' + svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>') + '<i class="nx-bell-dot" hidden></i></button><div class="nx-pop nx-notif" role="dialog" aria-label="Notificaciones" hidden></div></div>' +
-      '<div class="nx-profwrap"><button type="button" class="nx-profile" aria-haspopup="true" aria-expanded="false"><span class="nx-avatar" aria-hidden="true">·</span><span class="nx-prof-txt"><strong class="nx-prof-name">Mi cuenta</strong><small class="nx-prof-role"></small></span></button><div class="nx-pop nx-profmenu" role="menu" hidden><div class="nx-profmenu-id"><strong class="nx-pm-name"></strong><small class="nx-pm-mail"></small></div><button type="button" role="menuitem" class="nx-pm-logout">' + svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>') + 'Cerrar sesión</button></div></div>';
+      '<div class="nx-profwrap"><button type="button" class="nx-profile" aria-haspopup="true" aria-expanded="false"><span class="nx-avwrap"><span class="nx-avatar" aria-hidden="true">·</span><i class="nx-presence" data-state="online" aria-hidden="true"></i></span><span class="nx-prof-txt"><strong class="nx-prof-name">Mi cuenta</strong><small class="nx-prof-role"></small></span></button><div class="nx-pop nx-profmenu" role="menu" hidden><div class="nx-profmenu-id"><strong class="nx-pm-name"></strong><small class="nx-pm-mail"></small><span class="nx-pm-state" role="status"></span></div><button type="button" role="menuitem" class="nx-pm-logout">' + svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>') + 'Cerrar sesión</button></div></div>';
     document.body.appendChild(bar);
-    nav = bar.querySelector(".nx-modnav"); crumb = bar.querySelector("ol"); label = bar.querySelector(".nx-conn-label");
+    nav = bar.querySelector(".nx-modnav"); crumb = bar.querySelector("ol");
     bar.querySelector(".nx-top-search").addEventListener("click", function () { window.MiraNexus.openCommandPalette(); });
-    bar.querySelector(".nx-home").addEventListener("click", function () {
-      /* Inicio: cierra el módulo abierto y deja ver el mapa. NO cierra sesión (eso vive en el menú del perfil). */
-      document.querySelectorAll("#mainSidebar .sidebar-content > details.custom-dropdown[open] > summary").forEach(function (s) { s.click(); });
-    });
     nav.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-i]"); if (!b) return;
       var src = sources()[+b.dataset.i]; if (src) src.click();
     });
-    window.addEventListener("online", conn); window.addEventListener("offline", conn);
     document.addEventListener("toggle", sync, true);
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     var sb = document.querySelector("#mainSidebar .sidebar-content");
     if (sb) new MutationObserver(sync).observe(sb, { attributes: true, subtree: true, attributeFilter: ["class", "hidden", "aria-hidden", "open", "style"] });
     MOBILE.addEventListener ? MOBILE.addEventListener("change", sync) : null;
-    conn(); sync();
+    sync();
   }
   function sources() {
     var out = [];
@@ -173,7 +166,6 @@
     var a = document.getElementById("openAdminPermissionsBtn"); if (a) out.push(a);
     return out;
   }
-  function conn() { var on = navigator.onLine; bar.dataset.online = on; label.textContent = on ? "Conectado" : "Sin conexión"; }
   function ensureRail() {
     // El menú superior reemplaza visualmente al lateral: se deja el rail contraído (paneles flotantes intactos).
     var g = document.getElementById("mainSidebar");
@@ -281,8 +273,8 @@
     var tries = 0, t = setInterval(function () { fillProfile(); if (window.MIRA_CURRENT_USER || ++tries > 40) clearInterval(t); }, 500);
   }
 
-  /* --- Panel Resumen electoral (sobre el mapa): datos de la base electoral Concejo Facatativá 2019/2023 --- */
-  var panel, year = "2023";
+  /* --- Estadística Electoral (panel delgado sobre el mapa): base electoral Concejo Facatativá 2019/2023 --- */
+  var panel, year = "2023", renderToken = 0;
   var fmt = function (n) { return Number(n || 0).toLocaleString("es-CO"); };
   function countUp(el, to) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt(to); return; }
@@ -294,54 +286,144 @@
     for (var i = 0; i <= 24; i++) { var a = Math.PI * (1 - i / 24), x1 = 90 + Math.cos(a) * 82, y1 = 90 - Math.sin(a) * 82, x2 = 90 + Math.cos(a) * 88, y2 = 90 - Math.sin(a) * 88; ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>'; }
     return '<svg viewBox="0 0 180 100" class="nx-gauge" role="img" aria-label="' + esc(text + " " + sub) + '"><g class="nx-g-ticks">' + ticks + '</g><path d="M20 90A70 70 0 0 1 160 90" class="nx-g-track"/><path d="M20 90A70 70 0 0 1 160 90" class="nx-g-val" style="stroke-dasharray:' + c.toFixed(1) + ";stroke-dashoffset:" + off.toFixed(1) + ';--len:' + c.toFixed(1) + '"/></svg><div class="nx-g-num"><strong>' + esc(text) + "</strong><small>" + esc(sub) + "</small></div>";
   }
-  function bars(rows) {
-    var max = Math.max.apply(null, rows.map(function (r) { return r.n; })) || 1;
-    return '<div class="nx-bars" style="grid-template-columns:repeat(' + rows.length + ',1fr)" role="img" aria-label="Votos por zona">' + rows.map(function (r, i) {
-      return '<div class="nx-bar" style="--h:' + Math.max(r.n ? 8 : 3, Math.round(r.n / max * 100)) + "%;--i:" + i + '" title="' + esc(r.label + ": " + fmt(r.n) + " votos") + '"><b>' + fmt(r.n) + "</b><i></i><span>" + esc(r.label) + "</span></div>";
-    }).join("") + "</div>";
+  /* Barras horizontales: nombre · votos · barra proporcional al mayor */
+  function hbars(rows, label) {
+    if (!rows.length) return '<p class="nx-pop-empty">Sin detalle disponible.</p>';
+    var max = rows[0].n || 1;
+    return '<ol class="nx-hbars" aria-label="' + esc(label) + '">' + rows.map(function (r, i) {
+      return '<li style="--w:' + Math.max(4, Math.round(r.n / max * 100)) + "%;--i:" + i + '"><span class="nx-hb-name" title="' + esc(r.name) + '">' + esc(r.name) + "</span><b>" + fmt(r.n) + "</b><i></i></li>";
+    }).join("") + "</ol>";
   }
+  function titleCase(t) { return String(t || "").toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  /* Suma, por candidato y por partido, los votos que obtuvo donde fue el más votado de cada puesto. */
+  function winnersByYear(y) {
+    var W = window.MTT_ELECTORAL_WINNERS && window.MTT_ELECTORAL_WINNERS[y], people = {}, parties = {};
+    if (!W || !W.puestos) return null;
+    Object.keys(W.puestos).forEach(function (k) {
+      var pu = W.puestos[k];
+      (pu.candidato || []).forEach(function (c) { if (c && c.nombre) people[c.nombre] = (people[c.nombre] || 0) + Number(c.votos || 0); });
+      (pu.partido || []).forEach(function (c) { if (c && c.nombre) parties[c.nombre] = (parties[c.nombre] || 0) + Number(c.votos || 0); });
+    });
+    var top = function (o) { return Object.keys(o).map(function (n) { return { name: titleCase(n), n: o[n] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 5); };
+    return { people: top(people), parties: top(parties) };
+  }
+  function dianaVotes(y) { var d = window["MTT_ELECTORAL_" + y]; return d && d.puestos ? d.puestos.reduce(function (a, x) { return a + Number(x.votosDiana || 0); }, 0) : 0; }
+  function renderMini() { var m = $(".nx-rs-mini-n", panel); if (m) m.textContent = fmt(dianaVotes("2023")); }
   function render() {
-    var data = window["MTT_ELECTORAL_" + year], body = $(".nx-rs-body", panel);
+    var data = window["MTT_ELECTORAL_" + year], body = $(".nx-rs-body", panel), my = ++renderToken;
+    renderMini();
     panel.querySelectorAll("[data-year]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.year === year)); });
     if (!data || !Array.isArray(data.puestos) || !data.puestos.length) { body.innerHTML = '<p class="nx-pop-empty">No hay datos electorales disponibles para ' + esc(year) + ".</p>"; return; }
     var P = data.puestos, sum = function (k) { return P.reduce(function (a, x) { return a + Number(x[k] || 0); }, 0); };
     var total = sum("votosTotales"), mesas = sum("mesas"), blanco = sum("votosBlanco"), nulos = sum("votosNulos"), diana = sum("votosDiana");
     var pct = total ? diana / total * 100 : 0;
-    var zonas = {}; P.forEach(function (x) { zonas[x.zona] = (zonas[x.zona] || 0) + Number(x.votosTotales || 0); });
-    var zrows = Object.keys(zonas).sort(function (a, b) { return a - b; }).map(function (z) { return { label: "Z" + z, n: zonas[z] }; });
-    var top = P.slice().sort(function (a, b) { return b.votosTotales - a.votosTotales; }).slice(0, 4);
     body.innerHTML =
       '<div class="nx-tiles"><div class="nx-tile"><span class="nx-tile-l">Votos totales</span><strong data-n="' + total + '">0</strong><em class="nx-pill">Concejo ' + esc(year) + '</em></div>' +
-      '<div class="nx-tile"><span class="nx-tile-l">Puestos</span><strong data-n="' + P.length + '">0</strong><em class="nx-pill">' + zrows.length + ' zonas</em></div>' +
-      '<div class="nx-tile"><span class="nx-tile-l">Mesas</span><strong data-n="' + mesas + '">0</strong><em class="nx-pill">' + fmt(Math.round(total / (mesas || 1))) + ' votos/mesa</em></div>' +
-      '<div class="nx-tile nx-tile-gauge"><span class="nx-tile-l">Diana M. Morales</span>' + gauge(pct, pct.toFixed(1).replace(".", ",") + "%", fmt(diana) + " VOTOS") + "</div></div>" +
-      '<section class="nx-rs-card"><h3>Votos por zona</h3><p>Suma de los puestos de cada zona · ' + fmt(blanco) + ' en blanco · ' + fmt(nulos) + ' nulos</p>' + bars(zrows) + "</section>" +
-      '<section class="nx-rs-card"><h3>Puestos con más votos</h3>' + top.map(function (x) { return '<div class="nx-recent"><span class="nx-avatar sm" aria-hidden="true">P' + esc(x.puesto) + '</span><div><strong>' + esc(x.nombre) + "</strong><small>Zona " + esc(x.zona) + " · " + fmt(x.mesas) + ' mesas</small></div><em class="nx-pill">' + fmt(x.votosTotales) + "</em></div>"; }).join("") + '</section>' +
-      '<p class="nx-rs-src">Fuente: base electoral suministrada (Hoja Elecciones_' + esc(year) + "). Sin doble conteo de agrupaciones.</p>";
+      '<div class="nx-tile"><span class="nx-tile-l">Puestos</span><strong data-n="' + P.length + '">0</strong><em class="nx-pill">' + fmt(mesas) + ' mesas</em></div>' +
+      '<div class="nx-tile nx-tile-wide nx-tile-gauge"><span class="nx-tile-l">Diana M. Morales</span>' + gauge(pct, pct.toFixed(1).replace(".", ",") + "%", fmt(diana) + " VOTOS") + '<span class="nx-tile-foot">' + fmt(blanco) + ' en blanco · ' + fmt(nulos) + ' nulos</span></div></div>' +
+      '<section class="nx-rs-card"><h3>Votos por persona</h3><p>Candidatos con más votos en los puestos donde lideraron</p><div data-slot="people"><div class="nx-skel sm"></div></div></section>' +
+      '<section class="nx-rs-card"><h3>Votos por partido</h3><p>Partidos con más votos en los puestos donde lideraron</p><div data-slot="parties"><div class="nx-skel sm"></div></div></section>' +
+      '<p class="nx-rs-src">Fuente: base electoral suministrada (Elecciones_' + esc(year) + ").</p>";
     body.querySelectorAll("[data-n]").forEach(function (el) { countUp(el, +el.dataset.n); });
+    var ready = window.MTT_ELECTORAL_WINNERS_READY || Promise.resolve();
+    Promise.resolve(ready).catch(function () {}).then(function () {
+      if (my !== renderToken) return;
+      var w = winnersByYear(year), pe = body.querySelector('[data-slot="people"]'), pa = body.querySelector('[data-slot="parties"]');
+      if (pe) pe.innerHTML = w ? hbars(w.people, "Votos por persona") : '<p class="nx-pop-empty">Sin detalle de candidatos.</p>';
+      if (pa) pa.innerHTML = w ? hbars(w.parties, "Votos por partido") : '<p class="nx-pop-empty">Sin detalle de partidos.</p>';
+    });
   }
   function buildPanel() {
-    panel = document.createElement("aside"); panel.className = "nx-resumen"; panel.setAttribute("aria-label", "Resumen electoral"); panel.hidden = true;
-    panel.innerHTML = '<header><h2>Electoral</h2><div class="nx-seg" role="group" aria-label="Año de la elección"><button type="button" data-year="2023" aria-pressed="true">2023</button><button type="button" data-year="2019" aria-pressed="false">2019</button></div><button type="button" class="nx-roundbtn sm" data-collapse aria-label="Ocultar resumen" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></header><div class="nx-rs-body"></div>';
+    panel = document.createElement("aside"); panel.className = "nx-resumen"; panel.setAttribute("aria-label", "Estadística Electoral"); panel.hidden = true;
+    panel.innerHTML = '<button type="button" class="nx-rs-mini" data-collapse aria-label="Mostrar Estadística Electoral" aria-expanded="false"><span class="nx-avatar sm" aria-hidden="true">DM</span><span class="nx-rs-mini-txt"><small>Diana Morales · 2023</small><span><b class="nx-rs-mini-n">0</b> votos</span></span></button>' +
+      '<header><h2>Estadística Electoral</h2><button type="button" class="nx-roundbtn sm" data-collapse aria-label="Ocultar estadística" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></header>' +
+      '<div class="nx-seg" role="group" aria-label="Año de la elección"><button type="button" data-year="2023" aria-pressed="true">2023</button><button type="button" data-year="2019" aria-pressed="false">2019</button></div><div class="nx-rs-body"></div>';
     document.body.appendChild(panel);
     if (store("nx-resumen") === "0") panel.classList.add("is-collapsed");
     panel.addEventListener("click", function (e) {
       var yb = e.target.closest("[data-year]"); if (yb) { year = yb.dataset.year; render(); return; }
       var b = e.target.closest("[data-collapse]"); if (!b) return;
-      var c = panel.classList.toggle("is-collapsed"); b.setAttribute("aria-expanded", String(!c)); store("nx-resumen", c ? "0" : "1");
+      var c = panel.classList.toggle("is-collapsed"); store("nx-resumen", c ? "0" : "1");
     });
   }
   function sync() {
     if (!panel) return;
     var inOps = document.body.classList.contains("nx-topnav-on");
-    var moduleOpen = !!document.querySelector("#mainSidebar .sidebar-content > details.custom-dropdown[open]");
+    var moduleOpen = document.body.classList.contains("nx-win-open");
     var w = document.getElementById("floatingPuestoWidget");
     var cardOpen = !!(w && !w.classList.contains("hidden"));
-    var show = inOps && !moduleOpen && !cardOpen; /* la ficha de un puesto ocupa el mismo lugar: se cede el sitio */
+    var show = inOps && !moduleOpen && !cardOpen;
     if (show && panel.hidden) { panel.hidden = false; render(); } else if (!show) panel.hidden = true;
   }
+
+  /* --- Estado de la sesión (punto en el avatar): conectado · en pausa (5 min sin uso) · desconectado (10 min sin uso o sin red) --- */
+  var lastActive = Date.now(), presence = "online", wasAuthed = false, suppressFarewell = false;
+  var PAUSE_MS = window.MIRA_IDLE_PAUSE_MS || 5 * 60 * 1000, DISC_MS = window.MIRA_IDLE_DISCONNECT_MS || 10 * 60 * 1000;
+  var PRES_TXT = { online: "Conectado", paused: "Sesión en pausa", offline: "Desconectado" };
+  function setPresence(st) {
+    if (!bar) return; presence = st;
+    var d = $(".nx-presence", bar); if (d) d.dataset.state = st;
+    var t = $(".nx-pm-state", bar); if (t) { t.textContent = PRES_TXT[st]; t.dataset.state = st; }
+    var pr = $(".nx-profile", bar); if (pr) pr.setAttribute("aria-label", "Mi cuenta · " + PRES_TXT[st]);
+  }
+  function evalPresence() {
+    if (!window.MIRA_CURRENT_USER) return;
+    var idle = Date.now() - lastActive;
+    setPresence(!navigator.onLine || idle >= DISC_MS ? "offline" : idle >= PAUSE_MS ? "paused" : "online");
+  }
+  function onActivity() {
+    if (!window.MIRA_CURRENT_USER) { lastActive = Date.now(); return; }
+    var idle = Date.now() - lastActive;
+    if (idle >= DISC_MS) {
+      /* Sesión desconectada por inactividad: al volver a usarla se cierra y se reinicia la página para entrar de nuevo. */
+      suppressFarewell = true;
+      var done = false, go = function () { if (done) return; done = true; location.reload(); };
+      window.addEventListener("mira:signed-out", go, { once: true }); setTimeout(go, 2500);
+      var h = document.getElementById("platformHomeBtn"); if (h) h.click(); else go();
+      return;
+    }
+    lastActive = Date.now(); if (presence !== "online" && navigator.onLine) setPresence("online");
+  }
+  var actThrottle = 0;
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, onActivity, { passive: true, capture: true }); });
+  window.addEventListener("mousemove", function () { var n = Date.now(); if (n - actThrottle > 4000) { actThrottle = n; if (presence === "online") lastActive = n; } }, { passive: true });
+  setInterval(evalPresence, 5000);
+  window.addEventListener("online", evalPresence); window.addEventListener("offline", evalPresence);
+
+  /* --- Bienvenida (notificación) y despedida (pantalla completa) --- */
+  function firstName(u) { var n = (u && (u.displayName || u.email) || "").split(/[\s@]+/)[0]; return n ? n.charAt(0).toUpperCase() + n.slice(1) : ""; }
+  window.addEventListener("mira:authenticated", function () {
+    wasAuthed = true; suppressFarewell = false; lastActive = Date.now(); setPresence("online");
+    var u = window.MIRA_CURRENT_USER, key = "nx-welcome-" + (u && u.authUserId || "");
+    var seen = null; try { seen = sessionStorage.getItem(key); } catch (e) {}
+    if (seen || !u) return;
+    try { sessionStorage.setItem(key, "1"); } catch (e) {}
+    var go = function () { if (bar) notify("Hola " + firstName(u) + ".", "Te damos la bienvenida y esperamos que disfrutes de una experiencia unificada en nuestro Centro de Operaciones MIRA Tu Territorio", "ok"); else setTimeout(go, 400); };
+    go();
+  });
+  window.addEventListener("mira:signed-out", function () {
+    try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("nx-welcome-") === 0) sessionStorage.removeItem(k); }); } catch (e) {}
+    notes = []; unread = 0; if (bar) renderNotes();
+    if (!wasAuthed) return; wasAuthed = false;
+    if (suppressFarewell) return;
+    showFarewell();
+  });
+  function showFarewell() {
+    if ($(".nx-farewell")) return;
+    var o = document.createElement("div"); o.className = "nx-farewell"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "nxFarewellT");
+    o.innerHTML = '<div class="nx-farewell-card"><span class="nx-farewell-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 15c1-1.2 2.4-1.8 4-1.8s3 .6 4 1.8M9 9.5h.01M15 9.5h.01"/></svg></span>' +
+      '<h1 id="nxFarewellT">Qué tristeza que nos abandones, pero esperamos que vuelvas pronto</h1>' +
+      '<div class="nx-farewell-actions"><button type="button" class="nx-fw-btn primary" data-act="login">Ir al Centro de operaciones</button><button type="button" class="nx-fw-btn" data-act="home">Ir al menú principal</button></div></div>';
+    document.body.appendChild(o);
+    var first = $("[data-act=login]", o); if (first) first.focus();
+    o.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-act]"); if (!b) return;
+      o.classList.add("is-leaving"); setTimeout(function () { o.remove(); }, 260);
+      if (b.dataset.act === "login") setTimeout(function () { var l = document.getElementById("landingLoginBtn"); if (l) l.click(); }, 320);
+    });
+  }
   function init() {
-    wire(); buildPanel(); sync();
+    wire(); buildPanel(); sync(); evalPresence();
     new MutationObserver(function () { wire(); sync(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("toggle", sync, true);
     var fw = document.getElementById("floatingPuestoWidget");
@@ -349,5 +431,77 @@
     setInterval(sync, 1500);
   }
   window.MiraNexus = window.MiraNexus || {}; window.MiraNexus.notify = notify;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+/* ---- Módulos como ventana central: todos los módulos del Centro de Operaciones se abren en el centro, con el
+   mapa desenfocado detrás y el menú superior siempre visible. "Ver mapa" repliega la ventana para trabajar sobre el mapa. ---- */
+(function () {
+  "use strict";
+  var back, last = null;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function openFlyout() { return $("#mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible"); }
+  function openWorkspace() {
+    return Array.prototype.slice.call(document.querySelectorAll(".activities-workspace:not(.hidden), .admin-permissions-overlay:not(.hidden)")).filter(function (e) { return e.offsetWidth > 0; })[0] || null;
+  }
+  function closeFlyout() {
+    var s = $("#mainSidebar .sidebar-content > details.custom-dropdown.mira-floating-active > summary, #mainSidebar .sidebar-content > details.custom-dropdown[open] > summary");
+    if (s) s.click();
+  }
+  function ensureBar(fly) {
+    if (!fly || $(":scope > .nx-win-bar", fly)) return;
+    var d = $("#mainSidebar details.custom-dropdown.mira-floating-active") || $("#mainSidebar details.custom-dropdown[open]");
+    var t = d ? (d.querySelector("summary").textContent || "").replace(/\s+/g, " ").trim() : (fly.getAttribute("aria-label") || "Módulo");
+    fly.dataset.mod = d ? d.id : "";
+    var bar = document.createElement("div"); bar.className = "nx-win-bar";
+    bar.innerHTML = '<strong class="nx-win-title"></strong><span class="nx-win-actions"><button type="button" class="nx-win-btn" data-peek title="Ver el mapa sin cerrar el módulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-6 3v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>Ver mapa</span></button><button type="button" class="nx-win-btn icon" data-close aria-label="Cerrar módulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>';
+    bar.querySelector(".nx-win-title").textContent = t;
+    bar.addEventListener("click", function (e) {
+      if (e.target.closest("[data-close]")) { document.body.classList.remove("nx-win-peek"); closeFlyout(); }
+      else if (e.target.closest("[data-peek]")) peek(!document.body.classList.contains("nx-win-peek"));
+    });
+    fly.insertBefore(bar, fly.firstChild);
+  }
+  /* Centra la ventana respecto al navegador sin depender del contenedor donde vive el menú lateral oculto. */
+  function place(fly) {
+    var st = fly.style, tr = st.transition, tf = st.transform;
+    st.setProperty("transition", "none", "important"); st.setProperty("transform", "none", "important");
+    st.setProperty("left", "0px", "important"); st.setProperty("top", "0px", "important");
+    var r = fly.getBoundingClientRect();
+    var left = Math.round((window.innerWidth - r.width) / 2 - r.left), top = Math.round(92 - r.top);
+    st.setProperty("left", left + "px", "important"); st.setProperty("top", top + "px", "important");
+    st.removeProperty("transform"); st.removeProperty("transition");
+    if (tr) st.transition = tr; if (tf) st.transform = tf;
+  }
+  function peek(on) {
+    if (document.body.classList.contains("nx-win-peek") !== on) document.body.classList.toggle("nx-win-peek", on);
+    var b = $(".nx-win-bar [data-peek] span"); if (b) b.textContent = on ? "Volver al módulo" : "Ver mapa";
+  }
+  function sync() {
+    var fly = openFlyout(), ws = openWorkspace(), widget = document.getElementById("floatingPuestoWidget");
+    var any = !!fly || !!ws;
+    if (document.body.classList.contains("nx-win-open") !== any) document.body.classList.toggle("nx-win-open", any);
+    if (fly) { ensureBar(fly); var sig = window.innerWidth + "x" + window.innerHeight + fly.dataset.mod; if (fly.dataset.placed !== sig) { place(fly); fly.dataset.placed = sig; } }
+    if (!fly && document.body.classList.contains("nx-win-peek")) document.body.classList.remove("nx-win-peek");
+    /* al seleccionar un puesto/barrio en el mapa aparece su ficha: se repliega la ventana para verla */
+    var card = !!(widget && !widget.classList.contains("hidden"));
+    if (fly && card && !last) peek(true);
+    last = card;
+    if (!card) last = false;
+    if (back) back.hidden = !fly || document.body.classList.contains("nx-win-peek");
+  }
+  function init() {
+    back = document.createElement("div"); back.className = "nx-backdrop"; back.hidden = true; (($("#mainSidebar") || {}).parentElement || document.body).appendChild(back);
+    back.addEventListener("click", closeFlyout);
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || document.querySelector(".nx-cmdk, .nx-pop:not([hidden])")) return;
+      if (openFlyout()) closeFlyout();
+    });
+    var sb = $("#mainSidebar"); var cfg = { attributes: true, subtree: true, childList: true, attributeFilter: ["class", "open", "hidden"] };
+    if (sb) new MutationObserver(sync).observe(sb, cfg);
+    document.querySelectorAll(".activities-workspace, .admin-permissions-overlay, #floatingPuestoWidget").forEach(function (el) { new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class", "style", "aria-hidden"] }); });
+    window.addEventListener("resize", function () { var f = openFlyout(); if (f) { delete f.dataset.placed; sync(); } });
+    setInterval(sync, 800); sync();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

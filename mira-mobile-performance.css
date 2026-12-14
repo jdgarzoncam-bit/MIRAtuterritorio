@@ -22,9 +22,9 @@
    porque anulaba el display:none original y dejaba dos botones «Módulos» superpuestos en la portada. */
 @media (max-width: 600px) {
   .mobile-ops-back.is-visible {
-    background: rgba(8,27,49,.94) !important;
-    border: 1px solid rgba(116,198,246,.38) !important;
-    color: #d9f2ff !important;
+    background: rgba(8,16,49,.94) !important;
+    border: 1px solid rgba(116,148,246,.38) !important;
+    color: #dae3fe !important;
     box-shadow: 0 6px 16px rgba(0,0,0,.28) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -45,7 +45,7 @@
     box-shadow: 0 14px 30px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16) !important;
   }
   /* Sin backdrop-filter las tarjetas necesitan una base opaca: si no, el texto de la tarjeta de atrás se transparenta. */
-  #mobileOperationsHome .mobile-ops-card[class*="tone-"] { background-color: #0a1328 !important; }
+  #mobileOperationsHome .mobile-ops-card[class*="tone-"] { background-color: #080f2a !important; }
   .mobile-ops-card-icon {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;

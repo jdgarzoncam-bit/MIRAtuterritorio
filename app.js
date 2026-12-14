@@ -650,7 +650,7 @@ async function loadActivitiesFromNeon({force=false}={}){
     console.error('[MIRA] Error cargando el archivo de Actividades desde Neon:',error);
     const folders=document.getElementById('activitiesFolders');
     if(folders){
-      folders.innerHTML='<div class="activity-empty-drive"><h3>No fue posible consultar las actividades</h3><p>'+escapeActivityHtml(error.message||'Verifica tu sesión, conexión y permisos.')+'</p><button type="button" class="territory-retry-button" id="retryActivitiesLoad">Reintentar consulta</button></div>';
+      folders.innerHTML='<div class="activity-empty-drive"><h3>No fue posible consultar las actividades</h3><p>'+escapeActivityHtml((window.miraAuthMessage?window.miraAuthMessage(error,error.message):error.message)||'Verifica tu sesión, conexión y permisos.')+'</p><p class="activity-diag">Dirección desde la que abres la plataforma: <strong>'+escapeActivityHtml(location.origin)+'</strong>. Debe ser <strong>https://jdgarzoncam-bit.github.io</strong>; si es otra, la conexión con Neon Auth rechaza el acceso.'+'</p><button type="button" class="territory-retry-button" id="retryActivitiesLoad">Reintentar consulta</button></div>';
       document.getElementById('retryActivitiesLoad')?.addEventListener('click',()=>loadActivitiesFromNeon({force:true}));
     }
   }finally{activitiesLoading=false;}
