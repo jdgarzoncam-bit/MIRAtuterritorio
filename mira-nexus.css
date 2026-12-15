@@ -1,3 +1,11 @@
+@layer nx-keep, nx-off;
+/* Rendimiento: el desenfoque de fondo solo se conserva en las superficies principales (ventanas, menú, ventanas emergentes). */
+@layer nx-keep {
+  .nx-topbar { -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important; }
+  .nx-appwin, .activities-workspace:not(.hidden), .mira-module-flyout.is-visible, .nx-pop, .mira-module-pin-gate, .floating-puesto-card, #floatingPuestoWidget, .nx-resumen { -webkit-backdrop-filter: blur(14px) !important; backdrop-filter: blur(14px) !important; }
+  .nx-backdrop, .nx-app-back, .mira-pin-backdrop, .nx-farewell, .admin-permissions-overlay { -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important; }
+}
+@layer nx-off { *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
 /* =====================================================================
    MIRA NEXUS — Futuristic Spatial Glass Design System (v1)
    Capa de tokens y componentes que se carga DESPUÉS de style.css.
@@ -127,7 +135,7 @@ body.theme-light .nx-btn--primary { color: #fff; }
   color: var(--nx-text); font-family: var(--nx-font);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  #adminCardContainer.admin-login-modal { background: color-mix(in srgb, var(--nx-panel) 82%, transparent); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); }
+  #adminCardContainer.admin-login-modal { background: color-mix(in srgb, var(--nx-panel) 82%, transparent); -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); }
 }
 #adminCardContainer:not(.hidden) { animation: nxPop var(--nx-d-modal) var(--nx-ease-out) both; }
 #adminCardContainer .inline-form-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
@@ -310,7 +318,7 @@ body .signup-card, body main.card:has(#resetForm) {
   animation: nxPop var(--nx-d-modal) var(--nx-ease-out) both;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  body .signup-card, body main.card:has(#resetForm) { background: color-mix(in srgb, var(--nx-panel) 84%, transparent); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); }
+  body .signup-card, body main.card:has(#resetForm) { background: color-mix(in srgb, var(--nx-panel) 84%, transparent); -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); }
 }
 body .signup-card h1, body main.card h1 { font-family: var(--nx-font); font-weight: 700; letter-spacing: -.02em; color: var(--nx-text); }
 body .signup-card p, body main.card p { color: var(--nx-text-muted); }
@@ -336,7 +344,7 @@ body .signup-status.error, body main.card .notice { border-radius: var(--nx-r-sm
 
 /* ---------- 11. Centro de Operaciones: menú lateral y paneles ---------- */
 body.pmu-neomorphic .neo-tactile-sidebar { font-family: var(--nx-font); color: var(--nx-text); background: var(--nx-solid-1) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-xl) !important; box-shadow: var(--nx-shadow-2) !important; }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body.pmu-neomorphic .neo-tactile-sidebar { background: color-mix(in srgb, var(--nx-panel) 86%, transparent) !important; -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); } }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body.pmu-neomorphic .neo-tactile-sidebar { background: color-mix(in srgb, var(--nx-panel) 86%, transparent) !important; -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); } }
 body.pmu-neomorphic .neo-tactile-sidebar .header-titles h1 { font: 700 var(--nx-fs-lg)/1.2 var(--nx-font); letter-spacing: -.01em; color: var(--nx-text); }
 body.pmu-neomorphic .neo-tactile-sidebar .header-titles p { color: var(--nx-text-muted); font-size: var(--nx-fs-xs); }
 body.pmu-neomorphic .neo-tactile-sidebar .section-title { color: var(--nx-text-faint); font: 600 var(--nx-fs-xs)/1 var(--nx-font); letter-spacing: .14em; text-transform: uppercase; border: 0; }
@@ -771,8 +779,8 @@ html body.nx-topnav-on .activities-workspace:not(.hidden) {
   position: fixed !important; inset: auto !important; top: 88px !important; bottom: 16px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important;
   width: min(1120px, calc(100vw - 32px)) !important; max-width: none !important; height: auto !important; padding: 18px 22px 22px !important; overflow: auto !important;
   border-radius: 28px !important; border: 1px solid var(--nx-glass-border) !important;
-  background: linear-gradient(150deg, rgba(14,42,156,.78), rgba(3,15,66,.9)) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(140%) !important; backdrop-filter: blur(24px) saturate(140%) !important;
+  background: linear-gradient(150deg, rgba(14,42,156,.46), rgba(3,15,66,.62)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(130%) !important; backdrop-filter: blur(16px) saturate(130%) !important;
   box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55) !important; animation: nxWinIn 420ms var(--nx-spring) both !important;
   scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent;
 }
@@ -782,7 +790,7 @@ html body.nx-topnav-on .activities-workspace .activities-header { background: no
 .nx-eyebrow { display: block; margin-bottom: 4px; font: 800 10.5px var(--nx-font); letter-spacing: .16em; text-transform: uppercase; color: #6F96FF; }
 .nx-win-head { display: flex; flex-direction: column; min-width: 0; }
 .nx-win-desc { margin: 3px 0 0; font: 400 13px/1.4 var(--nx-font); color: var(--nx-text-muted); }
-html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout { width: min(1120px, calc(100vw - 32px)) !important; max-width: min(1120px, calc(100vw - 32px)) !important; border: 1px solid var(--nx-glass-border) !important; background: linear-gradient(150deg, rgba(14,42,156,.78), rgba(3,15,66,.9)) !important; -webkit-backdrop-filter: blur(24px) saturate(140%) !important; backdrop-filter: blur(24px) saturate(140%) !important; }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout { width: min(1120px, calc(100vw - 32px)) !important; max-width: min(1120px, calc(100vw - 32px)) !important; border: 1px solid var(--nx-glass-border) !important; background: linear-gradient(150deg, rgba(14,42,156,.46), rgba(3,15,66,.62)) !important; -webkit-backdrop-filter: blur(16px) saturate(130%) !important; backdrop-filter: blur(16px) saturate(130%) !important; }
 .nx-win-bar { border-bottom: 1px solid rgba(123,148,222,.16); padding: 22px 24px 16px 26px; align-items: flex-start; }
 
 
@@ -826,7 +834,7 @@ body ::placeholder { color: #7387C4; }
 /* Autorizar módulos (PIN): ventana central de vidrio con botón de cierre */
 .mira-pin-backdrop { position: fixed; inset: 0; z-index: 2147483000; background: rgba(2,11,51,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: nxFade 240ms var(--nx-ease) both; }
 .mira-pin-backdrop[hidden] { display: none !important; }
-html body .mira-module-pin-gate:not([hidden]) { position: fixed !important; z-index: 2147483001 !important; top: 50% !important; left: 50% !important; right: auto !important; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 32px); padding: 26px !important; border-radius: 28px !important; border: 1px solid var(--nx-glass-border) !important; background: linear-gradient(150deg, rgba(14,42,156,.85), rgba(3,15,66,.95)) !important; box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55) !important; animation: nxPinIn 380ms var(--nx-spring) both; }
+html body .mira-module-pin-gate:not([hidden]) { position: fixed !important; z-index: 2147483001 !important; top: 50% !important; left: 50% !important; right: auto !important; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 32px); padding: 26px !important; border-radius: 28px !important; border: 1px solid var(--nx-glass-border) !important; background: linear-gradient(150deg, rgba(14,42,156,.55), rgba(3,15,66,.72)) !important; box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55) !important; animation: nxPinIn 380ms var(--nx-spring) both; }
 @keyframes nxPinIn { from { opacity: 0; transform: translate(-50%, -46%) scale(.96); } }
 .mira-module-pin-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.07); color: var(--nx-text); font-size: 22px; line-height: 1; cursor: pointer; }
 .mira-module-pin-close:hover { background: rgba(111,150,255,.25); }
@@ -849,7 +857,7 @@ html body .mira-module-pin-gate .mira-module-pin-eyebrow { display: block; max-w
 .nx-avatar.has-img { background-size: cover; background-position: center; color: transparent; }
 .nx-av { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(145deg, #2F5BFF, #022EDA) center/cover; color: #fff; font: 700 13px var(--nx-font); }
 .nx-av.xl { width: 112px; height: 112px; font-size: 36px; border: 2px solid rgba(111,150,255,.5); }
-html body .nx-appwin { position: fixed; z-index: 2400; top: 88px; bottom: 16px; left: 50%; transform: translateX(-50%); width: min(1120px, calc(100vw - 32px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; border: 1px solid var(--nx-glass-border); background: linear-gradient(150deg, rgba(14,42,156,.8), rgba(3,15,66,.93)); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55); animation: nxWinIn 420ms var(--nx-spring) both; color: var(--nx-text); font-family: var(--nx-font); }
+html body .nx-appwin { position: fixed; z-index: 2400; top: 88px; bottom: 16px; left: 50%; transform: translateX(-50%); width: min(1120px, calc(100vw - 32px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; border: 1px solid var(--nx-glass-border); background: linear-gradient(150deg, rgba(14,42,156,.46), rgba(3,15,66,.62)); -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55); animation: nxWinIn 420ms var(--nx-spring) both; color: var(--nx-text); font-family: var(--nx-font); }
 html body .nx-appwin.nx-full { width: calc(100vw - 32px); }
 .nx-app-back { z-index: 2390 !important; position: fixed !important; inset: 0; background: rgba(2,11,51,.45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .nx-appwin .nx-win-bar { display: flex; justify-content: space-between; gap: 12px; flex: none; }
@@ -904,3 +912,33 @@ html body .nx-appwin.nx-full { width: calc(100vw - 32px); }
   .nx-prof-grid, .nx-teams { grid-template-columns: 1fr; }
   .nx-t-list { max-height: 38%; border-right: 0; border-bottom: 1px solid rgba(123,148,222,.16); }
 }
+
+/* ===== Pasada profesional: sin neones, texto de un solo tono, vidrio translúcido ===== */
+:root, body.theme-dark { --nx-cyan: #5B7FE8; --nx-success: #4FB38A; --nx-ink: #EAF0FF; --nx-text: #EAF0FF; --nx-text-muted: #EAF0FF; --nx-text-faint: #EAF0FF; --nx-solid-1: rgba(6,20,84,.58); }
+body.theme-dark *:not(svg):not(svg *):not(.leaflet-tile) { color: #EAF0FF !important; -webkit-text-fill-color: #EAF0FF !important; text-shadow: none !important; }
+body.theme-dark ::placeholder { color: rgba(234,240,255,.5) !important; -webkit-text-fill-color: rgba(234,240,255,.5) !important; }
+body.theme-dark .nx-ico, body.theme-dark .nx-chip svg, body.theme-dark .nx-roundbtn svg { color: #EAF0FF; }
+html body.nx-topnav-on .nx-topbar { left: auto !important; right: 16px !important; width: max-content !important; max-width: calc(100vw - 32px) !important; gap: 10px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background: rgba(6,20,84,.58) !important; box-shadow: 0 8px 28px rgba(0,0,0,.28) !important; }
+html body.nx-topnav-on .nx-modnav { flex: 0 1 auto !important; justify-content: flex-start; margin: 0; }
+.nx-chip.is-active { background: rgba(91,127,232,.4) !important; box-shadow: none !important; border: 1px solid rgba(160,185,255,.35); }
+.nx-presence, .nx-bell-dot { box-shadow: none !important; }
+.nx-pin-selected::after { border-color: #5B7FE8; box-shadow: none; }
+.nx-eyebrow { color: #EAF0FF; opacity: .75; }
+/* Paneles de espacios de trabajo y formularios: vidrio translúcido */
+html body.nx-topnav-on .activities-workspace .activity-panel, html body.nx-topnav-on .activities-workspace .activity-registration-card,
+html body .activity-registration-card, html body .activity-panel.activity-registration-card { background: rgba(8,27,107,.28) !important; border: 1px solid rgba(160,185,255,.22) !important; box-shadow: none !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html body .activity-registration-card input, html body .activity-registration-card select, html body .activity-registration-card textarea,
+html body .activities-workspace input, html body .activities-workspace select, html body .activities-workspace textarea { background: rgba(2,11,51,.4) !important; border: 1px solid rgba(160,185,255,.28) !important; }
+html body .inline-badge, html body .activity-public-pill { background: rgba(91,127,232,.18) !important; border: 1px solid rgba(160,185,255,.35) !important; box-shadow: none !important; }
+html body .activity-registration-card .activity-secondary-btn, html body .activity-lookup-btn { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(160,185,255,.3) !important; opacity: 1 !important; }
+html body .activity-registration-card button[type="submit"], html body #saveParticipantBtn, html body .activity-registration-card .login-btn { background: linear-gradient(180deg, #4F74E6, #1F45C9) !important; opacity: 1; }
+html body .activity-registration-card button:disabled { opacity: .55 !important; }
+
+.nx-hbars-all { max-height: 260px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+
+/* Móvil con sesión: botones de cuenta/mensajes en la cabecera y sin menú público encima */
+.mobile-ops-iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.07); }
+body.pmu-neomorphic .mira-quick-toggle, body.pmu-neomorphic #miraQuickModulesToggle, body.pmu-neomorphic .mira-quick-modules { display: none !important; }
+.mobile-ops-header-actions { gap: 8px; }
+.mobile-ops-live { display: none; }
+.nx-top-search svg, .nx-top-search { color: #EAF0FF !important; stroke: currentColor; }

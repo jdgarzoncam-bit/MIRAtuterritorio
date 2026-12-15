@@ -298,13 +298,18 @@
   function hbars(rows, label) {
     if (!rows.length) return '<p class="nx-pop-empty">Sin detalle disponible.</p>';
     var max = rows[0].n || 1;
-    return '<ol class="nx-hbars" aria-label="' + esc(label) + '">' + rows.map(function (r, i) {
+    return '<ol class="nx-hbars nx-hbars-all" aria-label="' + esc(label) + '">' + rows.map(function (r, i) {
       return '<li style="--w:' + Math.max(4, Math.round(r.n / max * 100)) + "%;--i:" + i + '"><span class="nx-hb-name" title="' + esc(r.name) + '">' + esc(r.name) + "</span><b>" + fmt(r.n) + "</b><i></i></li>";
     }).join("") + "</ol>";
   }
   function titleCase(t) { return String(t || "").toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
   /* Suma, por candidato y por partido, los votos que obtuvo donde fue el más votado de cada puesto. */
   function winnersByYear(y) {
+    var T = window.MTT_ELECTORAL_TOTALS && window.MTT_ELECTORAL_TOTALS[y];
+    if (T) return {
+      people: T.personas.map(function (r) { return { name: titleCase(r[0]), n: r[2] }; }),
+      parties: T.partidos.map(function (r) { return { name: titleCase(r[0]), n: r[1] }; }), total: true
+    };
     var W = window.MTT_ELECTORAL_WINNERS && window.MTT_ELECTORAL_WINNERS[y], people = {}, parties = {};
     if (!W || !W.puestos) return null;
     Object.keys(W.puestos).forEach(function (k) {
@@ -329,8 +334,8 @@
       '<div class="nx-tiles"><div class="nx-tile"><span class="nx-tile-l">Votos totales</span><strong data-n="' + total + '">0</strong><em class="nx-pill">Concejo ' + esc(year) + '</em></div>' +
       '<div class="nx-tile"><span class="nx-tile-l">Puestos</span><strong data-n="' + P.length + '">0</strong><em class="nx-pill">' + fmt(mesas) + ' mesas</em></div>' +
       '<div class="nx-tile nx-tile-wide nx-tile-gauge"><span class="nx-tile-l">Diana M. Morales</span>' + gauge(pct, pct.toFixed(1).replace(".", ",") + "%", fmt(diana) + " VOTOS") + '<span class="nx-tile-foot">' + fmt(blanco) + ' en blanco · ' + fmt(nulos) + ' nulos</span></div></div>' +
-      '<section class="nx-rs-card"><h3>Votos por persona</h3><p>Candidatos con más votos en los puestos donde lideraron</p><div data-slot="people"><div class="nx-skel sm"></div></div></section>' +
-      '<section class="nx-rs-card"><h3>Votos por partido</h3><p>Partidos con más votos en los puestos donde lideraron</p><div data-slot="parties"><div class="nx-skel sm"></div></div></section>' +
+      '<section class="nx-rs-card"><h3>Votos por persona</h3><p>Totalidad de votos por candidato (Concejo)</p><div data-slot="people"><div class="nx-skel sm"></div></div></section>' +
+      '<section class="nx-rs-card"><h3>Votos por partido</h3><p>Totalidad de votos por partido, incluido el voto de lista</p><div data-slot="parties"><div class="nx-skel sm"></div></div></section>' +
       '<p class="nx-rs-src">Fuente: base electoral suministrada (Elecciones_' + esc(year) + ").</p>";
     body.querySelectorAll("[data-n]").forEach(function (el) { countUp(el, +el.dataset.n); });
     var ready = window.MTT_ELECTORAL_WINNERS_READY || Promise.resolve();

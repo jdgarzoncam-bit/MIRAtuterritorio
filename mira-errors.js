@@ -12,7 +12,8 @@
       var here = location.origin === "null" ? location.protocol + "//" : location.origin;
       return "Esta dirección (" + here + ") no está autorizada para iniciar sesión. Abre la plataforma desde " + TRUSTED + "/MIRAtuterritorio/ o pide al administrador que registre esta dirección como origen de confianza en Neon Auth.";
     }
-    return (e && e.message) || fallback || "No fue posible completar la operación.";
+    var raw = e && e.message ? String(e.message).replace(/^\[Neon Data API[^\]]*\]\s*/, "") : "";
+    return raw || fallback || "No fue posible completar la operación.";
   }
   window.miraAuthMessage = message;
   window.miraIsOriginError = isOriginError;

@@ -220,7 +220,9 @@ async function loginWithNeon() {
   const email=document.getElementById("username")?.value.trim();
   const password=document.getElementById("password")?.value;
   const button=document.getElementById("loginBtn");
-  if(!email || !password){showLoginError("Escribe tu correo electrónico y contraseña.");return;}
+  if(!email){showLoginError("Escribe tu correo electrónico.");return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){showLoginError("El correo electrónico no es válido. Revisa que tenga el formato nombre@dominio.com.");return;}
+  if(!password){showLoginError("Escribe tu contraseña.");return;}
   const loginRevision=++authFlowRevision;
   loginInProgress=true;
   if(button) button.disabled=true;
@@ -231,7 +233,13 @@ async function loginWithNeon() {
       const status=Number(result.error.status||result.error.statusCode||0);
       if(window.miraIsOriginError?.(result.error)) throw new Error(window.miraAuthMessage(result.error));
       if(code.includes("EMAIL_NOT_VERIFIED")||status===403) throw new Error("Primero confirma tu correo electrónico. Revisa tu bandeja de entrada y Spam.");
-      throw new Error("No fue posible iniciar sesión. Verifica tus credenciales.");
+      if(code.includes("USER_NOT_FOUND")) throw new Error("No existe una cuenta registrada con ese correo.");
+      if(code==="INVALID_PASSWORD") throw new Error("La contraseña es incorrecta.");
+      if(code.includes("INVALID_EMAIL_OR_PASSWORD")||status===401) throw new Error("Correo o contraseña incorrectos. Revisa ambos datos e intenta de nuevo.");
+      if(code.includes("INVALID_EMAIL")) throw new Error("El correo electrónico no es válido.");
+      if(status===429||code.includes("TOO_MANY")) throw new Error("Demasiados intentos. Espera unos minutos antes de volver a intentar.");
+      if(status>=500) throw new Error("El servicio de acceso no responde en este momento. Intenta de nuevo en unos minutos.");
+      throw new Error("No fue posible iniciar sesión"+(result.error.message?": "+result.error.message:".")+" ");
     }
     signInCompleted=true;
     await withAuthTimeout(establishAuthenticatedUser(result?.data?.user),"validación de la cuenta");

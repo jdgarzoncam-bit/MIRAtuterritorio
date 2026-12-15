@@ -185,8 +185,16 @@
       menu.insertBefore(b, lo);
     }
   }
+  function mountMobile() {
+    var box = $(".mobile-ops-header-actions"); if (!box || box.dataset.acc) return; box.dataset.acc = "1";
+    var exit = $(".mobile-ops-exit", box);
+    [["Mi cuenta", '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', openProfile], ["Mensajes", '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', openMessages]].forEach(function (d) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "mobile-ops-iconbtn"; b.setAttribute("aria-label", d[0]); b.innerHTML = ico(d[1]);
+      b.addEventListener("click", d[2]); box.insertBefore(b, exit);
+    });
+  }
   function start() {
-    mount();
+    mount(); mountMobile();
     loadAccount().then(function () { var w = $(".nx-msgwrap"); if (w) w.hidden = !available; poll(); clearInterval(pollT); pollT = setInterval(poll, 45000); });
   }
   document.addEventListener("mira:authenticated", function () { setTimeout(start, 600); });

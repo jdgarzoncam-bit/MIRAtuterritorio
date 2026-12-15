@@ -140,7 +140,10 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
       if (isMobileMenu()) menu.classList.add("is-mobile-open");
       updateMobileMenuLabel(true);
     } catch (error) {
-      setStatus(error?.message || "No fue posible validar el PIN.");
+      let msg = String(error?.message || "").replace(/^\[Neon Data API[^\]]*\]\s*/, "").trim();
+      if (/c[oó]digo de acceso no es correcto/i.test(msg)) msg = "El PIN es incorrecto. Verifica los 10 dígitos e intenta de nuevo.";
+      else if (/no est[aá] configurado/i.test(msg)) msg = "El acceso por PIN no está habilitado en este momento. Contacta al administrador.";
+      setStatus(msg || "No fue posible validar el PIN.");
     } finally {
       verifying = false;
       pinSubmit.disabled = false;
