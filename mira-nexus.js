@@ -135,13 +135,13 @@
     var a = c.querySelector(".arrow-icon"); if (a) a.remove();
     return c.textContent.replace(/\s+/g, " ").trim();
   }
-  function shortName(s) { return s.replace(/\s*·.*$/, "").replace(/ y auditoría.*$/i, ""); }
+  function shortName(s) { s = s.replace(/\s*·.*$/, "").replace(/ y auditoría.*$/i, ""); return ({ "Base de datos general": "Base de datos", "Barrios y puestos": "Barrios" })[s] || s; }
   function build() {
     if (built) return; built = true;
     bar = document.createElement("header");
     bar.className = "nx-topbar"; bar.setAttribute("role", "banner"); bar.hidden = true;
     bar.innerHTML =
-      '<div class="nx-brand"><strong>Territorio Faca</strong><nav class="nx-crumbs" aria-label="Ubicación"><ol><li>Centro de Operaciones</li></ol></nav></div>' +
+      '<div class="nx-brand" hidden><nav class="nx-crumbs"><ol><li>Centro de Operaciones</li></ol></nav></div>' +
       '<nav class="nx-modnav" aria-label="Módulos"></nav>' +
       '<button type="button" class="nx-topbtn nx-top-search" aria-label="Buscar módulos (Ctrl K)">' + svg('<path d="m21 21-4.3-4.3"/><circle cx="11" cy="11" r="8"/>') + '<span>Buscar</span><kbd class="nx-cmdk-kbd">Ctrl K</kbd></button>' +
       '<div class="nx-bellwrap"><button type="button" class="nx-roundbtn nx-bell" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false">' + svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>') + '<i class="nx-bell-dot" hidden></i></button><div class="nx-pop nx-notif" role="dialog" aria-label="Notificaciones" hidden></div></div>' +
@@ -160,6 +160,13 @@
     MOBILE.addEventListener ? MOBILE.addEventListener("change", sync) : null;
     sync();
   }
+  function fitLabels(hasActive) {
+    if (nav.classList.contains("nx-has-active") !== hasActive) nav.classList.toggle("nx-has-active", hasActive);
+    if (hasActive) { if (nav.classList.contains("nx-names")) nav.classList.remove("nx-names"); return; }
+    if (!nav.classList.contains("nx-names")) nav.classList.add("nx-names");
+    if (nav.scrollWidth > nav.clientWidth + 1) nav.classList.remove("nx-names");
+  }
+  window.addEventListener("resize", function () { if (nav) sync(); });
   function sources() {
     var out = [];
     document.querySelectorAll("#mainSidebar .sidebar-content > details.custom-dropdown > summary").forEach(function (s) { out.push(s); });
@@ -190,6 +197,7 @@
       html += '<button type="button" class="nx-chip' + (open ? " is-active" : "") + '" data-i="' + i + '" title="' + name.replace(/"/g, "&quot;") + '"' + (open ? ' aria-current="page"' : "") + ">" + icon + "<span>" + name.replace(/</g, "&lt;") + "</span></button>";
     });
     if (nav.dataset.sig !== html) { nav.innerHTML = html; nav.dataset.sig = html; }
+    fitLabels(!!activeLabel || document.body.classList.contains("nx-win-open"));
     crumb.innerHTML = "";
     ["Centro de Operaciones"].concat(activeLabel ? [activeLabel] : []).forEach(function (txt, i, arr) {
       var li = document.createElement("li"); li.textContent = txt;
@@ -448,14 +456,27 @@
     var s = $("#mainSidebar .sidebar-content > details.custom-dropdown.mira-floating-active > summary, #mainSidebar .sidebar-content > details.custom-dropdown[open] > summary");
     if (s) s.click();
   }
+  var MODMETA = {
+    "dropdown-infomira": { area: "INFORMACIÓN", desc: "Consulta de solo lectura de la información institucional." },
+    "dropdown-base-datos-general": { area: "DATOS", desc: "Base de datos general de personas con filtros y exportación." },
+    "dropdown-testigos": { area: "ELECTORAL", desc: "Gestión de testigos electorales." },
+    "dropdown-puestos": { area: "ELECTORAL", desc: "Información electoral por puesto, mesa y zona." },
+    "dropdown-barrios-puestos": { area: "TERRITORIO", desc: "Barrios y puestos de votación asociados." },
+    "dropdown-actividades": { area: "OPERACIÓN", desc: "Actividades, asistencia e inscripciones." },
+    "dropdown-pqrs-admin": { area: "ATENCIÓN", desc: "Peticiones, quejas, reclamos y sugerencias." },
+    "dropdown-concejal": { area: "GESTIÓN", desc: "Mi gestión como concejal." }
+  };
   function ensureBar(fly) {
     if (!fly || $(":scope > .nx-win-bar", fly)) return;
     var d = $("#mainSidebar details.custom-dropdown.mira-floating-active") || $("#mainSidebar details.custom-dropdown[open]");
     var t = d ? (d.querySelector("summary").textContent || "").replace(/\s+/g, " ").trim() : (fly.getAttribute("aria-label") || "Módulo");
     fly.dataset.mod = d ? d.id : "";
     var bar = document.createElement("div"); bar.className = "nx-win-bar";
-    bar.innerHTML = '<strong class="nx-win-title"></strong><span class="nx-win-actions"><button type="button" class="nx-win-btn" data-peek title="Ver el mapa sin cerrar el módulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-6 3v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>Ver mapa</span></button><button type="button" class="nx-win-btn icon" data-close aria-label="Cerrar módulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>';
+    bar.innerHTML = '<span class="nx-win-head"><span class="nx-eyebrow">MIRA TU TERRITORIO · MÓDULO</span><strong class="nx-win-title"></strong><p class="nx-win-desc"></p></span><span class="nx-win-actions"><button type="button" class="nx-win-btn" data-peek title="Ver el mapa sin cerrar el módulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-6 3v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>Ver mapa</span></button><button type="button" class="nx-win-btn icon" data-close aria-label="Cerrar módulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>';
     bar.querySelector(".nx-win-title").textContent = t;
+    var meta = MODMETA[fly.dataset.mod] || {};
+    bar.querySelector(".nx-eyebrow").textContent = "MIRA TU TERRITORIO · " + (meta.area || "MÓDULO");
+    bar.querySelector(".nx-win-desc").textContent = meta.desc || "";
     bar.addEventListener("click", function (e) {
       if (e.target.closest("[data-close]")) { document.body.classList.remove("nx-win-peek"); closeFlyout(); }
       else if (e.target.closest("[data-peek]")) peek(!document.body.classList.contains("nx-win-peek"));
@@ -488,7 +509,7 @@
     if (fly && card && !last) peek(true);
     last = card;
     if (!card) last = false;
-    if (back) back.hidden = !fly || document.body.classList.contains("nx-win-peek");
+    if (back) back.hidden = !(fly || ws) || document.body.classList.contains("nx-win-peek");
   }
   function init() {
     back = document.createElement("div"); back.className = "nx-backdrop"; back.hidden = true; (($("#mainSidebar") || {}).parentElement || document.body).appendChild(back);

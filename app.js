@@ -1798,7 +1798,6 @@ function inicializarSistemaMapa() {
     map = L.map('map', { zoomControl: false, preferCanvas: true }).setView([4.8123, -74.3542], 14);
     asegurarRenderizadorTerritorial();
     map.on('dragstart', () => { window.__MIRA_USER_MOVED_MAP = true; });
-    L.control.zoom({ position: 'topright' }).addTo(map);
 
     // V39: restaurar la cartografía base satelital. Sin esta capa Leaflet deja
     // visible únicamente el fondo negro del contenedor y los polígonos encima.
@@ -2724,13 +2723,29 @@ function inicializarSistemaMapa() {
             });
 
             marker.on('click', function() {
-                map.setView([puesto.lat, puesto.lon], 16);
+                window.miraFocusPoint(puesto.lat, puesto.lon, 16);
+                const el = marker.getElement && marker.getElement();
+                if (el) el.classList.add('nx-pin-selected');
                 mostrarFichaPuesto(puesto, votantesPuesto);
             });
 
             puestosLayerGroup.addLayer(marker);
         });
     }
+
+
+    /* Foco animado sobre un punto seleccionado: la cámara vuela hasta él dejando libre el lado de la ficha */
+    window.miraFocusPoint = function (lat, lon, zoom) {
+        try {
+            const z = zoom || 16;
+            const wide = window.innerWidth > 900;
+            const shift = wide ? Math.min(210, window.innerWidth * 0.18) : 0;
+            const pt = map.project([lat, lon], z).add([shift, wide ? 0 : window.innerHeight * 0.16]);
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            map.flyTo(map.unproject(pt, z), z, { animate: !reduce, duration: 0.9, easeLinearity: 0.2 });
+        } catch (e) { map.setView([lat, lon], zoom || 16); }
+        document.querySelectorAll('.nx-pin-selected').forEach(el => el.classList.remove('nx-pin-selected'));
+    };
 
     async function mostrarFichaPuesto(puesto, votantes) {
         if (window.MTT_ELECTORAL_WINNERS_READY) { try { await window.MTT_ELECTORAL_WINNERS_READY; } catch (error) { console.warn('No se pudo cargar el detalle electoral:', error); } }

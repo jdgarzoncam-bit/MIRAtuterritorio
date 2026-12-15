@@ -65,8 +65,21 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
     if (label) label.textContent = "Módulos";
   }
 
+  const pinBackdrop = document.createElement("div");
+  pinBackdrop.className = "mira-pin-backdrop";
+  pinBackdrop.hidden = true;
+  document.body.appendChild(pinBackdrop);
+  document.body.appendChild(pinGate); // fuera del menú: así se centra y queda por encima del fondo
+  pinBackdrop.addEventListener("click", () => hidePinGate());
+  const pinClose = document.getElementById("miraModulePinClose");
+  if (pinClose) pinClose.addEventListener("click", () => hidePinGate());
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !pinGate.hidden) hidePinGate();
+  });
+
   function showPinGate() {
     pinGate.hidden = false;
+    pinBackdrop.hidden = false;
     if (isMobileMenu()) panel.classList.add("hidden");
     pinInput.value = "";
     setStatus("");
@@ -75,6 +88,7 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
 
   function hidePinGate() {
     pinGate.hidden = true;
+    pinBackdrop.hidden = true;
     pinInput.value = "";
     setStatus("");
   }

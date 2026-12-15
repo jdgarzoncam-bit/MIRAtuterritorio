@@ -399,7 +399,7 @@ body.pmu-neomorphic #mainSidebar details.custom-dropdown, body.pmu-neomorphic #m
 .nx-chip svg { width: 18px; height: 18px; flex: none; color: var(--nx-cyan); }
 .nx-chip:hover { background: var(--nx-glass-1); color: var(--nx-text); }
 .nx-chip.is-active { color: var(--nx-text); background: color-mix(in srgb, var(--nx-cyan) 14%, transparent); border-color: color-mix(in srgb, var(--nx-cyan) 38%, transparent); }
-@media (max-width: 1500px) { .nx-chip:not(.is-active) span { display: none; } .nx-chip { padding: 0 11px; } }
+
 @media (max-width: 1100px) { .nx-brand { display: none; } .nx-top-search span, .nx-top-search kbd { display: none; } }
 
 /* El rail lateral deja de verse; sus paneles flotantes se anclan bajo la barra superior */
@@ -705,9 +705,6 @@ body.nx-topnav-on .nx-topbar { z-index: 10050; left: 16px; right: 16px; max-widt
 .nx-brand, .nx-top-search, .nx-bellwrap, .nx-profwrap { flex: none; }
 .nx-brand { max-width: 250px; } .nx-brand strong, .nx-crumbs { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nx-top-search { width: 190px; }
-@media (min-width: 1501px) { .nx-chip:not(.is-active) span { display: none; } }
-@media (min-width: 1800px) { .nx-chip:not(.is-active) span { display: inline; } .nx-chip { padding: 0 14px; } }
-@media (max-width: 1500px) { .nx-chip:not(.is-active) span { display: none; } }
 
 /* Controles de zoom de Leaflet: abajo de la barra y a la izquierda (antes quedaban detrás de "Mi cuenta") */
 body.nx-topnav-on .leaflet-top { top: 84px; }
@@ -769,7 +766,25 @@ html body.nx-win-peek.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-mod
 html body.nx-win-peek.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout > .dropdown-content { visibility: hidden; }
 /* Módulos de pantalla completa (Actividades, PQRS, Concejal, Permisos…): debajo de la barra, mapa desenfocado detrás */
 body.nx-topnav-on .activities-workspace, body.nx-topnav-on .admin-permissions-overlay { z-index: 2300 !important; padding-top: 92px !important; background: rgba(2,11,51,.34) !important; -webkit-backdrop-filter: blur(12px) saturate(115%) !important; backdrop-filter: blur(12px) saturate(115%) !important; }
-@media (max-width: 900px) { body .activities-workspace { padding-top: 12px !important; } }
+/* Ventana de espacio de trabajo = misma ventana de vidrio azul que "Control Administrativo" */
+html body.nx-topnav-on .activities-workspace:not(.hidden) {
+  position: fixed !important; inset: auto !important; top: 88px !important; bottom: 16px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important;
+  width: min(1120px, calc(100vw - 32px)) !important; max-width: none !important; height: auto !important; padding: 18px 22px 22px !important; overflow: auto !important;
+  border-radius: 28px !important; border: 1px solid var(--nx-glass-border) !important;
+  background: linear-gradient(150deg, rgba(14,42,156,.78), rgba(3,15,66,.9)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(140%) !important; backdrop-filter: blur(24px) saturate(140%) !important;
+  box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55) !important; animation: nxWinIn 420ms var(--nx-spring) both !important;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent;
+}
+@keyframes nxWinIn { from { opacity: 0; transform: translateX(-50%) translateY(18px) scale(.97); } }
+html body.nx-topnav-on .activities-workspace > * { max-width: 100% !important; }
+html body.nx-topnav-on .activities-workspace .activities-header { background: none !important; border: 0 !important; box-shadow: none !important; padding-left: 4px !important; }
+.nx-eyebrow { display: block; margin-bottom: 4px; font: 800 10.5px var(--nx-font); letter-spacing: .16em; text-transform: uppercase; color: #6F96FF; }
+.nx-win-head { display: flex; flex-direction: column; min-width: 0; }
+.nx-win-desc { margin: 3px 0 0; font: 400 13px/1.4 var(--nx-font); color: var(--nx-text-muted); }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout { width: min(1120px, calc(100vw - 32px)) !important; max-width: min(1120px, calc(100vw - 32px)) !important; border: 1px solid var(--nx-glass-border) !important; background: linear-gradient(150deg, rgba(14,42,156,.78), rgba(3,15,66,.9)) !important; -webkit-backdrop-filter: blur(24px) saturate(140%) !important; backdrop-filter: blur(24px) saturate(140%) !important; }
+.nx-win-bar { border-bottom: 1px solid rgba(123,148,222,.16); padding: 22px 24px 16px 26px; align-items: flex-start; }
+
 
 /* 7) Despedida a pantalla completa */
 .nx-farewell { position: fixed; inset: 0; z-index: 2147483200; display: grid; place-items: center; padding: 24px; background: radial-gradient(90% 70% at 50% 20%, rgba(2,46,218,.5), transparent 70%), rgba(2,11,51,.82); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: nxFade 360ms var(--nx-ease) both; transition: opacity 240ms var(--nx-ease); font-family: var(--nx-font); }
@@ -795,3 +810,36 @@ body :is(.login-btn.secondary, .secondary-btn, button.secondary, .activity-actio
 body :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { background-color: rgba(2,11,51,.55); border-color: rgba(160,185,255,.22); color: var(--nx-text); }
 body :is(input, select, textarea):focus-visible { outline: 2px solid #6F96FF; outline-offset: 2px; border-color: #6F96FF; }
 body ::placeholder { color: #7387C4; }
+
+/* Etiquetas del menú superior: solo icono salvo que quepan todas (sin módulo abierto) o el módulo activo */
+.nx-chip span { display: none; }
+.nx-chip.is-active span { display: inline; }
+.nx-modnav.nx-names:not(.nx-has-active) .nx-chip span { display: inline; }
+.nx-modnav.nx-has-active .nx-chip:not(.is-active) span { display: none; }
+.nx-brand { display: none !important; }
+.nx-msgwrap { position: relative; flex: none; }
+
+@media (max-width: 900px) {
+  html body .activities-workspace:not(.hidden) { position: fixed !important; inset: 0 !important; transform: none !important; width: 100% !important; border-radius: 0 !important; padding: 12px 12px 18px !important; animation: none !important; }
+}
+
+/* Autorizar módulos (PIN): ventana central de vidrio con botón de cierre */
+.mira-pin-backdrop { position: fixed; inset: 0; z-index: 2147483000; background: rgba(2,11,51,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: nxFade 240ms var(--nx-ease) both; }
+.mira-pin-backdrop[hidden] { display: none !important; }
+html body .mira-module-pin-gate:not([hidden]) { position: fixed !important; z-index: 2147483001 !important; top: 50% !important; left: 50% !important; right: auto !important; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 32px); padding: 26px !important; border-radius: 28px !important; border: 1px solid var(--nx-glass-border) !important; background: linear-gradient(150deg, rgba(14,42,156,.85), rgba(3,15,66,.95)) !important; box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55) !important; animation: nxPinIn 380ms var(--nx-spring) both; }
+@keyframes nxPinIn { from { opacity: 0; transform: translate(-50%, -46%) scale(.96); } }
+.mira-module-pin-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.07); color: var(--nx-text); font-size: 22px; line-height: 1; cursor: pointer; }
+.mira-module-pin-close:hover { background: rgba(111,150,255,.25); }
+html body #miraModulePinSubmit { width: 100%; min-height: 46px; margin-top: 12px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #5C86FF, #022EDA); color: #fff; font: 700 14px var(--nx-font); cursor: pointer; box-shadow: 0 10px 26px rgba(2,46,218,.45); }
+
+/* Punto seleccionado: anillo pulsante mientras la ficha está abierta */
+.nx-pin-selected { z-index: 1000 !important; }
+.nx-pin-selected::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 2px solid #6F96FF; box-shadow: 0 0 22px rgba(111,150,255,.7); pointer-events: none; animation: nxPinPulse 1.6s ease-out infinite; }
+@keyframes nxPinPulse { from { transform: scale(.5); opacity: .95; } to { transform: scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nx-pin-selected::after { animation: none; } }
+/* Búsqueda compacta (solo icono) para dejar sitio a los nombres de los módulos */
+.nx-top-search span, .nx-top-search kbd { display: none !important; }
+.nx-top-search { width: 52px; height: 52px; padding: 0 !important; justify-content: center; border-radius: 50% !important; }
+.nx-chip { padding: 0 11px; gap: 7px; font-size: 12.5px; }
+html body .mira-module-pin-gate .mira-module-pin-close { position: absolute !important; top: 14px; right: 14px; width: 38px !important; height: 38px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border-radius: 12px !important; background: rgba(255,255,255,.08) !important; border: 1px solid var(--nx-glass-border) !important; box-shadow: none !important; color: var(--nx-text) !important; display: grid; place-items: center; }
+html body .mira-module-pin-gate .mira-module-pin-eyebrow { display: block; max-width: calc(100% - 52px); }

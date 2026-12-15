@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="style.css?v=20261214-blue-1">
     <link rel="stylesheet" href="mira-mobile-performance.css?v=20261128-motion-5">
-    <link rel="stylesheet" href="mira-nexus.css?v=20261214-nexus-win-1">
+    <link rel="stylesheet" href="mira-nexus.css?v=20261214-nexus-win-2">
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 </head>
 <body class="theme-dark">
@@ -742,8 +742,9 @@
                 <button type="button" class="mira-quick-item is-locked" id="miraQuickRegisterParticipantBtn" disabled aria-disabled="true"><span aria-hidden="true">📋</span><span><strong>Registrar participante</strong><small>Requiere PIN de autorización</small></span><span aria-hidden="true">↗</span></button>
                 <button type="button" id="miraQuickModulesLockBtn" class="mira-quick-lock-action" hidden>🔒 Bloquear autorización</button>
             </nav>
-            <section id="miraModulePinGate" class="mira-module-pin-gate" hidden role="dialog" aria-modal="false" aria-labelledby="miraModulePinTitle">
-                <span class="mira-module-pin-eyebrow">ACCESO DE EQUIPO</span>
+            <section id="miraModulePinGate" class="mira-module-pin-gate" hidden role="dialog" aria-modal="true" aria-labelledby="miraModulePinTitle">
+                <button type="button" class="mira-module-pin-close" id="miraModulePinClose" aria-label="Cerrar">&times;</button>
+                <span class="mira-module-pin-eyebrow">MIRA TU TERRITORIO · ACCESO DE EQUIPO</span>
                 <h2 id="miraModulePinTitle">Autorizar módulos</h2>
                 <p>Ingresa el PIN para habilitar Registrar participante. Testigos seguirá bloqueado mientras esté en renovación.</p>
                 <label for="miraModulePin">Código PIN</label>
@@ -816,9 +817,9 @@
     </section>
     <script type="module" src="mira-data.js?v=20261127-data-unified-1"></script>
     <script type="module" src="mira-auth.js?v=20261126-production-restore-41"></script>
-    <script src="app.js?v=20261214-diag-1"></script>
+    <script src="app.js?v=20261214-diag-2"></script>
     <script type="module" src="mira-admin.js?v=20261127-control-admin-refresh-1"></script>
-    <script type="module" src="mira-quick-modules.js?v=20261127-data-unified-1"></script>
+    <script type="module" src="mira-quick-modules.js?v=20261214-pin-2"></script>
     <script type="module" src="reportes.js?v=20261114-role-aware-3"></script>
     <script type="module" src="pqrs.js?v=20261127-data-unified-1"></script>
     <script src="pmu-navigation.js?v=20261031-vertical-glass"></script>
@@ -827,6 +828,6 @@
     <script src="mira-table.js?v=20261129-nexus-2"></script>
     <script src="mira-charts.js?v=20261129-nexus-2"></script>
     <script src="mira-schema-viewer.js?v=20261129-nexus-2"></script>
-    <script src="mira-nexus.js?v=20261214-nexus-win-1"></script>
+    <script src="mira-nexus.js?v=20261214-nexus-win-2"></script>
 </body>
 </html>
