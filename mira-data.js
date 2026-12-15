@@ -98,6 +98,7 @@ const EXPLORER_DATASETS = Object.freeze([
 ]);
 function getExplorerDataset(key){return EXPLORER_DATASETS.find(item=>item.key===key)||null;}
 export const MIRA_DATA = {
+  rpc(name, args={}) { if(!/^[a-z_]+$/.test(name)) throw new Error('RPC no válida'); return miraRequest('rpc/'+name,{method:'POST',body:args}); },
   getExplorerDatasets() { return EXPLORER_DATASETS.map(({key,label,module,columns})=>({key,label,module,columns})); },
   async listExplorerRows({datasetKey,search="",filterField="",filterValue="",limit=25,offset=0,personStatus="active"}={}) {
     const dataset=getExplorerDataset(datasetKey);
