@@ -127,7 +127,7 @@
 (function () {
   "use strict";
   var bar, nav, crumb, built = false;
-  var MOBILE = window.matchMedia("(max-width: 900px)");
+  var MOBILE = window.matchMedia("(max-width: 600px)");
   function svg(path) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>"; }
   function visible(el) { return !!(el && !el.closest(".hidden, [hidden]") && (el.offsetWidth || el.offsetHeight || el.getClientRects().length)); }
   function textOf(summary) {
@@ -151,7 +151,10 @@
     bar.querySelector(".nx-top-search").addEventListener("click", function () { window.MiraNexus.openCommandPalette(); });
     nav.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-i]"); if (!b) return;
-      var src = sources()[+b.dataset.i]; if (src) src.click();
+      var src = sources()[+b.dataset.i]; if (!src) return;
+      var dd = src.closest && src.closest("details");
+      if (dd && dd.classList.contains("module-access-restricted") && window.MiraAccount) { window.MiraAccount.showLock(b.title, dd.id === "dropdown-testigos"); return; }
+      src.click();
     });
     document.addEventListener("toggle", sync, true);
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });

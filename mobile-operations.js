@@ -7,13 +7,14 @@
  window.MIRA_MOBILE_LOGIN_REQUESTED=false;
   const loginRequested=()=>mobileLoginRequested===true;
  const cards=[
-  {id:'dropdown-infomira',icon:'💙',title:'InfoMIRA',desc:'Red de cuidadores y líderes',tone:'blue',mapPanel:true},
-  {id:'dropdown-testigos',icon:'🗳️',title:'Auditoría de testigos',desc:'Actas y evidencias E-14',tone:'violet'},
-  {id:'dropdown-puestos',icon:'📊',title:'Info Electoral',desc:'Resultados y estadísticas',tone:'cyan'},
-  {id:'dropdown-barrios-puestos',icon:'🏘️',title:'Barrios y puestos',desc:'Consulta territorial',tone:'green',mapPanel:true},
-  {id:'dropdown-actividades',icon:'📋',title:'Actividades',desc:'Registro y participación',tone:'gold',workspace:'activities'},
-  {id:'dropdown-concejal',icon:'🗓️',title:'Concejal',desc:'Gestión y compromisos',tone:'pink',workspace:'concejal'},
-  {id:'mobile-map',icon:'🗺️',title:'Mapa',desc:'Explorar el territorio en pantalla completa',tone:'map',map:true}
+  {id:'dropdown-infomira',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',title:'InfoMIRA',desc:'Red de cuidadores y líderes',tone:'blue',mapPanel:true},
+  {id:'dropdown-testigos',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 11l3 3 5-5M2 21h20"/></svg>',title:'Auditoría de testigos',desc:'Actas y evidencias E-14',tone:'violet'},
+  {id:'dropdown-puestos',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',title:'Info Electoral',desc:'Resultados y estadísticas',tone:'cyan'},
+  {id:'dropdown-barrios-puestos',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6-4 6 4v12M15 21V12l6 3v6M7 21v-5h4v5"/></svg>',title:'Barrios y puestos',desc:'Consulta territorial',tone:'green',mapPanel:true},
+  {id:'dropdown-actividades',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></svg>',title:'Actividades',desc:'Registro y participación',tone:'gold',workspace:'activities'},
+  {id:'dropdown-concejal',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',title:'Concejal',desc:'Gestión y compromisos',tone:'pink',workspace:'concejal'},
+  {id:'admin-permissions',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',title:'Permisos',desc:'Cuentas, roles y auditoría',tone:'blue',permissions:true},
+  {id:'mobile-map',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>',title:'Mapa',desc:'Explorar el territorio en pantalla completa',tone:'map',map:true}
  ];
  function installKeyboardFix(){
   if(window.__MIRA_MOBILE_KEYBOARD_FIX__)return;
@@ -67,7 +68,7 @@
   <div class="mobile-ops-pagination" id="mobileOpsPagination">${cards.map((_,i)=>`<button type="button" data-index="${i}" aria-label="Ir al módulo ${i+1}"></button>`).join('')}</div><footer class="mobile-ops-footer"><span>Desliza para cambiar de módulo</span></footer>`;
   app.insertBefore(home,app.firstChild);
   let back=document.getElementById('mobileOpsBack');
-  if(!back){back=document.createElement('button');back.id='mobileOpsBack';back.className='mobile-ops-back';back.type='button';back.innerHTML='<span aria-hidden="true">☰</span><b>Módulos</b>';back.setAttribute('aria-label','Volver al menú de módulos del Centro de Operaciones');document.body.appendChild(back);}
+  if(!back){back=document.createElement('button');back.id='mobileOpsBack';back.className='mobile-ops-back';back.type='button';back.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><b>Volver</b><em class="mobile-ops-modtitle"></em>';back.setAttribute('aria-label','Volver al Centro de Operaciones');document.body.appendChild(back);}
   const carousel=home.querySelector('#mobileOpsCarousel'),els=[...carousel.querySelectorAll('.mobile-ops-card')],dots=[...home.querySelectorAll('#mobileOpsPagination button')];
   const mobile=()=>matchMedia(MQ).matches;let active=0,timer=0,workspaceMode=null,historyStateActive=false,userExitedOperations=false;
   const setActive=i=>{
@@ -138,6 +139,14 @@
   const ensureHistory=()=>{if(!historyStateActive){window.history.pushState({miraMobileOperations:true},'','#centro-operaciones');historyStateActive=true}};
   const open=async card=>{
    if(!mobile())return;
+   if(card.permissions){
+    const pb=document.getElementById('openAdminPermissionsBtn');
+    if(!pb||pb.classList.contains('hidden')){window.MiraAccount?.showLock(card.title,false);return;}
+    pb.click();return;
+   }
+   const target=card.id&&document.getElementById(card.id);
+   if(target&&target.classList.contains('module-access-restricted')){window.MiraAccount?.showLock(card.title,card.id==='dropdown-testigos');return;}
+   const mt=back.querySelector('.mobile-ops-modtitle');if(mt)mt.textContent=card.title;
    userExitedOperations=false;
    ensureHistory();home.hidden=true;
    app.classList.remove('mobile-operations-home-active','mobile-operations-map-active','mobile-operations-module-active','mobile-operations-map-panel-active','mobile-operations-workspace-active');

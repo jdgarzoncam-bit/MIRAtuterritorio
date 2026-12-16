@@ -3639,8 +3639,13 @@ function limpiarEstadoVisualPMU(){
   if(landing) landing.style.display='flex';
   const controls=document.getElementById('landingHeaderControls');
   if(controls) controls.style.display='flex';
-  const pass=document.getElementById('password'); if(pass) pass.value='';
-  const user=document.getElementById('username'); if(user) user.value='';
+  // Solo se limpian las credenciales si hubo una sesión real; al cargar la página el
+  // navegador puede haber autocompletado correo y contraseña guardados.
+  if(window.__miraWasAuthenticated){
+    const pass=document.getElementById('password'); if(pass) pass.value='';
+    const user=document.getElementById('username'); if(user) user.value='';
+    window.__miraWasAuthenticated=false;
+  }
   const error=document.getElementById('loginError'); if(error) error.style.display='none';
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -3705,7 +3710,6 @@ if(homeReturnButton){
     const el=document.getElementById('concejalMiniMap');
     if(!el)return;
     miniMap=L.map(el,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,preferCanvas:true}).setView([4.8123,-74.3542],13);
-    L.control.zoom({position:'topright'}).addTo(miniMap);
     // La mini cartografía utiliza exactamente la misma fuente satelital que el mapa principal.
     miniTileLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
       minZoom:10,maxZoom:19,attribution:'Tiles © Esri',crossOrigin:true
@@ -4086,3 +4090,5 @@ if(homeReturnButton){
   },{passive:true,capture:true});
   document.addEventListener('touchcancel',()=>{startTarget=null;},{passive:true,capture:true});
 })();
+
+window.addEventListener('mira:authenticated',()=>{window.__miraWasAuthenticated=true;});

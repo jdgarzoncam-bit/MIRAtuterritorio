@@ -1,0 +1,66 @@
+/* MIRA NEXUS · móvil y tablet. Se carga al final y define el diseño móvil definitivo. */
+/* ---- Pantalla "sin acceso" (todos los tamaños) ---- */
+.nx-lock { position: fixed; inset: 0; z-index: 2147482000; display: grid; place-items: center; padding: 24px; background: rgba(2,11,51,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: nxFade 260ms ease both; }
+.nx-lock-card { display: grid; justify-items: center; gap: 14px; max-width: 420px; text-align: center; padding: 36px 28px; border-radius: 28px; border: 1px solid var(--nx-glass-border, rgba(160,185,255,.3)); background: linear-gradient(150deg, rgba(14,42,156,.5), rgba(3,15,66,.7)); box-shadow: 0 40px 110px rgba(0,0,0,.55); }
+.nx-lock-ico { display: grid; place-items: center; width: 108px; height: 108px; border-radius: 50%; border: 1px solid rgba(160,185,255,.35); background: rgba(91,127,232,.18); }
+.nx-lock h2 { margin: 0; font: 700 22px var(--nx-font, system-ui); }
+.nx-lock p { margin: 0; font: 400 15px/1.5 var(--nx-font, system-ui); opacity: .9; }
+.nx-lock .nx-btn-pri { min-height: 46px; padding: 0 22px; }
+/* "Solicitudes y permisos" ya no vive dentro de los módulos: se abre desde el menú Permisos */
+#openAdminPermissionsBtn { display: none !important; }
+
+@media (max-width: 600px) {
+  /* ---- Centro de Operaciones móvil ---- */
+  html body .mobile-ops-card .mobile-ops-card-icon svg { width: 30px; height: 30px; color: #EAF0FF; }
+  html body #mobileOperationsHome .mobile-ops-card, html body #mobileOperationsHome .mobile-ops-card[class*="tone-"] { background: linear-gradient(160deg, rgba(20,52,170,.55), rgba(3,15,66,.82)) !important; border: 1px solid rgba(160,185,255,.28) !important; box-shadow: 0 18px 50px rgba(0,0,0,.4) !important; }
+  html body #mobileOperationsHome .mobile-ops-card-icon { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(160,185,255,.3) !important; box-shadow: none !important; }
+  html body .mobile-ops-header-actions { display: flex; align-items: center; gap: 8px; }
+  html body .mobile-ops-brand small { display: none; }
+
+  /* ---- Cabecera única de módulo ---- */
+  html body .mobile-ops-back.is-visible { display: flex !important; position: fixed !important; top: max(10px, env(safe-area-inset-top, 0px)) !important; left: 12px !important; right: 12px !important; width: auto !important; height: 48px !important; z-index: 3000 !important; align-items: center; gap: 8px; padding: 0 16px 0 10px !important; border-radius: 24px !important; border: 1px solid rgba(160,185,255,.3) !important; background: rgba(6,20,84,.7) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 26px rgba(0,0,0,.35) !important; color: #EAF0FF; }
+  html body .mobile-ops-back > b { font: 700 14px var(--nx-font, system-ui) !important; }
+  html body .mobile-ops-back .mobile-ops-modtitle { margin-left: auto; font: 600 13px var(--nx-font, system-ui); font-style: normal; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+  html body.pmu-neomorphic #mainSidebar .sidebar-header, html body #sidebarToggleBtn, html body #platformHomeBtn { display: none !important; }
+
+  /* ---- Ventana de módulo: misma ventana de vidrio que en escritorio ---- */
+  html body #app-container.mobile-operations-module-active #map, html body #app-container.mobile-operations-workspace-active #map { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; min-height: 0 !important; border-radius: 0 !important; z-index: 0 !important; filter: blur(3px) brightness(.7); }
+  html body #app-container.mobile-operations-module-active #mainSidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar {
+    transform: none !important; translate: none !important; display: flex !important; position: fixed !important; top: calc(max(10px, env(safe-area-inset-top, 0px)) + 58px) !important; left: 10px !important; right: 10px !important; bottom: 12px !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important; padding: 0 !important; margin: 0 !important; z-index: 2000 !important; background: transparent !important; overflow: hidden !important; }
+  html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar {
+    width: 100% !important; height: 100% !important; max-height: none !important; border-radius: 26px !important; border: 1px solid rgba(160,185,255,.3) !important; background: linear-gradient(150deg, rgba(14,42,156,.5), rgba(3,15,66,.7)) !important; -webkit-backdrop-filter: blur(16px) saturate(130%) !important; backdrop-filter: blur(16px) saturate(130%) !important; box-shadow: 0 30px 80px rgba(0,0,0,.5) !important; }
+  html body #app-container.mobile-operations-module-active #mainSidebar .sidebar-content, html body #app-container.mobile-operations-map-panel-active #mainSidebar .sidebar-content { padding: 16px 14px 18px !important; overflow-y: auto !important; }
+  html body #app-container.mobile-operations-module-active #mainSidebar details.mobile-ops-selected-module, html body #app-container.mobile-operations-map-panel-active #mainSidebar details.mobile-ops-selected-module { border: 0 !important; background: none !important; box-shadow: none !important; }
+
+  /* ---- Esfera de cristal con el mapa (InfoMIRA y Barrios) ---- */
+  html body #app-container.mobile-operations-map-panel-active #mainSidebar { bottom: 206px !important; }
+  html body #app-container.mobile-operations-map-panel-active #map { position: fixed !important; inset: auto !important; left: 50% !important; bottom: 18px !important; top: auto !important; right: auto !important; width: 172px !important; height: 172px !important; min-height: 0 !important; max-height: none !important; margin-left: -86px !important; border-radius: 50% !important; overflow: hidden !important; z-index: 2100 !important; border: 2px solid rgba(190,210,255,.6) !important; box-shadow: 0 0 0 7px rgba(91,127,232,.16), 0 18px 44px rgba(0,0,0,.6), inset 0 -22px 34px rgba(2,11,51,.5) !important; filter: none !important; }
+  html body #app-container.mobile-operations-map-panel-active::after { content: ""; position: fixed; left: 50%; bottom: 18px; width: 172px; height: 172px; margin-left: -86px; border-radius: 50%; z-index: 2101; pointer-events: none; background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.34), transparent 42%), radial-gradient(circle at 70% 88%, rgba(91,127,232,.25), transparent 50%); }
+
+  /* ---- Espacios de trabajo (Actividades, Concejal...) ---- */
+  html body .activities-workspace:not(.hidden) { padding: calc(max(10px, env(safe-area-inset-top, 0px)) + 60px) 10px 14px !important; }
+  html body #app-container.mobile-operations-workspace-active ~ .mobile-ops-back { display: none !important; }
+  html body .activities-workspace:not(.hidden) { background: linear-gradient(150deg, rgba(14,42,156,.55), rgba(3,15,66,.78)) !important; }
+  /* campos y desplegables de búsqueda: la lista no tapa el campo siguiente */
+  html body .activities-workspace .barrio-suggestions, html body .activities-workspace [role="listbox"] { position: static !important; max-height: 38dvh; overflow: auto; margin-top: 6px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  html body.nx-topnav-on .nx-topbar { right: 10px !important; }
+  html body.nx-topnav-on .nx-prof-txt, html body.nx-topnav-on .nx-profile-text { display: none; }
+  html body .nx-appwin, html body.nx-topnav-on .activities-workspace:not(.hidden) { width: calc(100vw - 20px) !important; }
+}
+@layer nx-keep {
+  .nx-lock, .mobile-ops-back.is-visible, #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar { -webkit-backdrop-filter: blur(14px) !important; backdrop-filter: blur(14px) !important; }
+}
+
+/* Tarjetas del carrusel: sólo la activa muestra contenido (sin texto fantasma de las de atrás) */
+@media (max-width: 600px) {
+  html body #mobileOperationsHome .mobile-ops-card:not(.is-active) > * { opacity: 0 !important; }
+}
+
+/* Control Administrativo en móvil: la cabecera se ajusta y no recorta el botón de cerrar */
+@media (max-width: 600px) {
+  html body .admin-permissions-header { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+  html body .admin-permissions-header-actions { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; width: 100% !important; }
+  html body .admin-permissions-header-actions > button { flex: 1 1 auto !important; min-width: 0 !important; }
+}

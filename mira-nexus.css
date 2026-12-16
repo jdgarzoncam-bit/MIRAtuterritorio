@@ -215,7 +215,7 @@ body.theme-light #adminCardContainer .login-btn { color: #fff; }
 .nx-conn { display: inline-flex; align-items: center; gap: 6px; padding-right: 8px; font-size: var(--nx-fs-xs); color: var(--nx-text-muted); }
 .nx-conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nx-success); }
 .nx-topbar[data-online="false"] .nx-conn-dot { background: var(--nx-danger); }
-@media (max-width: 900px) { .nx-topbar { display: none !important; } }
+@media (max-width: 600px) { .nx-topbar { display: none !important; } }
 
 /* ---------- 9. Portada futurista (landing) ---------- */
 body #landing-hero-overlay {

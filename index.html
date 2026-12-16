@@ -18,7 +18,8 @@
 
     <link rel="stylesheet" href="style.css?v=20261214-blue-1">
     <link rel="stylesheet" href="mira-mobile-performance.css?v=20261128-motion-5">
-    <link rel="stylesheet" href="mira-nexus.css?v=20261214-nexus-win-5">
+    <link rel="stylesheet" href="mira-nexus.css?v=20261215-mob-2">
+    <link rel="stylesheet" href="mira-mobile-nexus.css?v=20261215-mob-2">
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 </head>
 <body class="theme-dark">
@@ -332,7 +333,7 @@
                 <div class="custom-puesto-select-wrapper">
                     <label class="mira-label" data-i18n="step_1">1. Escribe o Selecciona tu Puesto:</label>
                     <div class="puesto-input-box">
-                        <input type="text" id="testigoPuestoInput" class="testigo-input-styled" placeholder="🔍 Escribe para buscar puesto..." autocomplete="off">
+                        <input type="text" id="testigoPuestoInput" class="testigo-input-styled" placeholder="Escribe para buscar puesto..." autocomplete="off">
                         <span class="puesto-dropdown-arrow">▾</span>
                     </div>
                     <div id="puestosDropdownList" class="puestos-dropdown-menu hidden"></div>
@@ -530,13 +531,13 @@
                         </summary>
                         <div class="dropdown-content barrios-puestos-content">
                             <div class="territory-mode-selector" role="group" aria-label="Seleccionar información territorial">
-                                <label class="territory-mode-option"><input type="radio" name="territoryMode" id="territoryModeBarrios" value="barrios" checked><span>🏘️ Barrios</span></label>
-                                <label class="territory-mode-option"><input type="radio" name="territoryMode" id="territoryModePuestos" value="puestos"><span>📍 Puestos de votación</span></label>
+                                <label class="territory-mode-option"><input type="radio" name="territoryMode" id="territoryModeBarrios" value="barrios" checked><span>Barrios</span></label>
+                                <label class="territory-mode-option"><input type="radio" name="territoryMode" id="territoryModePuestos" value="puestos"><span>Puestos de votación</span></label>
                             </div>
                             <section id="territoryBarriosPanel" class="territory-mode-panel">
                                 <div class="territory-search-inline">
                                     <div class="module-search-box">
-                                        <input type="text" id="barriosSearchInput" placeholder="🔍 Buscar barrio o sector..." autocomplete="off" aria-label="Buscar barrios o sectores">
+                                        <input type="text" id="barriosSearchInput" placeholder="Buscar barrio o sector..." autocomplete="off" aria-label="Buscar barrios o sectores">
                                     </div>
                                     <button type="button" id="reset-barrios-filters" class="territory-reset-icon" title="Restablecer filtros territoriales" aria-label="Restablecer filtros territoriales">↺</button>
                                 </div>
@@ -549,7 +550,7 @@
                             </section>
                             <section id="territoryPuestosPanel" class="territory-mode-panel" hidden>
                                 <div class="module-search-box puesto-search-row">
-                                    <input type="text" id="puestosSearchInput" placeholder="🔍 Buscar puesto, zona o número..." autocomplete="off" aria-label="Buscar puesto de votación">
+                                    <input type="text" id="puestosSearchInput" placeholder="Buscar puesto, zona o número..." autocomplete="off" aria-label="Buscar puesto de votación">
                                     <button type="button" id="resetPuestosFiltersBtn" class="territory-reset-icon-btn" title="Restablecer filtros de puestos" aria-label="Restablecer filtros">↺</button>
                                 </div>
                                 <div class="puesto-official-filters" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;">
@@ -825,11 +826,11 @@
     <script type="module" src="pqrs.js?v=20261127-data-unified-1"></script>
     <script src="pmu-navigation.js?v=20261031-vertical-glass"></script>
     <script src="electoral-dashboard.js"></script>
-    <script src="mobile-operations.js?v=20261128-dedupe-1"></script>
+    <script src="mobile-operations.js?v=20261215-mob-2"></script>
     <script src="mira-table.js?v=20261129-nexus-2"></script>
     <script src="mira-charts.js?v=20261129-nexus-2"></script>
     <script src="mira-schema-viewer.js?v=20261129-nexus-2"></script>
-    <script src="mira-nexus.js?v=20261214-nexus-win-5"></script>
+    <script src="mira-nexus.js?v=20261215-mob-2"></script>
     <script src="mira-account.js?v=20261215-account-1"></script>
 </body>
 </html>

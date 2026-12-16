@@ -36,6 +36,22 @@
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && win) closeWin(); });
 
+  /* ---------- pantalla "sin acceso" ---------- */
+  function showLock(name, renewal) {
+    var old = $(".nx-lock"); if (old) old.remove();
+    var el = document.createElement("section"); el.className = "nx-lock"; el.setAttribute("role", "alertdialog"); el.setAttribute("aria-label", "Sin acceso");
+    el.innerHTML = '<div class="nx-lock-card"><span class="nx-lock-ico">' + ico('<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.2"/>').replace('width="20" height="20"', 'width="64" height="64"') + "</span>" +
+      "<h2>" + (renewal ? "Módulo en renovación" : "No tienes acceso a este módulo") + "</h2>" +
+      "<p>" + (renewal ? "Este módulo está temporalmente inactivo. Vuelve a consultarlo más adelante." : "Solicítalo al administrador por mensaje.") + "</p>" +
+      '<button type="button" class="nx-btn-pri nx-lock-back">Volver al Centro de Operaciones</button></div>';
+    document.body.appendChild(el);
+    var b = $(".nx-lock-back", el); b.focus();
+    var done = function () { el.remove(); document.removeEventListener("keydown", esc2); };
+    var esc2 = function (e) { if (e.key === "Escape") done(); };
+    document.addEventListener("keydown", esc2);
+    b.addEventListener("click", done);
+  }
+
   /* ---------- cuenta ---------- */
   function loadAccount() {
     return api("get_my_account").then(function (a) { account = a; available = !!a; applyAvatar(); return a; }).catch(function () { available = false; account = null; });
@@ -197,8 +213,8 @@
     mount(); mountMobile();
     loadAccount().then(function () { var w = $(".nx-msgwrap"); if (w) w.hidden = !available; poll(); clearInterval(pollT); pollT = setInterval(poll, 45000); });
   }
-  document.addEventListener("mira:authenticated", function () { setTimeout(start, 600); });
-  document.addEventListener("mira:signed-out", function () { clearInterval(pollT); closeWin(); account = null; available = null; seen = {}; });
+  window.addEventListener("mira:authenticated", function () { setTimeout(start, 600); });
+  window.addEventListener("mira:signed-out", function () { clearInterval(pollT); closeWin(); account = null; available = null; seen = {}; });
   if (window.MIRA_CURRENT_USER) setTimeout(start, 800);
-  window.MiraAccount = { openProfile: openProfile, openMessages: openMessages };
+  window.MiraAccount = { openProfile: openProfile, openMessages: openMessages, showLock: showLock };
 })();
