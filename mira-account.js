@@ -97,13 +97,15 @@
       var roles = Object.keys(ROLE_LABEL).filter(function (r) { return r !== account.role; }).map(function (r) {
         return pend["role:" + r] ? '<span class="nx-tag wait">' + ROLE_LABEL[r] + " · pendiente</span>" : '<button type="button" class="nx-tag ask" data-kind="role" data-r="' + r + '">Solicitar rol ' + ROLE_LABEL[r] + "</button>";
       }).join("");
+      var isAdm = account.role === "admin" || (window.MIRA_CURRENT_USER && window.MIRA_CURRENT_USER.role === "admin");
       body.innerHTML =
         '<aside class="nx-card nx-prof-card"><div class="nx-prof-av">' + avatar(account.display_name || account.email, account.avatar_url, "xl") + '</div>' +
         '<label class="nx-field">Nombre para mostrar<input id="nxProfName" maxlength="60" value="' + esc(account.display_name || "") + '" autocomplete="name"></label>' +
         '<div class="nx-row"><label class="nx-btn-sec">Cambiar imagen<input id="nxProfImg" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><button type="button" class="nx-btn-sec" id="nxProfNoImg">Quitar</button></div>' +
         '<button type="button" class="nx-btn-pri" id="nxProfSave">Guardar perfil</button><p class="nx-msg" id="nxProfMsg" role="status"></p>' +
         '<small class="nx-mail">' + esc(account.email) + " · " + esc(ROLE_LABEL[account.role] || account.role) + "</small></aside>" +
-        '<div class="nx-card nx-req"><h3>Solicitar permisos por módulo</h3><p class="nx-sub">La solicitud llega al administrador; él decide y aplica el cambio.</p>' + mods + '<h3>Solicitar otro rol</h3><div class="nx-req-acts">' + roles + "</div></div>";
+        (isAdm ? "" : '<div class="nx-card nx-req"><h3>Solicitar permisos por módulo</h3><p class="nx-sub">La solicitud llega al administrador; él decide y aplica el cambio.</p>' + mods + '<h3>Solicitar otro rol</h3><div class="nx-req-acts">' + roles + "</div></div>");
+      if (isAdm) body.classList.add("nx-prof-solo");
       var newAvatar = null, clear = false;
       $("#nxProfImg", body).addEventListener("change", function (e) {
         var f = e.target.files[0]; if (!f) return;
@@ -156,7 +158,7 @@
     }).join("") || '<p class="nx-empty">No hay personas para mostrar.</p>';
   }
   function openThread(id) {
-    thread = { other: id, name: nameOf(id) };
+    thread = { other: id, name: nameOf(id), sig: "" };
     $("#nxTHead").innerHTML = avatar(thread.name, avOf(id)) + '<span class="nx-t-title">' + esc(thread.name) + "</span>";
     $("#nxTForm").hidden = false; renderList($("#nxTSearch").value); refreshThread(); $("#nxTText").focus();
   }
@@ -165,6 +167,7 @@
     var id = thread.other;
     return api("list_conversation", { p_other: id }).then(function (rows) {
       if (id !== thread.other) return; var box = $("#nxTThread"); if (!box) return;
+      var last = (rows || [])[(rows || []).length - 1], sig = (rows || []).length + "|" + (last ? last.created_at + last.body : ""); if (thread.sig === sig && box.children.length) return; thread.sig = sig;
       box.innerHTML = (rows || []).map(function (m) { return '<div class="nx-bubble ' + (m.mine ? "mine" : "") + '"><p>' + esc(m.body) + "</p><time>" + new Date(m.created_at).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }) + "</time></div>"; }).join("") || '<p class="nx-empty">Aún no hay mensajes. Escribe el primero.</p>';
       box.scrollTop = box.scrollHeight;
       api("mark_conversation_read", { p_other: id }).then(function () { return api("list_conversations"); }).then(function (c) { convos = c || []; renderList($("#nxTSearch").value); updateBadge(); }).catch(function () {});
@@ -175,6 +178,13 @@
   }
 
   /* ---------- notificaciones del servidor ---------- */
+  var fastT = 0, busy = false;
+  function fastPoll() {
+    if (!available || document.hidden || busy || !win || !win.classList.contains("nx-appwin-teams")) return;
+    busy = true;
+    api("list_conversations").then(function (c) { convos = c || []; updateBadge(); renderList($("#nxTSearch") ? $("#nxTSearch").value : ""); if (thread.other) return refreshThread(); }).catch(function () {}).then(function () { busy = false; });
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { poll(); fastPoll(); } });
   function poll() {
     if (!available) return;
     api("list_my_notifications", { p_limit: 20 }).then(function (rows) {
@@ -211,7 +221,7 @@
   }
   function start() {
     mount(); mountMobile();
-    loadAccount().then(function () { var w = $(".nx-msgwrap"); if (w) w.hidden = !available; poll(); clearInterval(pollT); pollT = setInterval(poll, 45000); });
+    loadAccount().then(function () { var w = $(".nx-msgwrap"); if (w) w.hidden = !available; poll(); clearInterval(pollT); pollT = setInterval(poll, 15000); clearInterval(fastT); fastT = setInterval(fastPoll, 3000); });
   }
   window.addEventListener("mira:authenticated", function () { setTimeout(start, 600); });
   window.addEventListener("mira:signed-out", function () { clearInterval(pollT); closeWin(); account = null; available = null; seen = {}; });

@@ -147,6 +147,9 @@
       '<div class="nx-bellwrap"><button type="button" class="nx-roundbtn nx-bell" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false">' + svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>') + '<i class="nx-bell-dot" hidden></i></button><div class="nx-pop nx-notif" role="dialog" aria-label="Notificaciones" hidden></div></div>' +
       '<div class="nx-profwrap"><button type="button" class="nx-profile" aria-haspopup="true" aria-expanded="false"><span class="nx-avwrap"><span class="nx-avatar" aria-hidden="true">·</span><i class="nx-presence" data-state="online" aria-hidden="true"></i></span><span class="nx-prof-txt"><strong class="nx-prof-name">Mi cuenta</strong><small class="nx-prof-role"></small></span></button><div class="nx-pop nx-profmenu" role="menu" hidden><div class="nx-profmenu-id"><strong class="nx-pm-name"></strong><small class="nx-pm-mail"></small><span class="nx-pm-state" role="status"></span></div><button type="button" role="menuitem" class="nx-pm-logout">' + svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>') + 'Cerrar sesión</button></div></div>';
     document.body.appendChild(bar);
+    var utils = document.createElement("div"); utils.className = "nx-utils";
+    ["nx-top-search", "nx-bellwrap", "nx-profwrap"].forEach(function (c) { var n = bar.querySelector("." + c); if (n) utils.appendChild(n); });
+    bar.appendChild(utils);
     nav = bar.querySelector(".nx-modnav"); crumb = bar.querySelector("ol");
     bar.querySelector(".nx-top-search").addEventListener("click", function () { window.MiraNexus.openCommandPalette(); });
     nav.addEventListener("click", function (e) {
@@ -194,10 +197,10 @@
       if (isSettingsBtn ? el.classList.contains("hidden") : !visible(el.closest("details") || el) && !el.closest("details")) return;
       var d = el.closest && el.closest("details");
       if (d && d.hidden) return;
-      var icon, name, open = false;
-      if (isSettingsBtn) { icon = svg('<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>'); name = "Permisos"; }
-      else { var ic = el.querySelector(".neo-icon"); icon = ic ? ic.innerHTML : ""; name = shortName(textOf(el)); open = d && d.open; if (open) activeLabel = textOf(el); }
-      html += '<button type="button" class="nx-chip' + (open ? " is-active" : "") + '" data-i="' + i + '" title="' + name.replace(/"/g, "&quot;") + '"' + (open ? ' aria-current="page"' : "") + ">" + icon + "<span>" + name.replace(/</g, "&lt;") + "</span></button>";
+      var icon, name, open = false, modId = "";
+      if (isSettingsBtn) { icon = (window.MIRA_ICONS && window.MIRA_ICONS["admin-permissions"]) || ""; name = "Permisos"; modId = "admin-permissions"; }
+      else { var ic = el.querySelector(".neo-icon"); modId = d ? d.id : ""; icon = (window.MIRA_ICONS && window.MIRA_ICONS[modId]) || (ic ? ic.innerHTML : ""); name = shortName(textOf(el)); open = d && d.open; if (open) activeLabel = textOf(el); }
+      html += '<button type="button" style="--mod:' + ((window.MIRA_MODCOLOR || {})[modId] || "#5C86FF") + '" class="nx-chip' + (open ? " is-active" : "") + '" data-i="' + i + '" title="' + name.replace(/"/g, "&quot;") + '"' + (open ? ' aria-current="page"' : "") + ">" + icon + "<span>" + name.replace(/</g, "&lt;") + "</span></button>";
     });
     if (nav.dataset.sig !== html) { nav.innerHTML = html; nav.dataset.sig = html; }
     fitLabels(!!activeLabel || document.body.classList.contains("nx-win-open"));

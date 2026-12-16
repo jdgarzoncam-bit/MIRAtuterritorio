@@ -3581,7 +3581,7 @@ function inicializarSistemaMapa() {
         const ultimaConcejal = (window.MiraConcejalActivities && window.MiraConcejalActivities.getLatestForBarrio(nombre)) || null;
         const ultimaTexto = ultimaConcejal ? `${ultimaConcejal.description || ultimaConcejal.actividad || 'Actividad registrada'}${ultimaConcejal.date ? ' · ' + ultimaConcejal.date : ''}` : 'Por registrar';
         content.innerHTML = `
-          <div class="territory-card-header"><div><h3>🏘️ ${escapeActivityHtml(nombre)}</h3><span class="dash-badge">FICHA TERRITORIAL</span></div></div>
+          <div class="territory-card-header"><div><h3>${escapeActivityHtml(nombre)}</h3><span class="dash-badge">FICHA TERRITORIAL</span></div></div>
           <div class="territory-card-fields">
             <div><small>Líder del barrio</small><strong>${escapeActivityHtml(propiedades.lider || propiedades.LIDER || 'Por registrar')}</strong></div>
             <div><small>Junta de Acción Comunal (JAC)</small><strong>${escapeActivityHtml(propiedades.jac || propiedades.JAC || 'Por registrar')}</strong></div>
