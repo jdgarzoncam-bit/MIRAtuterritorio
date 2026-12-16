@@ -991,7 +991,7 @@ html body .nx-appwin.nx-full { width: calc(100vw - 32px); }
 
 /* ===== Pasada profesional: sin neones, texto de un solo tono, vidrio translúcido ===== */
 :root, body.theme-dark { --nx-cyan: #5B7FE8; --nx-success: #4FB38A; --nx-ink: #EAF0FF; --nx-text: #EAF0FF; --nx-text-muted: #EAF0FF; --nx-text-faint: #EAF0FF; --nx-solid-1: rgba(6,20,84,.58); }
-body.theme-dark *:not(svg):not(svg *):not(.leaflet-tile) { color: #EAF0FF !important; -webkit-text-fill-color: #EAF0FF !important; text-shadow: none !important; }
+/* color de texto: ver mira-identity.css */
 body.theme-dark ::placeholder { color: rgba(234,240,255,.5) !important; -webkit-text-fill-color: rgba(234,240,255,.5) !important; }
 body.theme-dark .nx-ico, body.theme-dark .nx-chip svg, body.theme-dark .nx-roundbtn svg { color: #EAF0FF; }
 html body.nx-topnav-on .nx-topbar { left: auto !important; right: 16px !important; width: max-content !important; max-width: calc(100vw - 32px) !important; gap: 10px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background: rgba(6,20,84,.58) !important; box-shadow: 0 8px 28px rgba(0,0,0,.28) !important; }
@@ -1092,13 +1092,13 @@ body.pmu-neomorphic .mira-quick-toggle, body.pmu-neomorphic #miraQuickModulesTog
    Se carga al final: redefine la paleta sin tocar la lógica. */
 @layer nx-keep, nx-off;
 :root, body.theme-dark {
-  --id-bg: #0A0D14; --id-bg2: #10141E; --id-surface: rgba(20,24,35,.82); --id-surface-2: rgba(30,35,50,.78);
-  --id-line: rgba(255,255,255,.11); --id-line-2: rgba(255,255,255,.2); --id-ink: #EEF1F8; --id-muted: #AEB6C9;
-  --id-brand: #3F63F0; --id-brand-2: #2748C8; --mod: #5C86FF;
-  --nx-glass-border: var(--id-line-2); --nx-cyan: #7C93E6; --nx-solid-1: var(--id-surface);
+  --id-bg: #0F172A; --id-bg2: #131C33; --id-surface: rgba(23,34,59,.82); --id-surface-2: rgba(30,41,72,.78);
+  --id-line: rgba(255,255,255,.11); --id-line-2: rgba(255,255,255,.2); --id-ink: #F8FAFF; --id-muted: #DBEAFE;
+  --id-brand: #3B82F6; --id-brand-2: #1D4ED8; --mod: #3B82F6;
+  --nx-glass-border: var(--id-line-2); --nx-cyan: #93C5FD; --nx-solid-1: var(--id-surface);
 }
-body.theme-dark *:not(svg):not(svg *):not(.leaflet-tile) { color: var(--id-ink) !important; -webkit-text-fill-color: var(--id-ink) !important; }
-body.theme-dark ::placeholder { color: rgba(238,241,248,.5) !important; -webkit-text-fill-color: rgba(238,241,248,.5) !important; }
+body.theme-dark :is(div,span,p,h1,h2,h3,h4,h5,h6,label,small,strong,em,b,i,li,ul,ol,td,th,tr,table,a,button,summary,legend,time,kbd,input,select,textarea,option,details,section,article,aside,header,footer,main,nav,form,dd,dt,dl,figcaption,code,pre):not(.leaflet-tile) { color: var(--id-ink) !important; -webkit-text-fill-color: var(--id-ink) !important; text-shadow: none !important; }
+body.theme-dark ::placeholder { color: rgba(248,250,255,.5) !important; -webkit-text-fill-color: rgba(248,250,255,.5) !important; }
 html body.nx-topnav-on, html body.pmu-neomorphic { background-color: var(--id-bg) !important; }
 body.nx-topnav-on #map::after { background: linear-gradient(180deg, rgba(10,13,20,.45) 0, transparent 14%), radial-gradient(130% 100% at 50% 50%, transparent 70%, rgba(10,13,20,.3) 100%) !important; }
 
@@ -1124,26 +1124,26 @@ html body .nx-chip.is-active svg { color: #fff; }
 html body .nx-appwin, html body .nx-lock-card, html body .admin-permissions-overlay > *, html body .floating-puesto-card,
 html body .nx-resumen, html body .nx-pop, html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible,
 html body .activities-workspace .activity-panel {
-  background: linear-gradient(155deg, rgba(34,40,58,.86), rgba(14,17,26,.92)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07) !important; }
-html body .nx-lock { background: rgba(6,8,13,.72) !important; }
-html body .nx-lock-ico { background: color-mix(in srgb, var(--mod, #5C86FF) 22%, transparent) !important; border-color: color-mix(in srgb, var(--mod, #5C86FF) 55%, transparent) !important; }
-html body .nx-btn-pri, html body .login-btn, html body #loginBtn { background: linear-gradient(180deg, #4C70F5, var(--id-brand-2)) !important; border: 1px solid rgba(255,255,255,.18) !important; box-shadow: 0 8px 22px rgba(39,72,200,.35) !important; }
-html body input, html body select, html body textarea { background: rgba(8,10,16,.55) !important; border-color: var(--id-line-2) !important; }
-html body input:focus, html body select:focus, html body textarea:focus { border-color: var(--mod, #5C86FF) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--mod, #5C86FF) 28%, transparent) !important; outline: none; }
-html body .nx-tag.ask, html body .inline-badge { background: color-mix(in srgb, var(--mod, #5C86FF) 18%, transparent) !important; border-color: color-mix(in srgb, var(--mod, #5C86FF) 45%, transparent) !important; }
+  background: linear-gradient(155deg, rgba(30,41,72,.86), rgba(15,23,42,.92)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html body .nx-lock { background: rgba(10,16,32,.72) !important; }
+html body .nx-lock-ico { background: color-mix(in srgb, var(--mod, #93C5FD) 22%, transparent) !important; border-color: color-mix(in srgb, var(--mod, #93C5FD) 55%, transparent) !important; }
+html body .nx-btn-pri, html body .login-btn, html body #loginBtn { background: linear-gradient(180deg, #3B82F6, var(--id-brand-2)) !important; border: 1px solid rgba(255,255,255,.18) !important; box-shadow: 0 8px 22px rgba(29,78,216,.35) !important; }
+html body input, html body select, html body textarea { background: rgba(10,16,32,.55) !important; border-color: var(--id-line-2) !important; }
+html body input:focus, html body select:focus, html body textarea:focus { border-color: var(--mod, #93C5FD) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--mod, #93C5FD) 28%, transparent) !important; outline: none; }
+html body .nx-tag.ask, html body .inline-badge { background: color-mix(in srgb, var(--mod, #93C5FD) 18%, transparent) !important; border-color: color-mix(in srgb, var(--mod, #93C5FD) 45%, transparent) !important; }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 600px) {
-  html body, html body #app-container, html body #mobileOperationsHome, html body.pmu-neomorphic { background: radial-gradient(120% 70% at 50% 0%, #1A2036 0%, var(--id-bg) 60%) !important; }
+  html body, html body #app-container, html body #mobileOperationsHome, html body.pmu-neomorphic { background: radial-gradient(120% 70% at 50% 0%, #1E2A4A 0%, var(--id-bg) 60%) !important; }
   html body #mobileOperationsHome .mobile-ops-card, html body #mobileOperationsHome .mobile-ops-card[class*="tone-"] {
-    background: linear-gradient(165deg, color-mix(in srgb, var(--mod) 38%, #171B28) 0%, #0F121B 78%) !important; border: 1px solid color-mix(in srgb, var(--mod) 55%, transparent) !important; box-shadow: 0 22px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04) inset !important; }
+    background: linear-gradient(165deg, color-mix(in srgb, var(--mod) 38%, #17223B) 0%, #0F172A 78%) !important; border: 1px solid color-mix(in srgb, var(--mod) 55%, transparent) !important; box-shadow: 0 22px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04) inset !important; }
   html body #mobileOperationsHome .mobile-ops-card-icon { background: color-mix(in srgb, var(--mod) 25%, transparent) !important; border-color: color-mix(in srgb, var(--mod) 60%, transparent) !important; }
   html body .mobile-ops-card .mobile-ops-card-icon svg { width: 32px; height: 32px; }
   html body #mobileOperationsHome .mobile-ops-dots button.is-active, html body .mobile-ops-dot.is-active { background: var(--mod, #fff) !important; }
-  html body .mobile-ops-back.is-visible { background: rgba(18,22,32,.94) !important; border-color: var(--id-line-2) !important; }
+  html body .mobile-ops-back.is-visible { background: rgba(15,23,42,.94) !important; border-color: var(--id-line-2) !important; }
   html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar {
-    background: linear-gradient(160deg, rgba(34,40,58,.96), rgba(14,17,26,.98)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.6) !important; }
-  html body .nx-appwin { background: linear-gradient(160deg, rgba(34,40,58,.98), rgba(14,17,26,.99)) !important; }
+    background: linear-gradient(160deg, rgba(30,41,72,.96), rgba(15,23,42,.98)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.6) !important; }
+  html body .nx-appwin { background: linear-gradient(160deg, rgba(30,41,72,.98), rgba(15,23,42,.99)) !important; }
   /* animación de entrada de los módulos */
   html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar { animation: idRise 420ms cubic-bezier(.2,.8,.2,1) both; }
   html body #app-container.mobile-operations-workspace-active .activities-workspace:not(.hidden) { animation: idRise 420ms cubic-bezier(.2,.8,.2,1) both; }
@@ -1156,7 +1156,7 @@ html body .nx-tag.ask, html body .inline-badge { background: color-mix(in srgb, 
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; } }
 
 /* ---------- Nombres completos: sin recortes en fichas y listas ---------- */
-html body .leaflet-popup-content, html body .leaflet-tooltip, html body .territory-card-title, html body .ficha-title,
+html body .leaflet-popup-content, html body .territory-card-title, html body .ficha-title,
 html body [class*="ficha"] h1, html body [class*="ficha"] h2, html body [class*="ficha"] h3, html body [class*="ficha"] strong,
 html body .floating-puesto-card *, html body .barrio-name, html body .puesto-name { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; word-break: normal; }
 
@@ -1167,9 +1167,9 @@ html body .floating-puesto-card *, html body .barrio-name, html body .puesto-nam
 html body .nx-chip svg { width: 22px; height: 22px; }
 html body .nx-chip { min-height: 40px; padding: 0 11px; }
 html body #map, html body .leaflet-container { background: var(--id-bg2) !important; }
-html body .nx-hbars i, html body .nx-bar i, html body [class*="nx-hbar"] i, html body .nx-hbar-fill { background: linear-gradient(90deg, #8B7BFF, #4CC9F0) !important; box-shadow: none !important; }
-html body .nx-bar:last-child i, html body .nx-bar:hover i { background: linear-gradient(180deg, #4CC9F0, #8B7BFF) !important; box-shadow: none !important; }
-html body .nx-seg button.is-on, html body .nx-yearpill .is-active, html body [class*="nx-year"] .is-active { background: linear-gradient(180deg, #8B7BFF, #5B48D6) !important; }
+html body .nx-hbars i, html body .nx-bar i, html body [class*="nx-hbar"] i, html body .nx-hbar-fill { background: linear-gradient(90deg, #8B7BFF, #3B82F6) !important; box-shadow: none !important; }
+html body .nx-bar:last-child i, html body .nx-bar:hover i { background: linear-gradient(180deg, #3B82F6, #8B7BFF) !important; box-shadow: none !important; }
+html body .nx-seg button.is-on, html body .nx-yearpill .is-active, html body [class*="nx-year"] .is-active { background: linear-gradient(180deg, #3B82F6, #1D4ED8) !important; }
 .nx-prof-solo { grid-template-columns: minmax(0, 520px) !important; justify-content: center; }
 .nx-lock-ico svg { width: 56px !important; height: 56px !important; }
 
@@ -1178,7 +1178,7 @@ html body .admin-login-modal, html body .admin-login-modal.is-open, html body .a
   position: fixed !important; inset: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; margin: auto !important;
   transform: none !important; translate: none !important; height: fit-content !important; max-height: calc(100dvh - 24px) !important; overflow-y: auto !important;
   width: min(430px, calc(100vw - 24px)) !important; }
-html body .admin-login-modal { background: linear-gradient(160deg, rgba(30,35,52,.94), rgba(12,15,24,.96)) !important; border: 1px solid var(--id-line-2) !important; }
+html body .admin-login-modal { background: linear-gradient(160deg, rgba(30,35,52,.94), rgba(15,23,42,.96)) !important; border: 1px solid var(--id-line-2) !important; }
 
 @media (max-width: 600px) {
   html body #mobileOperationsHome .mobile-ops-card::after { background: radial-gradient(80% 60% at 50% 100%, color-mix(in srgb, var(--mod) 45%, transparent), transparent 70%) !important; }
@@ -1189,41 +1189,41 @@ html body .admin-login-modal { background: linear-gradient(160deg, rgba(30,35,52
   html body .mobile-ops-top, html body .mobile-ops-header > div:first-child { min-width: 0; flex: 1 1 auto; }
 }
 html, html body { background-color: var(--id-bg) !important; }
-html body:not(.pmu-neomorphic) { background-image: radial-gradient(90% 55% at 50% 0%, #1B2238 0%, transparent 70%), radial-gradient(70% 40% at 50% 110%, rgba(63,99,240,.22), transparent 70%) !important; }
+html body:not(.pmu-neomorphic) { background-image: radial-gradient(90% 55% at 50% 0%, #1E2A4A 0%, transparent 70%), radial-gradient(70% 40% at 50% 110%, rgba(63,99,240,.22), transparent 70%) !important; }
 @media (max-width: 600px) {
   html body .mobile-ops-brand { min-width: 0; flex: 1 1 auto; }
   html body .mobile-ops-brand > div { min-width: 0; }
   html body .mobile-ops-brand h1 { font-size: 16px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
-html body #app-container[class*="mobile-operations"], html body #app-container.mobile-operations-home-active { background: radial-gradient(120% 70% at 50% 0%, #1A2036 0%, #0A0D14 62%) !important; }
-html body #mobileOperationsHome.mobile-operations-home { background: radial-gradient(90% 50% at 50% 0%, rgba(124,147,230,.12), transparent 70%), linear-gradient(180deg, #11151F, #0A0D14) !important; }
+html body #app-container[class*="mobile-operations"], html body #app-container.mobile-operations-home-active { background: radial-gradient(120% 70% at 50% 0%, #1E2A4A 0%, #0F172A 62%) !important; }
+html body #mobileOperationsHome.mobile-operations-home { background: radial-gradient(90% 50% at 50% 0%, rgba(124,147,230,.12), transparent 70%), linear-gradient(180deg, #131C33, #0F172A) !important; }
 
 /* ---------- Módulos y espacios de trabajo: neutros con acento propio ---------- */
-html body .activities-workspace:not(.hidden) { background: linear-gradient(180deg, #11151F, #0A0D14) !important; border-color: var(--id-line-2) !important; --mod: #FF8A4C; }
-html body #concejalWorkspace:not(.hidden) { --mod: #5C86FF; }
+html body .activities-workspace:not(.hidden) { background: linear-gradient(180deg, #131C33, #0F172A) !important; border-color: var(--id-line-2) !important; --mod: #3B82F6; }
+html body #concejalWorkspace:not(.hidden) { --mod: #3B82F6; }
 html body .activities-workspace:not(.hidden) .activity-panel, html body .activities-workspace:not(.hidden) .activity-workspace-header, html body .activities-workspace:not(.hidden) header,
-html body .activity-registration-card, html body .activity-panel.activity-registration-card { background: rgba(28,33,48,.78) !important; border-color: var(--id-line) !important; }
-html body .activity-folder { background: rgba(26,31,45,.82) !important; border-color: var(--id-line) !important; }
+html body .activity-registration-card, html body .activity-panel.activity-registration-card { background: rgba(24,35,64,.78) !important; border-color: var(--id-line) !important; }
+html body .activity-folder { background: rgba(24,35,64,.82) !important; border-color: var(--id-line) !important; }
 html body .activity-folder button, html body #closeActivitiesPlaceholder, html body #closeConcejalModuleBtn, html body .activities-workspace .activity-tab, html body .activities-workspace [class*="tab"] {
   background: rgba(255,255,255,.07) !important; border: 1px solid var(--id-line-2) !important; box-shadow: none !important; }
 html body .activities-workspace [class*="tab"].active, html body .activities-workspace [class*="tab"].is-active, html body .activities-workspace [class*="tab"][aria-selected="true"], html body .activities-workspace [class*="tab"][aria-pressed="true"] {
   background: color-mix(in srgb, var(--mod) 30%, transparent) !important; border-color: color-mix(in srgb, var(--mod) 70%, transparent) !important; }
 html body #newActivityBtnAll, html body .activities-workspace .activity-primary-btn, html body .activities-workspace button[type="submit"] { background: linear-gradient(180deg, color-mix(in srgb, var(--mod) 92%, #fff 8%), color-mix(in srgb, var(--mod) 70%, #000)) !important; border: 1px solid rgba(255,255,255,.2) !important; box-shadow: 0 8px 22px color-mix(in srgb, var(--mod) 30%, transparent) !important; }
-html body #mainSidebar input, html body #mainSidebar select, html body #mainSidebar #miraResetBtn, html body .activities-workspace input, html body .activities-workspace select, html body .activities-workspace textarea { background-color: rgba(8,10,16,.6) !important; border-color: var(--id-line-2) !important; }
-html body #mainSidebar #miraSearchBtn { background: linear-gradient(180deg, #4C70F5, #2748C8) !important; }
+html body #mainSidebar input, html body #mainSidebar select, html body #mainSidebar #miraResetBtn, html body .activities-workspace input, html body .activities-workspace select, html body .activities-workspace textarea { background-color: rgba(10,16,32,.6) !important; border-color: var(--id-line-2) !important; }
+html body #mainSidebar #miraSearchBtn { background: linear-gradient(180deg, #3B82F6, #1D4ED8) !important; }
 /* cada módulo del lateral/ventana con su color */
-html body details#dropdown-infomira { --mod: #FF7A9C; } html body details#dropdown-base-datos-general { --mod: #4CC9F0; } html body details#dropdown-testigos { --mod: #FFB547; }
-html body details#dropdown-puestos { --mod: #9A8BFF; } html body details#dropdown-barrios-puestos { --mod: #2DD4A8; } html body details#dropdown-actividades { --mod: #FF8A4C; }
-html body details#dropdown-concejal { --mod: #5C86FF; } html body details#dropdown-pqrs-admin { --mod: #A3E635; }
-html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-infomira[open], #dropdown-infomira.mobile-ops-selected-module) { border-top: 2px solid #FF7A9C !important; }
-html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-puestos.mobile-ops-selected-module) { border-top: 2px solid #9A8BFF !important; }
-html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-infomira.mobile-ops-selected-module) { border-top: 2px solid #FF7A9C !important; }
-html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-barrios-puestos.mobile-ops-selected-module) { border-top: 2px solid #2DD4A8 !important; }
+html body details#dropdown-infomira { --mod: #93C5FD; } html body details#dropdown-base-datos-general { --mod: #3B82F6; } html body details#dropdown-testigos { --mod: #93C5FD; }
+html body details#dropdown-puestos { --mod: #3B82F6; } html body details#dropdown-barrios-puestos { --mod: #93C5FD; } html body details#dropdown-actividades { --mod: #3B82F6; }
+html body details#dropdown-concejal { --mod: #3B82F6; } html body details#dropdown-pqrs-admin { --mod: #3B82F6; }
+html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-infomira[open], #dropdown-infomira.mobile-ops-selected-module) { border-top: 2px solid #93C5FD !important; }
+html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-puestos.mobile-ops-selected-module) { border-top: 2px solid #3B82F6 !important; }
+html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-infomira.mobile-ops-selected-module) { border-top: 2px solid #93C5FD !important; }
+html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-barrios-puestos.mobile-ops-selected-module) { border-top: 2px solid #93C5FD !important; }
 html body .mobile-ops-modtitle { color: var(--id-ink) !important; }
-html body section#activitiesPlaceholder.activities-workspace, html body section#concejalWorkspace.activities-workspace { background: linear-gradient(180deg, #11151F, #0A0D14) !important; }
+html body section#activitiesPlaceholder.activities-workspace, html body section#concejalWorkspace.activities-workspace { background: linear-gradient(180deg, #131C33, #0F172A) !important; }
 html body section.activities-workspace .activities-header, html body section.activities-workspace .activity-view.activity-panel, html body section.activities-workspace div.activity-panel,
-html body section.activities-workspace .activity-card, html body section.activities-workspace .concejal-panel, html body section.activities-workspace article { background: rgba(28,33,48,.8) !important; border-color: var(--id-line) !important; }
-html body section.activities-workspace .activity-folder { background: rgba(38,44,62,.85) !important; }
+html body section.activities-workspace .activity-card, html body section.activities-workspace .concejal-panel, html body section.activities-workspace article { background: rgba(24,35,64,.8) !important; border-color: var(--id-line) !important; }
+html body section.activities-workspace .activity-folder { background: rgba(30,41,72,.85) !important; }
 html body section.activities-workspace .folder-icon { background: color-mix(in srgb, var(--mod) 20%, transparent) !important; }
 html body section.activities-workspace .activity-folder button, html body section.activities-workspace .activities-tabs button, html body section.activities-workspace nav button { background-image: none !important; background-color: rgba(255,255,255,.07) !important; border-color: var(--id-line-2) !important; }
 html body section.activities-workspace .brand-pill { background: color-mix(in srgb, var(--mod) 20%, transparent) !important; border: 1px solid color-mix(in srgb, var(--mod) 55%, transparent) !important; box-shadow: none !important; }
@@ -1233,12 +1233,12 @@ html body section.activities-workspace .top-control-btn, html body section.activ
 html body section.activities-workspace .activity-mobile-tab.active, html body section.activities-workspace .activity-mobile-tab.is-active, html body section.activities-workspace .activity-mobile-tab[aria-selected="true"], html body section.activities-workspace .concejal-register-choice.active, html body section.activities-workspace .concejal-register-choice.is-active, html body section.activities-workspace .concejal-register-choice[aria-pressed="true"] {
   background: color-mix(in srgb, var(--mod) 28%, transparent) !important; border-color: color-mix(in srgb, var(--mod) 70%, transparent) !important; }
 html body section.activities-workspace .concejal-mini-map-wrap, html body section.activities-workspace .activity-search, html body section.activities-workspace .activities-header, html body section.activities-workspace .activity-view { border-color: var(--id-line) !important; }
-html body section.activities-workspace .activity-search { background: rgba(8,10,16,.6) !important; }
+html body section.activities-workspace .activity-search { background: rgba(10,16,32,.6) !important; }
 html body section.activities-workspace .login-btn { background: linear-gradient(180deg, color-mix(in srgb, var(--mod) 92%, #fff 8%), color-mix(in srgb, var(--mod) 70%, #000)) !important; }
 html body .activities-workspace:not(.hidden) { border-color: var(--id-line-2) !important; box-shadow: none !important; }
 
 /* Ficha de barrio/puesto: nombre completo, sobre el módulo y fuera de la esfera del mapa */
-html body #floatingPuestoWidget[data-kind] { background: linear-gradient(155deg, rgba(34,40,58,.94), rgba(14,17,26,.97)) !important; }
+html body #floatingPuestoWidget[data-kind] { background: linear-gradient(155deg, rgba(30,41,72,.94), rgba(15,23,42,.97)) !important; }
 html body #floatingPuestoWidget .territory-card-header h3, html body #floatingPuestoWidget h3, html body #floatingPuestoWidget strong { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   html body #floatingPuestoWidget[data-kind="territory"], html body #floatingPuestoWidget[data-kind] { z-index: 2600 !important; right: 10px !important; left: 10px !important; width: auto !important; bottom: 12px !important; max-height: 46vh !important; overflow-y: auto !important; }
@@ -1248,17 +1248,91 @@ html body #floatingPuestoWidget .territory-card-header h3, html body #floatingPu
 /* ---------- Páginas públicas y PIN de equipo ---------- */
 html body main.signup-wrap, html body main.activity-public-shell, html body main.card, html body main.renewal-card { background: none !important; }
 html body .signup-card, html body main.card, html body .activity-public-card, html body .renewal-card, html body .mira-module-pin-gate {
-  background: linear-gradient(160deg, rgba(34,40,58,.94), rgba(12,15,24,.97)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07) !important; }
+  background: linear-gradient(160deg, rgba(30,41,72,.94), rgba(15,23,42,.97)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07) !important; }
 html body:not(.pmu-neomorphic) { background-color: var(--id-bg) !important; }
 html body .signup-card .notice, html body .signup-card p[class*="note"], html body .signup-card > p { background: rgba(255,255,255,.05) !important; border-color: var(--id-line) !important; }
-html body .mira-module-pin-gate button[type="submit"], html body .signup-card button[type="submit"], html body .activity-public-form button[type="submit"], html body main.card button[type="submit"] { background: linear-gradient(180deg, #4C70F5, #2748C8) !important; }
-html body .mira-module-pin-gate input, html body .signup-card input, html body main.card input, html body .activity-public-form input, html body .activity-public-form select, html body .activity-public-form textarea { background: rgba(8,10,16,.6) !important; border: 1px solid var(--id-line-2) !important; }
-html body .mira-pin-backdrop { background: rgba(6,8,13,.72) !important; }
-html body:has(main.card), html body:has(.signup-card), html body:has(.renewal-card), html body:has(.activity-public-shell) { background-image: radial-gradient(90% 55% at 50% 0%, #1B2238 0%, transparent 70%) !important; background-color: var(--id-bg) !important; }
+html body .mira-module-pin-gate button[type="submit"], html body .signup-card button[type="submit"], html body .activity-public-form button[type="submit"], html body main.card button[type="submit"] { background: linear-gradient(180deg, #3B82F6, #1D4ED8) !important; }
+html body .mira-module-pin-gate input, html body .signup-card input, html body main.card input, html body .activity-public-form input, html body .activity-public-form select, html body .activity-public-form textarea { background: rgba(10,16,32,.6) !important; border: 1px solid var(--id-line-2) !important; }
+html body .mira-pin-backdrop { background: rgba(10,16,32,.72) !important; }
+html body:has(main.card), html body:has(.signup-card), html body:has(.renewal-card), html body:has(.activity-public-shell) { background-image: radial-gradient(90% 55% at 50% 0%, #1E2A4A 0%, transparent 70%) !important; background-color: var(--id-bg) !important; }
 html body main.card button, html body .renewal-card button, html body main.card button *, html body .signup-card button[type="submit"] { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html body main.card a, html body .signup-card a { color: #B9C7FF !important; -webkit-text-fill-color: #B9C7FF !important; }
-html body #miraModulePinGate { background: linear-gradient(160deg, rgba(34,40,58,.96), rgba(12,15,24,.98)) !important; border: 1px solid var(--id-line-2) !important; }
-html body #miraModulePinGate input { background: rgba(8,10,16,.6) !important; border-color: var(--id-line-2) !important; }
-html body #miraModulePinGate button[type="submit"], html body #miraModulePinGate .mira-module-pin-submit { background: linear-gradient(180deg, #4C70F5, #2748C8) !important; box-shadow: 0 8px 22px rgba(39,72,200,.3) !important; }
+html body #miraModulePinGate { background: linear-gradient(160deg, rgba(30,41,72,.96), rgba(15,23,42,.98)) !important; border: 1px solid var(--id-line-2) !important; }
+html body #miraModulePinGate input { background: rgba(10,16,32,.6) !important; border-color: var(--id-line-2) !important; }
+html body #miraModulePinGate button[type="submit"], html body #miraModulePinGate .mira-module-pin-submit { background: linear-gradient(180deg, #3B82F6, #1D4ED8) !important; box-shadow: 0 8px 22px rgba(29,78,216,.3) !important; }
 html:has(main.card), html:has(.signup-card), html:has(.renewal-card), html:has(.activity-public-shell) { background: var(--id-bg) !important; }
 html body:has(main.card)::before, html body:has(main.card)::after { background: none !important; }
+
+/* ===== Paleta oficial del proyecto: #0F172A · #1D4ED8 · #3B82F6 · #93C5FD · #DBEAFE · #F8FAFF ===== */
+:root, body.theme-dark { --pal-ink: #0F172A; --pal-strong: #1D4ED8; --pal-main: #3B82F6; --pal-soft: #93C5FD; --pal-pale: #DBEAFE; --pal-white: #F8FAFF; --id-line: rgba(147,197,253,.16); --id-line-2: rgba(147,197,253,.28); }
+html body .nx-chip svg, html body .mobile-ops-card-icon svg { color: var(--pal-pale); }
+html body .nx-chip svg [fill]:not([fill="none"]), html body .mobile-ops-card-icon svg [fill]:not([fill="none"]) { fill: var(--pal-main); fill-opacity: .35; }
+html body .nx-chip.is-active { background: linear-gradient(180deg, #3B82F6, #1D4ED8) !important; border-color: rgba(219,234,254,.5) !important; }
+html body .nx-chip.is-active svg [fill]:not([fill="none"]) { fill: #F8FAFF; fill-opacity: .3; }
+html body #mobileOperationsHome .mobile-ops-card, html body #mobileOperationsHome .mobile-ops-card[class*="tone-"] { background: linear-gradient(165deg, #1E2A4A 0%, #0F172A 80%) !important; border: 1px solid var(--id-line-2) !important; }
+html body #mobileOperationsHome .mobile-ops-card-icon { background: rgba(59,130,246,.18) !important; border-color: rgba(147,197,253,.4) !important; }
+html body #mobileOperationsHome button.is-active[aria-label^="Ir al"] { background: var(--pal-soft) !important; }
+html body .login-btn, html body .nx-btn-pri { background: linear-gradient(180deg, #3B82F6, #1D4ED8) !important; }
+html body:not(.pmu-neomorphic) { background-image: radial-gradient(90% 55% at 50% 0%, #1E2A4A 0%, transparent 70%), radial-gradient(70% 40% at 50% 110%, rgba(59,130,246,.18), transparent 70%) !important; }
+html body:not(.pmu-neomorphic) .hero-module-card { background: linear-gradient(160deg, rgba(30,41,72,.9), rgba(15,23,42,.94)) !important; border: 1px solid var(--id-line-2) !important; }
+html body:not(.pmu-neomorphic) .hero-module-card [class*="icon"] { background: rgba(59,130,246,.18) !important; border-color: rgba(147,197,253,.35) !important; color: var(--pal-soft) !important; }
+html body:not(.pmu-neomorphic) [class*="grid-lines"], html body:not(.pmu-neomorphic) .hero-grid { opacity: .35; }
+/* Nombres al pasar el cursor por barrios y puestos */
+html body .leaflet-tooltip { white-space: nowrap !important; width: auto !important; max-width: 340px; writing-mode: horizontal-tb !important; overflow-wrap: normal !important; word-break: normal !important; background: rgba(15,23,42,.94) !important; border: 1px solid var(--id-line-2) !important; border-radius: 10px !important; padding: 6px 10px !important; color: var(--pal-white) !important; box-shadow: 0 8px 24px rgba(0,0,0,.45) !important; }
+html body .leaflet-tooltip::before { display: none !important; }
+html body .leaflet-tooltip * { writing-mode: horizontal-tb !important; }
+@layer nx-keep { html body.nx-topnav-on .nx-topbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+/* Transiciones fluidas entre módulos */
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout, html body.nx-topnav-on .activities-workspace, html body.nx-topnav-on .admin-permissions-overlay { transition: opacity 150ms ease, transform 150ms ease; }
+html body.nx-switching #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible, html body.nx-switching .activities-workspace:not(.hidden), html body.nx-switching .admin-permissions-overlay:not(.hidden) { opacity: 0 !important; transform: translateY(8px) scale(.985) !important; }
+html body.nx-topnav-on .mira-module-flyout.is-visible, html body.nx-topnav-on .activities-workspace:not(.hidden), html body.nx-topnav-on .admin-permissions-overlay:not(.hidden) { animation: idEnter 280ms cubic-bezier(.2,.8,.2,1) both !important; }
+@keyframes idEnter { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+html body .nx-chip { transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease; }
+html body .nx-chip:active { transform: scale(.96); }
+/* Táctil: tarjetas y botones responden al primer toque en iOS */
+html body .hero-module-card, html body .mobile-ops-card, html body .activity-sidebar-tile, html body .nx-chip { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html body .mobile-ops-card::after, html body .mobile-ops-card::before { pointer-events: none !important; }
+
+/* ---------- Mensajes estilo WhatsApp ---------- */
+.nx-t-back { display: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: none; place-items: center; cursor: pointer; margin-left: -8px; }
+.nx-t-send svg { display: none; }
+.nx-t-meta { display: grid; justify-items: end; gap: 4px; margin-left: auto; font-size: 11px; opacity: .85; }
+.nx-t-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--pal-main, #3B82F6); font: 700 11px/20px system-ui; text-align: center; font-style: normal; }
+html body .nx-bubble { background: rgba(30,41,72,.95); border: 0; }
+html body .nx-bubble.mine { background: linear-gradient(180deg, #3B82F6, #1D4ED8); }
+html body .nx-t-thread { background: radial-gradient(120% 60% at 50% 0%, rgba(59,130,246,.07), transparent 60%), #0F172A; }
+@media (max-width: 900px) {
+  html body .nx-appwin.nx-full { inset: 0 !important; width: 100% !important; height: 100dvh !important; border-radius: 0 !important; display: flex; flex-direction: column; }
+  html body .nx-appwin-teams .nx-win-bar { padding: 12px 16px !important; }
+  html body .nx-appwin-teams .nx-win-bar p, html body .nx-appwin-teams .nx-eyebrow { display: none !important; }
+  html body .nx-teams { display: block !important; position: relative; flex: 1; min-height: 0; height: 100%; overflow: hidden; }
+  html body .nx-teams .nx-t-list { position: absolute; inset: 0; max-height: none !important; border: 0 !important; display: flex; background: #0F172A !important; }
+  html body .nx-teams .nx-t-main { position: absolute; inset: 0; display: none; background: #0F172A; }
+  html body .nx-teams.is-chat .nx-t-list { display: none; }
+  html body .nx-teams.is-chat .nx-t-main { display: flex; }
+  html body .nx-t-item { padding: 12px 14px; border-radius: 0; border-bottom: 1px solid rgba(147,197,253,.1); }
+  html body .nx-t-item.is-on { background: none !important; box-shadow: none !important; }
+  html body .nx-t-txt { min-width: 0; flex: 1; }
+  html body .nx-t-txt strong, html body .nx-t-txt small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .nx-t-head { gap: 8px; padding: 8px 12px; background: #17223B; }
+  html body .nx-t-back { display: grid; }
+  html body .nx-t-thread { padding: 12px; gap: 6px; }
+  html body .nx-bubble { max-width: 82%; }
+  html body .nx-t-compose { padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: #17223B; gap: 8px; border: 0; }
+  html body .nx-t-compose input { border-radius: 999px; min-height: 46px; }
+  html body .nx-t-send { width: 46px; min-width: 46px; height: 46px; padding: 0; border-radius: 50% !important; display: grid; place-items: center; }
+  html body .nx-t-send span { display: none; }
+  html body .nx-t-send svg { display: block; }
+}
+
+/* Rendimiento: sin filtros sobre el mapa (se repintaban en cada arrastre) */
+html body.nx-topnav-on #map .leaflet-tile-pane, html body #map .leaflet-tile-pane { filter: none !important; }
+@media (max-width: 600px) {
+  html body #app-container.mobile-operations-module-active #map, html body #app-container.mobile-operations-workspace-active #map { filter: none !important; }
+  html body #app-container.mobile-operations-module-active #map::after, html body #app-container.mobile-operations-workspace-active #map::after { content: ""; position: absolute; inset: 0; background: rgba(15,23,42,.72); z-index: 450; pointer-events: none; }
+}
+html body .nx-appwin, html body .mira-module-flyout.is-visible { contain: layout paint; }
+html body #floatingPuestoWidget[data-kind] { max-height: calc(100dvh - 110px) !important; width: min(400px, calc(100vw - 32px)) !important; box-sizing: border-box; overflow-y: auto !important; overflow-x: hidden !important; }
+html body #floatingPuestoWidget .territory-card-header, html body #floatingPuestoWidget .territory-card-header > div { min-width: 0; max-width: 100%; }
+html body #floatingPuestoWidget .territory-card-header h3 { font-size: 1.05rem; line-height: 1.3; word-break: normal; overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 430px) { html body .mobile-ops-brand-mark { display: none !important; } html body .mobile-ops-brand h1 { font-size: 17px !important; } }

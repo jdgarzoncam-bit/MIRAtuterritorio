@@ -915,7 +915,7 @@ html body .nx-appwin.nx-full { width: calc(100vw - 32px); }
 
 /* ===== Pasada profesional: sin neones, texto de un solo tono, vidrio translúcido ===== */
 :root, body.theme-dark { --nx-cyan: #5B7FE8; --nx-success: #4FB38A; --nx-ink: #EAF0FF; --nx-text: #EAF0FF; --nx-text-muted: #EAF0FF; --nx-text-faint: #EAF0FF; --nx-solid-1: rgba(6,20,84,.58); }
-body.theme-dark *:not(svg):not(svg *):not(.leaflet-tile) { color: #EAF0FF !important; -webkit-text-fill-color: #EAF0FF !important; text-shadow: none !important; }
+/* color de texto: ver mira-identity.css */
 body.theme-dark ::placeholder { color: rgba(234,240,255,.5) !important; -webkit-text-fill-color: rgba(234,240,255,.5) !important; }
 body.theme-dark .nx-ico, body.theme-dark .nx-chip svg, body.theme-dark .nx-roundbtn svg { color: #EAF0FF; }
 html body.nx-topnav-on .nx-topbar { left: auto !important; right: 16px !important; width: max-content !important; max-width: calc(100vw - 32px) !important; gap: 10px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background: rgba(6,20,84,.58) !important; box-shadow: 0 8px 28px rgba(0,0,0,.28) !important; }

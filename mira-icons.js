@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   function s(body) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mira-ico">' + body + "</svg>"; }
-  var F = ' fill="var(--mod, currentColor)" fill-opacity=".38"';
+  var F = ' fill="var(--mod, currentColor)" fill-opacity=".3"';
   window.MIRA_ICONS = {
     "dropdown-infomira": s('<path' + F + ' d="M12 13.5C6.2 10.2 4.5 7.6 4.5 5.9a3.4 3.4 0 0 1 7.5-.9 3.4 3.4 0 0 1 7.5.9c0 1.7-1.7 4.3-7.5 7.6Z"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/><circle cx="12" cy="20" r="1.4"/><path d="M6.4 17.8 9.6 14.8M17.6 17.8l-3.200-3M12 18.6v-3.200"/>'),
     "dropdown-base-datos-general": s('<ellipse cx="12" cy="6" rx="7.5" ry="3"' + F + '/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'),
@@ -16,8 +16,8 @@
     "mobile-map": s('<path' + F + ' d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>')
   };
   window.MIRA_MODCOLOR = {
-    "dropdown-infomira": "#FF7A9C", "dropdown-base-datos-general": "#4CC9F0", "dropdown-testigos": "#FFB547",
-    "dropdown-puestos": "#9A8BFF", "dropdown-barrios-puestos": "#2DD4A8", "dropdown-actividades": "#FF8A4C",
-    "dropdown-concejal": "#5C86FF", "dropdown-pqrs-admin": "#A3E635", "admin-permissions": "#CBD5E1", "mobile-map": "#F472B6"
+    "dropdown-infomira": "#93C5FD", "dropdown-base-datos-general": "#3B82F6", "dropdown-testigos": "#93C5FD",
+    "dropdown-puestos": "#3B82F6", "dropdown-barrios-puestos": "#93C5FD", "dropdown-actividades": "#3B82F6",
+    "dropdown-concejal": "#93C5FD", "dropdown-pqrs-admin": "#3B82F6", "admin-permissions": "#DBEAFE", "mobile-map": "#93C5FD"
   };
 })();

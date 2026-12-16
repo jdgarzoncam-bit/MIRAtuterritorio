@@ -115,7 +115,7 @@
    userExitedOperations=false;
    closeWorkspace();
    app.classList.remove('mobile-operations-module-active','mobile-operations-map-active','mobile-operations-map-panel-active','mobile-operations-workspace-active');
-   app.classList.add('mobile-operations-home-active');
+   try{window.MiraNexus&&window.MiraNexus.resetModules&&window.MiraNexus.resetModules('')}catch(e){}app.classList.add('mobile-operations-home-active');
    sidebar.hidden=true;home.hidden=false;back.classList.remove('is-visible');
    resetDropdowns();resizeMap();
    if(!fromPopstate&&historyStateActive){historyStateActive=false;window.history.back();}
@@ -234,7 +234,7 @@
     if(!app.classList.contains('mobile-operations-module-active')&&!app.classList.contains('mobile-operations-map-active')&&!app.classList.contains('mobile-operations-map-panel-active')&&!app.classList.contains('mobile-operations-workspace-active'))showOperationsHome();
    }else restorePublicLanding();
   });
-  els.forEach((el,i)=>el.addEventListener('click',()=>{if(i!==active){go(i);return}open(cards[i])}));
+  els.forEach((el,i)=>el.addEventListener('click',()=>{if(i!==active)go(i);open(cards[i])}));
   dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
   home.querySelector('.mobile-ops-prev').addEventListener('click',()=>go(centered()-1));home.querySelector('.mobile-ops-next').addEventListener('click',()=>go(centered()+1));
   let swipeStartX=0,swipeStartY=0;

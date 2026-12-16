@@ -133,8 +133,8 @@
   function openMessages() {
     var body = document.createElement("div"); body.className = "nx-teams";
     body.innerHTML = '<aside class="nx-t-list"><div class="nx-t-search"><input type="search" id="nxTSearch" placeholder="Buscar personas" aria-label="Buscar personas"></div><div class="nx-t-items" id="nxTItems"></div></aside>' +
-      '<section class="nx-t-main"><header class="nx-t-head" id="nxTHead"><span class="nx-t-title">Selecciona una conversación</span></header><div class="nx-t-thread" id="nxTThread" aria-live="polite"></div>' +
-      '<form class="nx-t-compose" id="nxTForm" hidden><input id="nxTText" maxlength="2000" placeholder="Escribe un mensaje" autocomplete="off" aria-label="Mensaje"><button class="nx-btn-pri" type="submit">Enviar</button></form></section>';
+      '<section class="nx-t-main"><header class="nx-t-head" id="nxTHead"><span class="nx-t-title">Chats</span></header><div class="nx-t-thread" id="nxTThread" aria-live="polite"></div>' +
+      '<form class="nx-t-compose" id="nxTForm" hidden><input id="nxTText" maxlength="2000" placeholder="Escribe un mensaje" autocomplete="off" aria-label="Mensaje"><button class="nx-btn-pri nx-t-send" type="submit" aria-label="Enviar"><span>Enviar</span><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></svg></button></form></section>';
     openWin("teams", "Mensajes", "MIRA TU TERRITORIO · MENSAJES", "Chat corporativo entre las personas de la plataforma.", body);
     win.classList.add("nx-full");
     Promise.all([api("list_message_directory"), api("list_conversations")]).then(function (r) { directory = r[0] || []; convos = r[1] || []; renderList(""); })
@@ -154,13 +154,15 @@
     });
     box.innerHTML = rows.map(function (d) {
       var c = byId[d.auth_user_id];
-      return '<button type="button" class="nx-t-item' + (thread.other === d.auth_user_id ? " is-on" : "") + '" data-id="' + esc(d.auth_user_id) + '">' + avatar(d.display_name, d.avatar_url) + '<span class="nx-t-txt"><strong>' + esc(d.display_name) + "</strong><small>" + esc(c ? c.last_body : "Iniciar conversación") + "</small></span>" + (c && Number(c.unread) ? '<i class="nx-t-badge">' + c.unread + "</i>" : "") + "</button>";
+      return '<button type="button" class="nx-t-item' + (thread.other === d.auth_user_id ? " is-on" : "") + '" data-id="' + esc(d.auth_user_id) + '">' + avatar(d.display_name, d.avatar_url) + '<span class="nx-t-txt"><strong>' + esc(d.display_name) + "</strong><small>" + esc(c ? c.last_body : "Iniciar conversación") + "</small></span>" + '<span class="nx-t-meta">' + (c && c.last_at ? "<time>" + new Date(c.last_at).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }) + "</time>" : "") + (c && Number(c.unread) ? '<i class="nx-t-badge">' + c.unread + "</i>" : "") + "</span></button>";
     }).join("") || '<p class="nx-empty">No hay personas para mostrar.</p>';
   }
   function openThread(id) {
     thread = { other: id, name: nameOf(id), sig: "" };
-    $("#nxTHead").innerHTML = avatar(thread.name, avOf(id)) + '<span class="nx-t-title">' + esc(thread.name) + "</span>";
-    $("#nxTForm").hidden = false; renderList($("#nxTSearch").value); refreshThread(); $("#nxTText").focus();
+    $("#nxTHead").innerHTML = '<button type="button" class="nx-t-back" id="nxTBack" aria-label="Volver a los chats"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>' + avatar(thread.name, avOf(id)) + '<span class="nx-t-title">' + esc(thread.name) + "</span>";
+    $("#nxTForm").hidden = false; var tm = $(".nx-teams"); if (tm) tm.classList.add("is-chat"); renderList($("#nxTSearch").value); refreshThread();
+    $("#nxTBack").addEventListener("click", function () { var t2 = $(".nx-teams"); if (t2) t2.classList.remove("is-chat"); thread = { other: null, name: "", sig: "" }; $("#nxTForm").hidden = true; $("#nxTHead").innerHTML = '<span class="nx-t-title">Chats</span>'; renderList($("#nxTSearch").value); });
+    if (!window.matchMedia("(max-width: 900px)").matches) $("#nxTText").focus();
   }
   function refreshThread() {
     if (!thread.other) return Promise.resolve();

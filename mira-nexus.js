@@ -157,7 +157,11 @@
       var src = sources()[+b.dataset.i]; if (!src) return;
       var dd = src.closest && src.closest("details");
       if (dd && dd.classList.contains("module-access-restricted") && window.MiraAccount) { window.MiraAccount.showLock(b.title, dd.id === "dropdown-testigos"); return; }
-      src.click();
+      var isPerm = src.id === "openAdminPermissionsBtn", sameOpen = dd && dd.open;
+      if (sameOpen) { src.click(); return; }
+      resetModules(isPerm ? "admin" : (dd && dd.id));
+      document.body.classList.add("nx-switching");
+      setTimeout(function () { src.click(); setTimeout(function () { document.body.classList.remove("nx-switching"); }, 60); }, 150);
     });
     document.addEventListener("toggle", sync, true);
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
@@ -166,6 +170,22 @@
     MOBILE.addEventListener ? MOBILE.addEventListener("change", sync) : null;
     sync();
   }
+  /* Al cambiar de módulo todo vuelve a su estado inicial: ventanas, buscadores, filtros, capas y fichas. */
+  function resetModules(keep) {
+    function click(id) { var e = document.getElementById(id); if (e) { try { e.click(); } catch (er) {} } }
+    var adm = document.getElementById("adminPermissionsPanel");
+    if (adm && !adm.classList.contains("hidden") && keep !== "admin") click("closeAdminPermissionsBtn");
+    ["activitiesPlaceholder", "concejalWorkspace"].forEach(function (id) {
+      var w = document.getElementById(id); if (w && !w.classList.contains("hidden")) click(id === "activitiesPlaceholder" ? "closeActivitiesPlaceholder" : "closeConcejalModuleBtn");
+    });
+    if (keep !== "dropdown-infomira") click("miraResetBtn");
+    if (keep !== "dropdown-barrios-puestos") click("reset-barrios-filters");
+    var fw = document.getElementById("floatingPuestoWidget"); if (fw) fw.classList.add("hidden");
+    document.querySelectorAll("#mainSidebar details[open]").forEach(function (d) { if (d.id !== keep) d.open = false; });
+    document.querySelectorAll("#mainSidebar .mira-module-flyout.is-visible").forEach(function (f) { var d = f.closest("details") || f.__dd; if (keep === "admin" || (d && !d.open)) f.classList.remove("is-visible"); });
+    if (keep === "admin") document.querySelectorAll("#mainSidebar .mira-module-flyout").forEach(function (f) { f.classList.remove("is-visible"); });
+  }
+  window.MiraNexus = window.MiraNexus || {}; window.MiraNexus.resetModules = resetModules;
   function fitLabels(hasActive) {
     if (nav.classList.contains("nx-has-active") !== hasActive) nav.classList.toggle("nx-has-active", hasActive);
     if (hasActive) { if (nav.classList.contains("nx-names")) nav.classList.remove("nx-names"); return; }
