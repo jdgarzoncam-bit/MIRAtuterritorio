@@ -1,0 +1,1264 @@
+/* GENERADO por scripts/build-css.cjs — no editar. Fuentes: mira-mobile-performance.css, mira-nexus.css, mira-mobile-nexus.css, mira-identity.css */
+/* ===== mira-mobile-performance.css ===== */
+/* MIRA TU TERRITORIO · QA · Interacciones móviles de bajo coste de composición */
+@media (prefers-reduced-motion: no-preference) {
+  #mainSidebar .neo-tactile-sidebar > .mira-module-flyout {
+    clip-path: none !important;
+    -webkit-backdrop-filter: blur(14px) saturate(125%) !important;
+    backdrop-filter: blur(14px) saturate(125%) !important;
+    transition: opacity .16s ease-out, transform .18s cubic-bezier(.2,.7,.2,1) !important;
+    will-change: opacity, transform;
+  }
+  #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible {
+    clip-path: none !important;
+  }
+  .mobile-ops-card {
+    transition: transform .18s cubic-bezier(.2,.7,.2,1), opacity .14s linear !important;
+    will-change: transform, opacity;
+  }
+  .mobile-ops-pagination button {
+    transition: opacity .12s linear, background-color .12s linear !important;
+  }
+}
+/* Botón «Módulos»: solo se muestra con .is-visible (style.css). Esta hoja ya no fuerza display/tamaño
+   porque anulaba el display:none original y dejaba dos botones «Módulos» superpuestos en la portada. */
+@media (max-width: 600px) {
+  .mobile-ops-back.is-visible {
+    background: rgba(8,16,49,.94) !important;
+    border: 1px solid rgba(116,148,246,.38) !important;
+    color: #dae3fe !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,.28) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Carrusel del Centro de Operaciones: solo transform/opacity se animan.
+     Antes cada una de las 7 tarjetas apiladas aplicaba backdrop-filter: blur(30px) (+ blur(10px) en el icono)
+     y una sombra de 55px sobre tres luces blur(150px): el desenfoque se recalculaba en cada fotograma. */
+  #mobileOpsCarousel { transition: none !important; }
+  .mobile-ops-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 10px 24px rgba(0,0,0,.34) !important;
+    contain: layout paint;
+  }
+  .mobile-ops-card.is-active {
+    filter: none !important;
+    box-shadow: 0 14px 30px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16) !important;
+  }
+  /* Sin backdrop-filter las tarjetas necesitan una base opaca: si no, el texto de la tarjeta de atrás se transparenta. */
+  #mobileOperationsHome .mobile-ops-card[class*="tone-"] { background-color: #080f2a !important; }
+  .mobile-ops-card-icon {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* Las luces decorativas (blur 150px) quedan ocultas detrás del Centro de Operaciones: no aportan y cuestan GPU. */
+  body.pmu-neomorphic .ambient-glow { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainSidebar .neo-tactile-sidebar > .mira-module-flyout,
+  .mobile-ops-card,
+  .mobile-ops-pagination button,
+  .mira-quick-item,
+  .mira-quick-toggle {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+    will-change: auto !important;
+  }
+}
+
+/* Pantallas pequeñas: el pulso infinito de las tarjetas de estadísticas repintaba sus bordes sin parar. */
+@media (max-width: 900px) {
+  .activity-stat-card { animation: none !important; }
+}
+
+/* ===== mira-nexus.css ===== */
+@layer nx-keep, nx-off;
+/* Rendimiento: el desenfoque de fondo solo se conserva en las superficies principales (ventanas, menú, ventanas emergentes). */
+@layer nx-keep {
+  .nx-topbar { -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important; }
+  .nx-appwin, .activities-workspace:not(.hidden), .mira-module-flyout.is-visible, .nx-pop, .mira-module-pin-gate, .floating-puesto-card, #floatingPuestoWidget, .nx-resumen { -webkit-backdrop-filter: blur(14px) !important; backdrop-filter: blur(14px) !important; }
+  .nx-backdrop, .nx-app-back, .mira-pin-backdrop, .nx-farewell, .admin-permissions-overlay { -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important; }
+}
+@layer nx-off { *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+/* =====================================================================
+   MIRA NEXUS — Futuristic Spatial Glass Design System (v1)
+   Capa de tokens y componentes que se carga DESPUÉS de style.css.
+   Sin dependencias, sin fuentes remotas, sin build. Tema oscuro por defecto
+   (body.theme-dark / sin clase) y tema claro con body.theme-light.
+   Referencias (sin copiar): Linear (densidad y jerarquía), Vercel/Geist (tipografía y
+   neutros), Raycast (paleta de comandos), Apple (vidrio y profundidad), Stripe (tablas
+   legibles), Datadog/Palantir (paneles de estado densos).
+   ===================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* Paleta base */
+  --nx-void: #080D18;
+  --nx-midnight: #101827;
+  --nx-panel: #17243A;
+  --nx-surface: #23354E;
+  --nx-cyan: #6f96ff;
+  --nx-blue: #829BFF;
+  --nx-violet: #A78BFA;
+  --nx-success: #55D6A0;
+  --nx-warning: #F5C76B;
+  --nx-danger: #FF7A8A;
+
+  --nx-text: #EAF1FB;
+  --nx-text-muted: #9FB1CC;
+  --nx-text-faint: #6F829F;
+
+  /* Vidrio: principal 6–10 %, secundario 3–5 %, borde 10–16 % */
+  --nx-glass-1: rgba(255,255,255,.075);
+  --nx-glass-2: rgba(255,255,255,.04);
+  --nx-glass-border: rgba(255,255,255,.13);
+  --nx-glass-hl: rgba(255,255,255,.18);
+  --nx-blur: 22px;
+  --nx-solid-1: #17243A;      /* fallback sin backdrop-filter y áreas de lectura */
+  --nx-solid-2: #101827;
+
+  /* Radios */
+  --nx-r-sm: 14px; --nx-r-md: 18px; --nx-r-lg: 22px; --nx-r-xl: 26px;
+
+  /* Profundidad Z0 fondos / Z1 tarjetas / Z2 menús / Z3 modales */
+  --nx-z0: 0; --nx-z1: 10; --nx-z2: 100; --nx-z3: 1000; --nx-z-top: 2147483100; /* por encima de las capas heredadas (máx. 2147483000) */
+  --nx-shadow-1: 0 1px 0 var(--nx-glass-hl) inset, 0 8px 24px rgba(0,0,0,.28);
+  --nx-shadow-2: 0 1px 0 var(--nx-glass-hl) inset, 0 16px 40px rgba(0,0,0,.38);
+  --nx-shadow-3: 0 1px 0 var(--nx-glass-hl) inset, 0 28px 70px rgba(0,0,0,.5);
+  --nx-focus: 0 0 0 2px var(--nx-void), 0 0 0 4px var(--nx-cyan);
+
+  /* Tipografía: familias locales/del sistema (Geist si el equipo la tiene instalada) */
+  --nx-font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --nx-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --nx-fs-xs: .75rem; --nx-fs-sm: .8125rem; --nx-fs-md: .9375rem; --nx-fs-lg: 1.125rem; --nx-fs-xl: 1.5rem; --nx-fs-2xl: clamp(1.75rem, 3vw, 2.25rem);
+
+  /* Movimiento (MIRA MOTION SYSTEM) */
+  --nx-ease: cubic-bezier(.2,.75,.25,1);
+  --nx-ease-out: cubic-bezier(.16,1,.3,1);
+  --nx-d-micro: 140ms; --nx-d-button: 200ms; --nx-d-menu: 230ms;
+  --nx-d-panel: 290ms; --nx-d-modal: 320ms; --nx-d-screen: 380ms; --nx-d-special: 560ms;
+}
+
+body.theme-light {
+  --nx-void: #F3F6FB; --nx-midnight: #FFFFFF; --nx-panel: #FFFFFF; --nx-surface: #E6EDF7;
+  --nx-cyan: #0A7EA8; --nx-blue: #4256D0; --nx-violet: #6D4FD1; --nx-success: #12805A;
+  --nx-warning: #8A5A00; --nx-danger: #C2273B;
+  --nx-text: #0F1B2D; --nx-text-muted: #41536E; --nx-text-faint: #64748B;
+  --nx-glass-1: rgba(255,255,255,.72); --nx-glass-2: rgba(255,255,255,.5);
+  --nx-glass-border: rgba(15,27,45,.14); --nx-glass-hl: rgba(255,255,255,.9);
+  --nx-solid-1: #FFFFFF; --nx-solid-2: #F3F6FB;
+  --nx-shadow-1: 0 1px 0 var(--nx-glass-hl) inset, 0 6px 18px rgba(15,27,45,.1);
+  --nx-shadow-2: 0 1px 0 var(--nx-glass-hl) inset, 0 14px 34px rgba(15,27,45,.14);
+  --nx-shadow-3: 0 1px 0 var(--nx-glass-hl) inset, 0 26px 60px rgba(15,27,45,.2);
+}
+
+/* ---------- 2. Utilidades de vidrio ---------- */
+.nx-glass, .nx-glass-2 {
+  background: var(--nx-solid-1);
+  border: 1px solid var(--nx-glass-border);
+  border-radius: var(--nx-r-md);
+  box-shadow: var(--nx-shadow-1);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nx-glass { background: var(--nx-glass-1); -webkit-backdrop-filter: blur(var(--nx-blur)) saturate(140%); backdrop-filter: blur(var(--nx-blur)) saturate(140%); }
+  .nx-glass-2 { background: var(--nx-glass-2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+}
+/* Tablas, formularios y zonas de lectura: sólidas, sin desenfoque */
+.nx-solid, .nx-table, .nx-reading { background: var(--nx-solid-1); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nx-z1 { z-index: var(--nx-z1); } .nx-z2 { z-index: var(--nx-z2); } .nx-z3 { z-index: var(--nx-z3); }
+
+/* Tipografía numérica */
+.nx-num, .nx-table td, .activity-stat-card strong, .activity-table td { font-variant-numeric: tabular-nums; }
+.nx-mono { font-family: var(--nx-font-mono); }
+
+/* Foco visible global (WCAG 2.2 AA: 2.4.7 / 2.4.11) */
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible { outline: 2px solid var(--nx-cyan); outline-offset: 2px; }
+
+/* ---------- 3. Botones e inputs reutilizables ---------- */
+.nx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border-radius: var(--nx-r-sm); border: 1px solid var(--nx-glass-border); background: var(--nx-glass-2); color: var(--nx-text);
+  font: 600 var(--nx-fs-md)/1 var(--nx-font); cursor: pointer;
+  transition: transform var(--nx-d-button) var(--nx-ease), background-color var(--nx-d-button) var(--nx-ease), border-color var(--nx-d-button) var(--nx-ease), opacity var(--nx-d-button) var(--nx-ease);
+}
+.nx-btn:hover { border-color: var(--nx-cyan); background: var(--nx-glass-1); }
+.nx-btn:active { transform: scale(.97); transition-duration: var(--nx-d-micro); }
+.nx-btn--primary { background: linear-gradient(135deg, var(--nx-cyan), var(--nx-blue)); color: #04101C; border-color: transparent; }
+body.theme-light .nx-btn--primary { color: #fff; }
+.nx-btn[disabled], .nx-btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
+.nx-input { min-height: 44px; width: 100%; padding: 0 14px; font: 400 16px/1.2 var(--nx-font); color: var(--nx-text); background: var(--nx-solid-2); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-sm); transition: border-color var(--nx-d-micro) var(--nx-ease), box-shadow var(--nx-d-micro) var(--nx-ease); }
+.nx-input:focus { outline: none; border-color: var(--nx-cyan); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-cyan) 28%, transparent); }
+
+/* Esqueletos de carga (solo opacity) */
+.nx-skeleton { background: var(--nx-surface); border-radius: var(--nx-r-sm); animation: nxPulse 1.4s var(--nx-ease) infinite alternate; }
+@keyframes nxPulse { from { opacity: .35 } to { opacity: .8 } }
+
+/* Entradas escalonadas (transform + opacity) */
+@keyframes nxRise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+@keyframes nxPop  { from { opacity: 0; transform: translateY(8px) scale(.97) } to { opacity: 1; transform: none } }
+.nx-stagger > * { animation: nxRise var(--nx-d-panel) var(--nx-ease-out) both; }
+.nx-stagger > *:nth-child(2) { animation-delay: 40ms } .nx-stagger > *:nth-child(3) { animation-delay: 80ms }
+.nx-stagger > *:nth-child(4) { animation-delay: 120ms } .nx-stagger > *:nth-child(5) { animation-delay: 160ms }
+.nx-stagger > *:nth-child(n+6) { animation-delay: 200ms }
+
+/* ---------- 4. Acceso (login) rediseñado, mismos ids y lógica ---------- */
+.admin-login-backdrop { background: rgba(4,8,16,.62); }
+#adminCardContainer.admin-login-modal {
+  width: min(440px, calc(100vw - 32px)); padding: 28px; border-radius: var(--nx-r-xl);
+  background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-shadow-3);
+  color: var(--nx-text); font-family: var(--nx-font);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #adminCardContainer.admin-login-modal { background: color-mix(in srgb, var(--nx-panel) 82%, transparent); -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); }
+}
+#adminCardContainer:not(.hidden) { animation: nxPop var(--nx-d-modal) var(--nx-ease-out) both; }
+#adminCardContainer .inline-form-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+#adminCardContainer .inline-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font: 700 var(--nx-fs-xs)/1 var(--nx-font); letter-spacing: .08em; color: var(--nx-cyan); background: color-mix(in srgb, var(--nx-cyan) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nx-cyan) 35%, transparent); }
+#adminCardContainer.admin-login-modal .inline-close-btn { display: inline-grid !important; place-items: center; width: 44px !important; height: 44px !important; border-radius: 12px !important; border: 1px solid transparent !important; background: transparent !important; color: var(--nx-text-muted) !important; cursor: pointer; transition: background-color var(--nx-d-micro) var(--nx-ease), color var(--nx-d-micro) var(--nx-ease); }
+#adminCardContainer.admin-login-modal .inline-close-btn:hover { background: var(--nx-glass-1) !important; color: var(--nx-text) !important; }
+#adminCardContainer .inline-close-btn svg { width: 20px; height: 20px; }
+#adminCardContainer .form-group label { color: var(--nx-text-muted); font-size: var(--nx-fs-sm); font-weight: 600; }
+#adminCardContainer .form-group input { min-height: 46px; font-size: 16px; color: var(--nx-text); background: var(--nx-solid-2); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-sm); transition: border-color var(--nx-d-micro) var(--nx-ease), box-shadow var(--nx-d-micro) var(--nx-ease); }
+#adminCardContainer .form-group input:focus { outline: none; border-color: var(--nx-cyan); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-cyan) 28%, transparent); }
+#adminCardContainer .login-btn { min-height: 48px; border-radius: var(--nx-r-sm); font-weight: 700; color: #04101C; background: linear-gradient(135deg, var(--nx-cyan), var(--nx-blue)); border: 0; transition: transform var(--nx-d-button) var(--nx-ease), opacity var(--nx-d-button) var(--nx-ease); }
+body.theme-light #adminCardContainer .login-btn { color: #fff; }
+#adminCardContainer .login-btn:hover { transform: translateY(-1px); }
+#adminCardContainer .login-btn:active { transform: scale(.98); }
+#adminCardContainer .login-btn:disabled { opacity: .65; cursor: progress; }
+#adminCardContainer .account-link-btn { min-height: 44px; color: var(--nx-cyan); }
+#adminCardContainer .login-error { color: var(--nx-text-muted); font-size: var(--nx-fs-sm); }
+#adminCardContainer .recovery-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--nx-cyan); background: color-mix(in srgb, var(--nx-cyan) 12%, transparent); }
+#adminCardContainer .recovery-icon svg { width: 24px; height: 24px; }
+
+/* ---------- 5. Paleta de comandos (Ctrl/⌘ + K) ---------- */
+.nx-cmdk-overlay { position: fixed; inset: 0; z-index: var(--nx-z-top); display: grid; justify-items: center; align-items: start; padding: 12vh 16px 16px; background: rgba(4,8,16,.6); animation: nxFade var(--nx-d-menu) var(--nx-ease) both; }
+.nx-cmdk-overlay[hidden] { display: none; }
+@keyframes nxFade { from { opacity: 0 } to { opacity: 1 } }
+.nx-cmdk { width: min(560px, 100%); max-height: 70vh; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--nx-r-lg); background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-shadow-3); color: var(--nx-text); font-family: var(--nx-font); animation: nxPop var(--nx-d-modal) var(--nx-ease-out) both; }
+.nx-cmdk-head { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--nx-glass-border); }
+.nx-cmdk-head svg { width: 20px; height: 20px; flex: none; color: var(--nx-text-muted); }
+.nx-cmdk .nx-cmdk-input { flex: 1; min-height: 56px; width: auto; padding: 0; border: 0 !important; border-radius: 0 !important; outline: 0; box-shadow: none !important; background: transparent !important; color: var(--nx-text); font: 400 16px var(--nx-font); }
+.nx-cmdk-kbd { font: 600 var(--nx-fs-xs) var(--nx-font-mono); color: var(--nx-text-faint); border: 1px solid var(--nx-glass-border); border-radius: 6px; padding: 2px 6px; }
+.nx-cmdk-list { margin: 0; padding: 8px; list-style: none; overflow: auto; overscroll-behavior: contain; }
+.nx-cmdk-item { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 12px; color: var(--nx-text); cursor: pointer; font-size: var(--nx-fs-md); }
+.nx-cmdk-item small { margin-left: auto; color: var(--nx-text-faint); font-size: var(--nx-fs-xs); }
+.nx-cmdk-item[aria-selected="true"] { background: color-mix(in srgb, var(--nx-cyan) 16%, transparent); }
+.nx-cmdk-item svg { width: 20px; height: 20px; flex: none; color: var(--nx-cyan); }
+.nx-cmdk-empty { padding: 28px 16px; text-align: center; color: var(--nx-text-muted); }
+.nx-cmdk-trigger { position: fixed; right: 16px; bottom: 16px; z-index: var(--nx-z-top); display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--nx-glass-border); background: var(--nx-solid-1); color: var(--nx-text); font: 600 var(--nx-fs-sm) var(--nx-font); cursor: pointer; box-shadow: var(--nx-shadow-2); }
+.nx-cmdk-trigger.is-on { display: inline-flex; }
+.nx-cmdk-trigger svg { width: 18px; height: 18px; color: var(--nx-cyan); }
+@media (max-width: 900px) { .nx-cmdk-trigger.is-on { bottom: 84px; } .nx-cmdk-kbd { display: none; } }
+
+/* ---------- 6. Reducción de movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nx-stagger > *, #adminCardContainer:not(.hidden), .nx-cmdk, .nx-cmdk-overlay { animation: none !important; }
+  .nx-skeleton { animation: none; opacity: .6; }
+  .nx-btn, #adminCardContainer .login-btn { transition: none; }
+}
+
+/* ---------- 7. Tabla avanzada y gráficos ---------- */
+.nx-table-host { color: var(--nx-text); font-family: var(--nx-font); }
+.nx-table-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.nx-table-bar .nx-input { width: auto; flex: 1 1 200px; max-width: 320px; }
+.nx-table-colmenu { position: absolute; z-index: var(--nx-z2); display: grid; gap: 6px; padding: 12px; margin-top: 6px; background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-sm); box-shadow: var(--nx-shadow-2); }
+.nx-table-cols { position: relative; }
+.nx-table-scroll { overflow: auto; border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-md); position: relative; }
+.nx-head { position: sticky; top: 0; z-index: var(--nx-z1); background: var(--nx-solid-2); }
+.nx-tr { display: flex; align-items: center; border-bottom: 1px solid var(--nx-glass-border); }
+.nx-body .nx-tr:hover { background: color-mix(in srgb, var(--nx-cyan) 8%, transparent); }
+.nx-tr.is-selected { background: color-mix(in srgb, var(--nx-cyan) 14%, transparent); }
+.nx-td { flex: none; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--nx-fs-sm); }
+.nx-th .nx-td { padding: 8px 12px; color: var(--nx-text-muted); font-weight: 600; }
+.nx-sortbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; min-height: 24px; }
+.nx-colfilter { display: block; width: 100%; margin-top: 4px; min-height: 28px; font-size: 12px; color: var(--nx-text); background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); border-radius: 8px; padding: 0 8px; }
+.nx-table-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: var(--nx-fs-sm); color: var(--nx-text-muted); }
+.nx-table-pager { display: inline-flex; align-items: center; gap: 6px; }
+.nx-chart-bar { fill: var(--nx-cyan); } .nx-chart-label, .nx-chart-value { fill: var(--nx-text); font: 500 12px var(--nx-font); font-variant-numeric: tabular-nums; }
+.nx-chart-empty { color: var(--nx-text-muted); }
+
+/* ---------- 8. Barra superior ---------- */
+.nx-topbar { position: fixed; top: 16px; left: 350px; right: 16px; z-index: var(--nx-z2); display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 8px 4px 18px; border-radius: 999px; background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-shadow-1); color: var(--nx-text); font-family: var(--nx-font); max-width: 720px; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nx-topbar { background: var(--nx-glass-1); -webkit-backdrop-filter: blur(var(--nx-blur)) saturate(140%); backdrop-filter: blur(var(--nx-blur)) saturate(140%); } }
+.nx-topbar[hidden] { display: none; }
+.nx-crumbs { flex: 1; min-width: 0; } .nx-crumbs ol { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: var(--nx-fs-sm); color: var(--nx-text-muted); white-space: nowrap; overflow: hidden; }
+.nx-crumbs li + li::before { content: "›"; margin-right: 8px; color: var(--nx-text-faint); }
+.nx-crumbs li[aria-current="page"] { color: var(--nx-text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.nx-topbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--nx-glass-border); background: var(--nx-glass-2); color: var(--nx-text); font: 500 var(--nx-fs-sm) var(--nx-font); cursor: pointer; transition: border-color var(--nx-d-micro) var(--nx-ease); }
+.nx-topbtn:hover { border-color: var(--nx-cyan); } .nx-topbtn svg { width: 16px; height: 16px; color: var(--nx-cyan); }
+.nx-conn { display: inline-flex; align-items: center; gap: 6px; padding-right: 8px; font-size: var(--nx-fs-xs); color: var(--nx-text-muted); }
+.nx-conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nx-success); }
+.nx-topbar[data-online="false"] .nx-conn-dot { background: var(--nx-danger); }
+@media (max-width: 600px) { .nx-topbar { display: none !important; } }
+
+/* ---------- 9. Portada futurista (landing) ---------- */
+body #landing-hero-overlay {
+  background:
+    radial-gradient(60vw 50vh at 18% 12%, color-mix(in srgb, var(--nx-blue) 26%, transparent), transparent 70%),
+    radial-gradient(55vw 45vh at 85% 8%, color-mix(in srgb, var(--nx-violet) 22%, transparent), transparent 70%),
+    radial-gradient(70vw 50vh at 50% 105%, color-mix(in srgb, var(--nx-cyan) 18%, transparent), transparent 70%),
+    var(--nx-void) !important;
+  font-family: var(--nx-font);
+}
+/* rejilla técnica, estática (sin coste de animación) */
+body #landing-hero-overlay::before {
+  content: ""; position: absolute; inset: 0; width: auto; height: auto; left: 0; top: 0; transform: none; border: 0; border-radius: 0; box-shadow: none; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--nx-glass-border) 1px, transparent 1px), linear-gradient(90deg, var(--nx-glass-border) 1px, transparent 1px);
+  background-size: 56px 56px; opacity: .35;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+body #landing-hero-overlay::after { display: none; }
+body .landing-hero-container { transform: none; width: min(100%, 880px); max-width: 880px; text-align: center; }
+body .landing-top-bar { margin-bottom: 22px; justify-content: center; }
+body .landing-hero-container .brand-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; letter-spacing: .14em; font: 600 var(--nx-fs-xs)/1 var(--nx-font);
+  color: var(--nx-cyan); background: color-mix(in srgb, var(--nx-cyan) 10%, transparent); border: 1px solid color-mix(in srgb, var(--nx-cyan) 38%, transparent); box-shadow: none;
+}
+body .landing-hero-container .brand-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--nx-success); box-shadow: 0 0 0 4px color-mix(in srgb, var(--nx-success) 22%, transparent); }
+body .hero-title { font-family: var(--nx-font); font-weight: 700; font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.02; letter-spacing: -.035em; color: var(--nx-text); text-shadow: none; margin: 0 0 14px; }
+body .hero-title-cyan { background: linear-gradient(100deg, var(--nx-cyan), var(--nx-blue) 55%, var(--nx-violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: none; }
+.nx-hero-lead { max-width: 560px; margin: 0 auto 34px; color: var(--nx-text-muted); font-size: clamp(.95rem, 1.6vw, 1.1rem); line-height: 1.6; }
+body .hero-modules-grid { width: min(100%, 760px); margin: 0 auto; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body .hero-module-card:not(.admin-login-modal) {
+  position: relative; min-height: 172px; padding: 22px; text-align: left; border-radius: var(--nx-r-lg);
+  border: 1px solid var(--nx-glass-border) !important; background: var(--nx-solid-1) !important; box-shadow: var(--nx-shadow-1);
+  transition: transform var(--nx-d-panel) var(--nx-ease), border-color var(--nx-d-panel) var(--nx-ease), box-shadow var(--nx-d-panel) var(--nx-ease);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body .hero-module-card:not(.admin-login-modal) { background: var(--nx-glass-1) !important; -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+}
+body .hero-module-card:not(.admin-login-modal)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--nx-d-panel) var(--nx-ease);
+  background: radial-gradient(420px 180px at 20% 0%, color-mix(in srgb, var(--nx-cyan) 20%, transparent), transparent 70%); }
+body .hero-module-card:not(.admin-login-modal)::after { display: none; }
+body .hero-module-card:not(.admin-login-modal):hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--nx-cyan) 60%, transparent) !important; box-shadow: var(--nx-shadow-2); }
+body .hero-module-card:not(.admin-login-modal):hover::before { opacity: 1; }
+body .hero-module-card:not(.admin-login-modal):active { transform: scale(.985); transition-duration: var(--nx-d-micro); }
+body .hero-module-card:not(.admin-login-modal):focus-visible { outline: 2px solid var(--nx-cyan); outline-offset: 3px; }
+body .card-icon-glow { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px; border-radius: 16px; font-size: 0; filter: none; color: var(--nx-cyan);
+  background: color-mix(in srgb, var(--nx-cyan) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nx-cyan) 30%, transparent); }
+body .card-icon-glow svg { width: 26px; height: 26px; }
+body .card-arrow-badge { display: grid; place-items: center; width: 36px; height: 36px; top: 18px; right: 18px; font-size: 0; color: var(--nx-text-muted); background: var(--nx-glass-2); border: 1px solid var(--nx-glass-border); box-shadow: none;
+  transition: transform var(--nx-d-panel) var(--nx-ease), color var(--nx-d-panel) var(--nx-ease); }
+body .card-arrow-badge svg { width: 18px; height: 18px; }
+body .hero-module-card:hover .card-arrow-badge { color: var(--nx-cyan); transform: translate(2px, -2px); }
+body .card-text-block h3 { font: 600 var(--nx-fs-lg)/1.25 var(--nx-font); color: var(--nx-text); margin: 0 0 6px; }
+body .card-text-block p { color: var(--nx-text-muted); font-size: var(--nx-fs-md); line-height: 1.5; margin: 0; }
+body .landing-login-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; font: 600 var(--nx-fs-md)/1 var(--nx-font); color: #04101C; border: 0;
+  background: linear-gradient(135deg, var(--nx-cyan), var(--nx-blue)); box-shadow: 0 6px 20px color-mix(in srgb, var(--nx-cyan) 28%, transparent); transition: transform var(--nx-d-button) var(--nx-ease), box-shadow var(--nx-d-button) var(--nx-ease); }
+body.theme-light .landing-login-btn { color: #fff; }
+body .landing-login-btn:hover { transform: translateY(-1px); }
+body .landing-login-btn:active { transform: scale(.97); }
+body .landing-login-btn svg { width: 16px; height: 16px; }
+/* entrada escalonada de la portada */
+body #landing-hero-overlay .landing-top-bar, body #landing-hero-overlay .hero-title, body #landing-hero-overlay .nx-hero-lead, body #landing-hero-overlay .hero-module-card:not(.admin-login-modal) { animation: nxRise var(--nx-d-screen) var(--nx-ease-out) both; }
+body #landing-hero-overlay .hero-title { animation-delay: 60ms; } body #landing-hero-overlay .nx-hero-lead { animation-delay: 120ms; }
+body #landing-hero-overlay .hero-module-card:nth-of-type(1) { animation-delay: 180ms; } body #landing-hero-overlay .hero-module-card:nth-of-type(2) { animation-delay: 240ms; }
+@media (max-width: 640px) { body .hero-modules-grid { grid-template-columns: 1fr; } body .hero-module-card:not(.admin-login-modal) { min-height: 0; padding: 18px; } .nx-hero-lead { margin-bottom: 24px; } }
+@media (prefers-reduced-motion: reduce) { body #landing-hero-overlay * { animation: none !important; } }
+
+/* Portada: botón «Módulos». En móvil se usa #landingModulesBtn (activa el interruptor por programa) y se oculta el duplicado; en escritorio se usa el interruptor rápido. */
+@media (max-width: 900px) { body.mira-mobile-public-landing .mira-quick-toggle[aria-expanded="false"] { visibility: hidden; } }
+
+/* La hoja móvil heredada vuelve a pintar iconos, flechas y separadores: se neutraliza en la portada */
+@media (max-width: 900px) {
+  body #landing-hero-overlay .hero-module-card:not(.admin-login-modal) { display: block !important; min-height: 0 !important; padding: 18px !important; border-radius: var(--nx-r-lg) !important; box-shadow: var(--nx-shadow-1) !important; }
+  body #landing-hero-overlay .card-icon-glow { width: 48px !important; height: 48px !important; margin: 0 0 12px !important; border-radius: 14px !important; background: color-mix(in srgb, var(--nx-cyan) 12%, transparent) !important; border: 1px solid color-mix(in srgb, var(--nx-cyan) 30%, transparent) !important; box-shadow: none !important; color: var(--nx-cyan) !important; }
+  body #landing-hero-overlay .card-icon-glow::before, body #landing-hero-overlay .card-icon-glow::after, body #landing-hero-overlay .card-text-block::before, body #landing-hero-overlay .card-text-block::after { display: none !important; }
+  body #landing-hero-overlay .card-arrow-badge { width: 36px !important; height: 36px !important; top: 16px !important; right: 16px !important; background: var(--nx-glass-2) !important; border: 1px solid var(--nx-glass-border) !important; box-shadow: none !important; color: var(--nx-text-muted) !important; }
+  body #landing-hero-overlay .card-text-block { padding: 0 !important; border: 0 !important; }
+  body .landing-login-btn { min-height: 44px !important; padding: 0 16px !important; font-size: .9375rem !important; }
+  body .landing-hero-container .brand-pill { font-size: .6875rem !important; letter-spacing: .1em !important; padding: 8px 12px !important; max-width: 100%; }
+  body .hero-title { font-size: clamp(2.2rem, 11vw, 3rem) !important; }
+}
+@media (max-width: 900px) {
+  body .landing-hero-content, body .hero-title, body .nx-hero-lead { margin-bottom: 0 !important; }
+  body .nx-hero-lead { margin-top: 12px !important; font-size: .95rem !important; }
+  body .hero-modules-grid { margin-top: 24px !important; gap: 12px !important; }
+  body #landing-hero-overlay .hero-module-card:not(.admin-login-modal) { padding: 16px !important; }
+  body #landing-hero-overlay .card-icon-glow { width: 44px !important; height: 44px !important; margin-bottom: 10px !important; }
+  body .card-text-block p { font-size: .875rem !important; }
+}
+
+/* ---------- 10. Páginas de cuenta (crear cuenta / nueva contraseña) y formularios ---------- */
+body:has(.signup-wrap), body:has(main.card#resetCard), body:has(#resetForm) {
+  background:
+    radial-gradient(60vw 50vh at 15% 8%, color-mix(in srgb, var(--nx-blue) 24%, transparent), transparent 70%),
+    radial-gradient(55vw 45vh at 90% 0%, color-mix(in srgb, var(--nx-violet) 20%, transparent), transparent 70%),
+    var(--nx-void) !important;
+  color: var(--nx-text); font-family: var(--nx-font);
+}
+body .signup-card, body main.card:has(#resetForm) {
+  background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-xl); box-shadow: var(--nx-shadow-3); color: var(--nx-text);
+  animation: nxPop var(--nx-d-modal) var(--nx-ease-out) both;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body .signup-card, body main.card:has(#resetForm) { background: color-mix(in srgb, var(--nx-panel) 84%, transparent); -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); }
+}
+body .signup-card h1, body main.card h1 { font-family: var(--nx-font); font-weight: 700; letter-spacing: -.02em; color: var(--nx-text); }
+body .signup-card p, body main.card p { color: var(--nx-text-muted); }
+body .signup-card .brand-pill, body main.card .tag { display: inline-flex; padding: 7px 14px; border-radius: 999px; font: 600 var(--nx-fs-xs)/1 var(--nx-font); letter-spacing: .12em; color: var(--nx-cyan);
+  background: color-mix(in srgb, var(--nx-cyan) 10%, transparent); border: 1px solid color-mix(in srgb, var(--nx-cyan) 36%, transparent); box-shadow: none; }
+body .signup-card label, body main.card label { color: var(--nx-text-muted); font-size: var(--nx-fs-sm); font-weight: 600; }
+body .signup-card input, body main.card input {
+  min-height: 48px; padding: 0 14px; font-size: 16px; color: var(--nx-text); background: var(--nx-solid-2); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-sm);
+  transition: border-color var(--nx-d-micro) var(--nx-ease), box-shadow var(--nx-d-micro) var(--nx-ease);
+}
+body .signup-card input:focus, body main.card input:focus { outline: none; border-color: var(--nx-cyan); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-cyan) 28%, transparent); }
+body .signup-card .login-btn, body main.card button[type="submit"], body main.card #resetBtn {
+  min-height: 48px; border: 0; border-radius: var(--nx-r-sm); font: 700 var(--nx-fs-md)/1 var(--nx-font); color: #04101C; background: linear-gradient(135deg, var(--nx-cyan), var(--nx-blue));
+  transition: transform var(--nx-d-button) var(--nx-ease), opacity var(--nx-d-button) var(--nx-ease);
+}
+body .signup-card .login-btn:hover, body main.card button[type="submit"]:hover { transform: translateY(-1px); }
+body .signup-card .login-btn:active, body main.card button[type="submit"]:active { transform: scale(.98); }
+body .signup-card .account-link-btn { min-height: 44px; color: var(--nx-cyan); }
+body .signup-notice { background: var(--nx-glass-2); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-sm); }
+body .signup-secondary a, body main.card .back { color: var(--nx-cyan); }
+body .signup-status.error, body main.card .notice { border-radius: var(--nx-r-sm); }
+@media (prefers-reduced-motion: reduce) { body .signup-card, body main.card:has(#resetForm) { animation: none; } }
+
+/* ---------- 11. Centro de Operaciones: menú lateral y paneles ---------- */
+body.pmu-neomorphic .neo-tactile-sidebar { font-family: var(--nx-font); color: var(--nx-text); background: var(--nx-solid-1) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-xl) !important; box-shadow: var(--nx-shadow-2) !important; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body.pmu-neomorphic .neo-tactile-sidebar { background: color-mix(in srgb, var(--nx-panel) 86%, transparent) !important; -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); } }
+body.pmu-neomorphic .neo-tactile-sidebar .header-titles h1 { font: 700 var(--nx-fs-lg)/1.2 var(--nx-font); letter-spacing: -.01em; color: var(--nx-text); }
+body.pmu-neomorphic .neo-tactile-sidebar .header-titles p { color: var(--nx-text-muted); font-size: var(--nx-fs-xs); }
+body.pmu-neomorphic .neo-tactile-sidebar .section-title { color: var(--nx-text-faint); font: 600 var(--nx-fs-xs)/1 var(--nx-font); letter-spacing: .14em; text-transform: uppercase; border: 0; }
+body.pmu-neomorphic .neo-tactile-sidebar details.custom-dropdown > summary {
+  background: transparent !important; border: 1px solid transparent !important; border-radius: var(--nx-r-sm) !important; box-shadow: none !important; min-height: 48px; color: var(--nx-text);
+  transition: background-color var(--nx-d-micro) var(--nx-ease), border-color var(--nx-d-micro) var(--nx-ease);
+}
+body.pmu-neomorphic .neo-tactile-sidebar details.custom-dropdown > summary:hover { background: var(--nx-glass-1) !important; border-color: var(--nx-glass-border) !important; }
+body.pmu-neomorphic .neo-tactile-sidebar details.custom-dropdown[open] > summary { background: color-mix(in srgb, var(--nx-cyan) 12%, transparent) !important; border-color: color-mix(in srgb, var(--nx-cyan) 34%, transparent) !important; }
+body.pmu-neomorphic .neo-tactile-sidebar .neo-icon { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 10px; border-radius: 10px; font-style: normal; color: var(--nx-cyan);
+  background: color-mix(in srgb, var(--nx-cyan) 10%, transparent); border: 1px solid color-mix(in srgb, var(--nx-cyan) 22%, transparent); }
+body.pmu-neomorphic .neo-tactile-sidebar .neo-icon svg { width: 18px; height: 18px; }
+body.pmu-neomorphic .neo-tactile-sidebar .summary-title { display: inline-flex; align-items: center; font: 600 var(--nx-fs-md)/1.2 var(--nx-font); }
+body.pmu-neomorphic .neo-tactile-sidebar .arrow-icon { color: var(--nx-text-faint); }
+body.pmu-neomorphic .neo-tactile-sidebar .dropdown-content { color: var(--nx-text-muted); }
+
+/* Formularios, paneles y tablas de los módulos */
+body .activity-panel, body .activity-stats-section, body .activity-folder { background: var(--nx-solid-1) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-lg) !important; box-shadow: var(--nx-shadow-1) !important; backdrop-filter: none !important; }
+body .activity-folder { transition: transform var(--nx-d-panel) var(--nx-ease), border-color var(--nx-d-panel) var(--nx-ease); }
+body .activity-folder:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--nx-cyan) 55%, transparent) !important; box-shadow: var(--nx-shadow-2) !important; }
+body .activity-form-grid label { color: var(--nx-text-muted); font-size: var(--nx-fs-sm); font-weight: 600; }
+body .activity-form-grid input, body .activity-form-grid select, body .activity-form-grid textarea, body .activity-search {
+  min-height: 44px; padding: 0 12px; font: 400 16px var(--nx-font); color: var(--nx-text); background: var(--nx-solid-2) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-sm) !important;
+  transition: border-color var(--nx-d-micro) var(--nx-ease), box-shadow var(--nx-d-micro) var(--nx-ease);
+}
+body .activity-form-grid textarea { padding: 10px 12px; }
+body .activity-form-grid input:focus, body .activity-form-grid select:focus, body .activity-form-grid textarea:focus, body .activity-search:focus { border-color: var(--nx-cyan) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-cyan) 28%, transparent) !important; outline: none; }
+body .activity-secondary-btn, body .activity-row-btn { min-height: 40px; border-radius: var(--nx-r-sm) !important; background: var(--nx-glass-2) !important; border: 1px solid var(--nx-glass-border) !important; color: var(--nx-text) !important; transition: border-color var(--nx-d-micro) var(--nx-ease), background-color var(--nx-d-micro) var(--nx-ease); }
+body .activity-secondary-btn:hover, body .activity-row-btn:hover { border-color: var(--nx-cyan) !important; background: var(--nx-glass-1) !important; }
+body .activity-table th { color: var(--nx-text-muted); font-weight: 600; letter-spacing: .06em; background: var(--nx-solid-2); position: sticky; top: 0; }
+body .activity-table td, body .activity-table th { border-bottom-color: var(--nx-glass-border); }
+body .activity-table tbody tr:hover { background: color-mix(in srgb, var(--nx-cyan) 7%, transparent); }
+body .activity-stat-card { background: var(--nx-glass-2) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-md) !important; box-shadow: none !important; }
+body .activity-stat-card strong { font-family: var(--nx-font); }
+body .activities-header h1 { font-family: var(--nx-font); font-weight: 700; letter-spacing: -.025em; }
+body .activity-notice { border-radius: var(--nx-r-sm); }
+body.pmu-neomorphic #mainSidebar .neo-tactile-sidebar, body.pmu-neomorphic #mainSidebar sidebar { background: var(--nx-solid-1) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-xl) !important; box-shadow: var(--nx-shadow-2) !important; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body.pmu-neomorphic #mainSidebar .neo-tactile-sidebar, body.pmu-neomorphic #mainSidebar sidebar { background: color-mix(in srgb, var(--nx-panel) 86%, transparent) !important; } }
+body.pmu-neomorphic #mainSidebar details.custom-dropdown::before, body.pmu-neomorphic #mainSidebar details.custom-dropdown::after,
+body.pmu-neomorphic #mainSidebar details.custom-dropdown > summary::before, body.pmu-neomorphic #mainSidebar details.custom-dropdown > summary::after { display: none !important; }
+body.pmu-neomorphic #mainSidebar details.custom-dropdown, body.pmu-neomorphic #mainSidebar details.custom-dropdown[open] { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+body.pmu-neomorphic #mainSidebar .sidebar-header { background: transparent !important; border-bottom: 1px solid var(--nx-glass-border) !important; }
+body.pmu-neomorphic #mainSidebar details.custom-dropdown > summary { background: transparent !important; }
+body.pmu-neomorphic #mainSidebar details.custom-dropdown > summary:hover { background: var(--nx-glass-1) !important; }
+body.pmu-neomorphic #mainSidebar details.custom-dropdown[open] > summary { background: color-mix(in srgb, var(--nx-cyan) 12%, transparent) !important; }
+body.pmu-neomorphic #mainSidebar details.custom-dropdown, body.pmu-neomorphic #mainSidebar details.custom-dropdown > summary, body.pmu-neomorphic #mainSidebar .summary-title { background-image: none !important; }
+
+/* ---------- 12. Menú superior de módulos (escritorio) ---------- */
+.nx-topbar { left: 16px; right: 16px; max-width: none; gap: 12px; min-height: 56px; padding: 6px 10px 6px 8px; }
+.nx-home { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--nx-glass-border); background: var(--nx-glass-2); color: var(--nx-text); cursor: pointer; transition: border-color var(--nx-d-micro) var(--nx-ease), color var(--nx-d-micro) var(--nx-ease); }
+.nx-home:hover { border-color: var(--nx-cyan); color: var(--nx-cyan); } .nx-home svg { width: 20px; height: 20px; }
+.nx-brand { display: flex; flex-direction: column; gap: 2px; flex: none; min-width: 0; max-width: 220px; line-height: 1.1; }
+.nx-brand strong { font: 700 var(--nx-fs-md)/1.1 var(--nx-font); letter-spacing: -.01em; white-space: nowrap; }
+.nx-brand .nx-crumbs { flex: none; } .nx-brand .nx-crumbs ol { font-size: var(--nx-fs-xs); gap: 6px; }
+.nx-brand .nx-crumbs li:last-child { max-width: 150px; text-overflow: ellipsis; overflow: hidden; }
+.nx-modnav { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 2px 4px; }
+.nx-modnav::-webkit-scrollbar { display: none; }
+.nx-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--nx-text-muted); font: 600 var(--nx-fs-sm)/1 var(--nx-font); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--nx-d-micro) var(--nx-ease), color var(--nx-d-micro) var(--nx-ease), border-color var(--nx-d-micro) var(--nx-ease); }
+.nx-chip svg { width: 18px; height: 18px; flex: none; color: var(--nx-cyan); }
+.nx-chip:hover { background: var(--nx-glass-1); color: var(--nx-text); }
+.nx-chip.is-active { color: var(--nx-text); background: color-mix(in srgb, var(--nx-cyan) 14%, transparent); border-color: color-mix(in srgb, var(--nx-cyan) 38%, transparent); }
+
+@media (max-width: 1100px) { .nx-brand { display: none; } .nx-top-search span, .nx-top-search kbd { display: none; } }
+
+/* El rail lateral deja de verse; sus paneles flotantes se anclan bajo la barra superior */
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar { visibility: hidden !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; pointer-events: none !important; }
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout { visibility: hidden; }
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible { visibility: visible !important; pointer-events: auto !important; top: 64px !important; left: 0 !important; width: min(380px, calc(100vw - 32px)) !important; max-width: min(380px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 140px) !important;
+  background: var(--nx-solid-1) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-lg) !important; box-shadow: var(--nx-shadow-3) !important; clip-path: none !important; transform: none !important; }
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout { transition: opacity var(--nx-d-menu) var(--nx-ease) !important; clip-path: none !important; transform: none !important; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible { background: color-mix(in srgb, var(--nx-panel) 90%, transparent) !important; -webkit-backdrop-filter: blur(22px) saturate(140%) !important; backdrop-filter: blur(22px) saturate(140%) !important; } }
+/* Tarjeta de metas: abajo a la izquierda, compacta */
+body.nx-topnav-on #adminDashboardCard { left: 16px !important; bottom: 16px !important; top: auto !important; width: 300px; border-radius: var(--nx-r-lg) !important; border: 1px solid var(--nx-glass-border) !important; background: var(--nx-solid-1) !important; box-shadow: var(--nx-shadow-1) !important; }
+
+/* ---------- 13. Dinamismo del título y de las tarjetas ---------- */
+body .hero-title { font-weight: 800; letter-spacing: -.035em; text-transform: uppercase; text-shadow: 0 0 40px color-mix(in srgb, var(--nx-blue) 35%, transparent); animation: nxRise var(--nx-d-screen) var(--nx-ease-out) both, nxBreath 6s ease-in-out 1s infinite; }
+body .hero-title-cyan { background: linear-gradient(100deg, var(--nx-cyan), var(--nx-blue) 40%, var(--nx-violet) 60%, var(--nx-cyan)); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: none; text-shadow: none; animation: nxShine 7s linear infinite; }
+@keyframes nxShine { from { background-position: 0% 0 } to { background-position: -220% 0 } }
+@keyframes nxBreath { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+.hero-module-card:not(.admin-login-modal)::before, .activity-folder::before { background: radial-gradient(260px 200px at var(--mx, 30%) var(--my, 0%), color-mix(in srgb, var(--nx-cyan) 22%, transparent), transparent 70%) !important; }
+.activity-folder { position: relative; overflow: hidden; }
+.activity-folder::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--nx-d-panel) var(--nx-ease); }
+.activity-folder:hover::before { opacity: 1; }
+/* Aurora ambiental lenta (solo transform; se detiene con movimiento reducido o en móvil) */
+body #landing-hero-overlay { position: relative; }
+@media (min-width: 901px) {
+  body #landing-hero-overlay::after { display: block !important; content: ""; position: absolute; left: 50%; top: -20%; width: 70vmax; height: 70vmax; margin-left: -35vmax; z-index: -1; pointer-events: none; height: 70vmax; bottom: auto;
+    background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--nx-cyan) 14%, transparent), transparent 35%, color-mix(in srgb, var(--nx-violet) 14%, transparent), transparent 70%); filter: blur(60px); border-radius: 50%; animation: nxSpin 60s linear infinite; }
+}
+@keyframes nxSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { body .hero-title, body .hero-title-cyan, body #landing-hero-overlay::after { animation: none !important; } }
+@media (max-width: 900px) { body .hero-title-cyan { animation-duration: 9s; } }
+
+/* Botón «Módulos» y panel rápido de la portada con el mismo lenguaje de la barra superior */
+body .mira-quick-toggle { min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); color: var(--nx-text); font: 600 var(--nx-fs-md)/1 var(--nx-font); box-shadow: var(--nx-shadow-1); transition: border-color var(--nx-d-micro) var(--nx-ease), transform var(--nx-d-button) var(--nx-ease); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body .mira-quick-toggle { background: var(--nx-glass-1); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); } }
+body .mira-quick-toggle:hover { border-color: var(--nx-cyan); } body .mira-quick-toggle:active { transform: scale(.97); }
+body .mira-quick-toggle-icon { color: var(--nx-cyan); }
+body .mira-quick-panel { background: var(--nx-solid-1); border: 1px solid var(--nx-glass-border); border-radius: var(--nx-r-lg); box-shadow: var(--nx-shadow-3); }
+body .mira-quick-item { min-height: 48px; border-radius: var(--nx-r-sm); background: var(--nx-glass-2); }
+body .mira-quick-item:hover:not(:disabled) { border-color: var(--nx-cyan); background: color-mix(in srgb, var(--nx-cyan) 10%, transparent); }
+
+/* ---------- 14. Estructura común de formularios ----------
+   Rejilla de 2 columnas en escritorio (1 en móvil), campos alineados por la base, campos largos y avisos a ancho completo,
+   y botones con ancho natural (nunca estirados a toda la fila en pantallas grandes). */
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; align-items: start; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .concejal-field { margin: 8px 0; min-width: 0; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > :is(.concejal-mini-map-wrap, .activity-actions, .activity-notice, h2, h3, h4, p, fieldset, .concejal-field:has(textarea), .full) { grid-column: 1 / -1; }
+body .activity-form-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); align-items: end; gap: 16px 20px; }
+body .activity-form-grid > label { margin: 0; min-width: 0; }
+body .activity-form-grid > .activity-lookup-btn, body .activity-public-lookup button { min-height: 44px; width: 100%; align-self: end; }
+body .activity-public-form { align-items: end; }
+body .activity-actions, body .activity-public-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+body .activity-actions > button, body .activity-public-actions > button, body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) .login-btn {
+  flex: 0 0 auto; width: auto !important; min-width: 180px; max-width: 100%; min-height: 46px; padding: 0 24px; border-radius: var(--nx-r-sm); font: 700 var(--nx-fs-md)/1 var(--nx-font);
+}
+body .activity-actions > button.login-btn, body .activity-public-actions > button:not(.secondary), body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) .login-btn { color: #04101C; border: 0; background: linear-gradient(135deg, var(--nx-cyan), var(--nx-blue)); }
+body.theme-light .activity-actions > button.login-btn, body.theme-light .activity-public-actions > button:not(.secondary) { color: #fff; }
+body .activity-public-actions > button:disabled { opacity: .55; }
+body .activity-public-actions > button.secondary { background: var(--nx-glass-2); color: var(--nx-text); border: 1px solid var(--nx-glass-border); }
+body .concejal-field input, body .concejal-field textarea, body .concejal-field select, body .pqrs-form-grid :is(input, select, textarea), body .activity-public-form :is(input:not([type=checkbox]), select) {
+  min-height: 44px; font: 400 16px var(--nx-font); color: var(--nx-text); background: var(--nx-solid-2) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-sm) !important; box-sizing: border-box;
+}
+body .concejal-field textarea, body .pqrs-form-grid textarea { min-height: 96px; }
+body :is(.concejal-field, .pqrs-form-grid, .activity-public-form) :is(input, select, textarea):focus { border-color: var(--nx-cyan) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-cyan) 28%, transparent) !important; outline: none; }
+body .pqrs-form-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 20px; align-items: start; }
+@media (max-width: 760px) {
+  body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) { grid-template-columns: 1fr; }
+  body .activity-actions > button, body .activity-public-actions > button { flex: 1 1 100%; }
+}
+/* Orden visual: campos cortos en pareja, texto largo debajo, luego mapa, acciones y avisos */
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .concejal-field:has(textarea) { order: 1; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .concejal-mini-map-wrap { order: 2; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .activity-actions { order: 3; }
+body :is(#concejalActivityForm, #concejalCommitmentForm, #concejalPersonForm) > .activity-notice { order: 4; }
+
+/* ---------- 15. Actividades: carpetas y archivos ---------- */
+body .activity-folders-grid, body #activitiesFolders { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-items: stretch; }
+body .activity-folder, body .activity-file-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; min-height: 0; text-align: left; border-radius: var(--nx-r-lg); }
+body .activity-file-card { background: var(--nx-glass-2) !important; border: 1px dashed var(--nx-glass-border) !important; color: var(--nx-text); cursor: pointer; transition: border-color var(--nx-d-panel) var(--nx-ease), transform var(--nx-d-panel) var(--nx-ease); }
+body .activity-file-card:hover { border-color: var(--nx-success) !important; transform: translateY(-3px); }
+body .activity-file-card .file-type { margin-top: auto; color: var(--nx-success); font: 700 var(--nx-fs-xs)/1 var(--nx-font); letter-spacing: .1em; }
+body .folder-icon, body .file-icon, body .empty-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 14px; font-size: 0; }
+body .folder-icon { color: var(--nx-cyan); background: color-mix(in srgb, var(--nx-cyan) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nx-cyan) 28%, transparent); }
+body .file-icon { color: var(--nx-success); background: color-mix(in srgb, var(--nx-success) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nx-success) 28%, transparent); }
+body .empty-icon { color: var(--nx-text-muted); background: var(--nx-glass-2); border: 1px solid var(--nx-glass-border); width: 56px; height: 56px; }
+body .folder-icon svg, body .file-icon svg { width: 26px; height: 26px; } body .empty-icon svg { width: 28px; height: 28px; }
+body .activity-row-btn svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+body .activity-folder-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+body .activity-state-pill { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font: 600 var(--nx-fs-xs)/1 var(--nx-font); }
+body .activity-state-pill.active { color: var(--nx-success); background: color-mix(in srgb, var(--nx-success) 14%, transparent); border: 1px solid color-mix(in srgb, var(--nx-success) 32%, transparent); }
+body .activity-state-pill.closed { color: var(--nx-text-muted); background: var(--nx-glass-2); border: 1px solid var(--nx-glass-border); }
+body .activity-state-pill.cancelled { color: var(--nx-danger); background: color-mix(in srgb, var(--nx-danger) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nx-danger) 30%, transparent); }
+body .activities-header { background: var(--nx-solid-1) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: var(--nx-r-xl) !important; box-shadow: var(--nx-shadow-1) !important; }
+body .activities-header h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); background: linear-gradient(100deg, var(--nx-cyan), var(--nx-blue) 60%, var(--nx-violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+body .activity-mobile-tabs, body .activity-tabs { background: var(--nx-glass-2) !important; border: 1px solid var(--nx-glass-border) !important; border-radius: 999px !important; padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+body .activity-mobile-tab { min-height: 40px; border-radius: 999px !important; background: transparent !important; border: 1px solid transparent !important; color: var(--nx-text-muted) !important; box-shadow: none !important; transition: background-color var(--nx-d-micro) var(--nx-ease), color var(--nx-d-micro) var(--nx-ease); }
+body .activity-mobile-tab.active, body .activity-mobile-tab[aria-selected="true"] { background: color-mix(in srgb, var(--nx-cyan) 16%, transparent) !important; color: var(--nx-text) !important; border-color: color-mix(in srgb, var(--nx-cyan) 40%, transparent) !important; }
+body .activity-folder .folder-icon, body .activity-file-card .file-icon { width: 48px !important; height: 48px !important; align-self: flex-start; flex: none; margin: 0 0 8px !important; }
+
+/* =====================================================================
+   16. Estilo "Halora" — paleta petróleo/cian, píldoras flotantes, tarjetas con tiles internos
+   (referencia visual: concepto de dashboard "Halora" de Felvra; se reinterpreta, no se copia texto ni marca)
+   ===================================================================== */
+:root, body.theme-dark {
+  /* Paleta MIRA: azul de marca #022EDA (color de tema de partidomira.com) y su escala; vidrio sobre el mapa */
+  --mira-blue: #022EDA; --mira-blue-hi: #4F7BFF; --mira-blue-soft: #8FAEFF; --mira-blue-ink: #020B33;
+  --nx-void: #020B33; --nx-midnight: #04134F; --nx-panel: #081B6B; --nx-surface: #0E2A9C;
+  --nx-cyan: #6F96FF; --nx-blue: #022EDA; --nx-violet: #A7B8FF; --nx-success: #6FE0B4;
+  --nx-text: #EEF3FF; --nx-text-muted: #A3B4E6; --nx-text-faint: #7387C4;
+  --nx-glass-1: rgba(6,24,96,.62); --nx-glass-2: rgba(255,255,255,.05);
+  --nx-glass-border: rgba(160,185,255,.16); --nx-solid-1: #081B6B; --nx-solid-2: #04134F;
+  --nx-r-lg: 26px; --nx-r-xl: 30px; --nx-hl-inset: inset 0 1px 0 rgba(255,255,255,.09);
+  --nx-spring: cubic-bezier(.2,.9,.25,1.06);
+  /* variables del CSS heredado, para que todo el sitio tome la misma paleta */
+  --primary-blue: #022EDA; --deep-blue: #0220A0; --cyan-glow: #6F96FF; --cyan-tactile: #8FAEFF;
+  --bg-main: #020B33; --bg-secondary: #04134F; --neo-glass-bg: rgba(6,24,96,.5); --neo-border-glow: rgba(111,150,255,.4);
+  --shadow-cyan-glow: 0 0 30px rgba(111,150,255,.3); --text-muted: #A3B4E6;
+  --mira-dd-bg: rgba(4,19,79,.96); --mira-dd-bg-hover: rgba(14,42,156,.7); --mira-dd-border: rgba(111,150,255,.6); --mira-dd-muted: #A3B4E6;
+  --mtt-glass-panel: rgba(6,24,96,.62); --mtt-glass-panel-strong: rgba(4,19,79,.8); --mtt-glass-border: rgba(160,185,255,.2);
+}
+/* Fondo = el mapa: tono petróleo + viñeta inferior como en el video */
+body.nx-topnav-on #map .leaflet-tile-pane { filter: saturate(.7) hue-rotate(18deg) brightness(.7) contrast(1.05); }
+body.nx-topnav-on #map::after { content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(2,11,51,.55) 100%), linear-gradient(180deg, rgba(2,11,51,.55) 0, transparent 22%, transparent 62%, rgba(2,11,51,.7) 100%); }
+body.nx-topnav-on { background-color: #020B33; }
+
+/* Barra superior: piezas flotantes independientes (sin contenedor único) */
+.nx-topbar { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0; gap: 12px; min-height: 52px; }
+.nx-topbar > .nx-home, .nx-brand, .nx-modnav, .nx-top-search, .nx-conn, .nx-roundbtn, .nx-profile { background: rgba(4,19,79,.78); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-hl-inset), 0 10px 28px rgba(0,0,0,.28); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nx-topbar > .nx-home, .nx-brand, .nx-modnav, .nx-top-search, .nx-conn, .nx-roundbtn, .nx-profile { -webkit-backdrop-filter: blur(20px) saturate(130%); backdrop-filter: blur(20px) saturate(130%); background: rgba(4,19,79,.6); }
+}
+.nx-topbar > .nx-home { width: 52px; height: 52px; border-radius: 18px; color: var(--nx-cyan); }
+.nx-brand { height: 52px; padding: 0 18px; border-radius: 999px; justify-content: center; }
+.nx-modnav { flex: none; height: 52px; padding: 5px; border-radius: 999px; gap: 2px; margin: 0 auto 0 0; max-width: calc(100% - 640px); }
+.nx-chip { min-height: 42px; border-radius: 999px; transition: background-color 240ms var(--nx-ease), color 240ms var(--nx-ease), transform 240ms var(--nx-spring); }
+.nx-chip:hover { transform: translateY(-1px); }
+.nx-chip.is-active { background: linear-gradient(180deg, #6f96ff, var(--nx-cyan)); color: #fff; box-shadow: 0 6px 18px rgba(111,150,255,.35); animation: nxChipIn 360ms var(--nx-spring) both; }
+.nx-chip.is-active svg { color: #fff; }
+@keyframes nxChipIn { from { transform: scale(.9); opacity: .6; } to { transform: none; opacity: 1; } }
+.nx-top-search { flex: 1 1 260px; max-width: 420px; height: 52px; border-radius: 999px; padding: 0 16px; color: var(--nx-text-muted); }
+.nx-top-search:hover { border-color: rgba(111,150,255,.5); }
+.nx-top-search .nx-cmdk-kbd { margin-left: auto; }
+.nx-conn { height: 52px; padding: 0 16px; border-radius: 999px; }
+.nx-roundbtn { position: relative; display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; color: var(--nx-text); cursor: pointer; transition: transform 240ms var(--nx-spring), border-color 160ms var(--nx-ease); }
+.nx-roundbtn:hover { transform: translateY(-1px); border-color: rgba(111,150,255,.5); } .nx-roundbtn svg { width: 22px; height: 22px; }
+.nx-roundbtn.sm { width: 40px; height: 40px; border-radius: 14px; }
+.nx-bell-dot { position: absolute; top: 12px; right: 13px; width: 11px; height: 11px; border-radius: 50%; background: var(--nx-cyan); box-shadow: 0 0 0 3px #04134F, 0 0 12px var(--nx-cyan); animation: nxPulse 2s ease-in-out infinite; }
+.nx-profile { display: flex; align-items: center; gap: 12px; height: 52px; padding: 5px 20px 5px 5px; border-radius: 999px; color: var(--nx-text); cursor: pointer; font-family: var(--nx-font); text-align: left; transition: border-color 160ms var(--nx-ease); }
+.nx-profile:hover { border-color: rgba(111,150,255,.5); }
+.nx-avatar { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #FFFFFF, #B9CBFF 55%, #6F96FF); color: #031260; font: 700 14px/1 var(--nx-font); letter-spacing: .02em; }
+.nx-avatar.sm { width: 36px; height: 36px; font-size: 12px; }
+.nx-prof-txt { display: flex; flex-direction: column; line-height: 1.2; } .nx-prof-txt strong { font: 600 15px var(--nx-font); max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nx-prof-txt small { color: var(--nx-text-muted); font-size: 12px; }
+.nx-bellwrap, .nx-profwrap { position: relative; flex: none; }
+.nx-pop { position: absolute; top: calc(100% + 10px); right: 0; width: 340px; padding: 14px; border-radius: 22px; background: rgba(4,19,79,.96); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-hl-inset), 0 24px 60px rgba(0,0,0,.45); z-index: 5; animation: nxPanelIn 280ms var(--nx-spring) both; transform-origin: top right; }
+.nx-pop[hidden] { display: none; }
+.nx-profmenu { width: 260px; }
+.nx-pop-h { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 10px; font-size: 15px; }
+.nx-pop-link { background: none; border: 0; color: var(--nx-cyan); font: 600 13px var(--nx-font); cursor: pointer; padding: 4px 6px; border-radius: 8px; } .nx-pop-link:hover { background: rgba(111,150,255,.1); }
+.nx-pop-empty { margin: 0; padding: 18px 6px; text-align: center; color: var(--nx-text-muted); font-size: 14px; }
+.nx-note { display: grid; grid-template-columns: 10px 1fr auto; gap: 12px; align-items: start; padding: 11px 8px; border-radius: 14px; } .nx-note:hover { background: var(--nx-glass-2); }
+.nx-note strong { display: block; font-size: 14px; } .nx-note small { color: var(--nx-text-muted); font-size: 12.5px; } .nx-note time { color: var(--nx-text-faint); font-size: 12px; }
+.nx-note-ic { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--nx-cyan); } .nx-note-warn { background: var(--nx-warning); } .nx-note-ok { background: var(--nx-success); }
+.nx-profmenu-id { padding: 6px 8px 12px; border-bottom: 1px solid var(--nx-glass-border); margin-bottom: 8px; display: flex; flex-direction: column; gap: 2px; } .nx-profmenu-id small { color: var(--nx-text-muted); word-break: break-all; }
+.nx-pm-logout { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: none; color: var(--nx-text); font: 600 14px var(--nx-font); cursor: pointer; } .nx-pm-logout:hover { background: rgba(255,122,138,.12); color: #FFB3BC; } .nx-pm-logout svg { width: 18px; height: 18px; }
+@keyframes nxPanelIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* Apertura de módulos: entran con el mismo resorte, y se ven como tarjetas Halora */
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible { animation: nxPanelIn 340ms var(--nx-spring) both; border-radius: 28px !important; border: 1px solid var(--nx-glass-border) !important; box-shadow: var(--nx-hl-inset), 0 28px 70px rgba(0,0,0,.45) !important; top: 80px !important; }
+body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible { background: rgba(4,19,79,.9) !important; }
+
+/* Panel Resumen (dashboard sobre el mapa) */
+.nx-resumen { position: fixed; top: 84px; right: 16px; bottom: 16px; width: 392px; z-index: var(--nx-z1); display: flex; flex-direction: column; padding: 18px; border-radius: 30px; overflow: hidden; color: var(--nx-text); font-family: var(--nx-font);
+  background: linear-gradient(180deg, rgba(14,42,156,.55), rgba(3,15,66,.82)); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-hl-inset), 0 30px 80px rgba(0,0,0,.45); animation: nxPanelIn 460ms var(--nx-spring) both; transition: transform 360ms var(--nx-spring), opacity 240ms var(--nx-ease); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nx-resumen { -webkit-backdrop-filter: blur(24px) saturate(130%); backdrop-filter: blur(24px) saturate(130%); } }
+.nx-resumen[hidden] { display: none; }
+.nx-resumen > header { display: flex; justify-content: space-between; align-items: center; margin: 2px 2px 14px; } .nx-resumen h2 { margin: 0; font: 500 24px var(--nx-font); letter-spacing: -.01em; }
+.nx-resumen .nx-roundbtn.sm { color: var(--nx-text-muted); background: rgba(255,255,255,.05); border-radius: 13px; width: 40px; height: 40px; }
+.nx-resumen .nx-roundbtn svg { width: 18px; height: 18px; transition: transform 300ms var(--nx-spring); }
+.nx-resumen.is-collapsed { transform: translateX(calc(100% - 78px)); bottom: auto; height: 76px; width: 392px; } .nx-resumen.is-collapsed .nx-rs-body { opacity: 0; pointer-events: none; } .nx-resumen.is-collapsed .nx-roundbtn svg { transform: rotate(180deg); }
+.nx-resumen.is-collapsed h2 { opacity: 0; }
+.nx-rs-body { flex: 1; overflow-y: auto; margin: 0 -6px; padding: 0 6px 6px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+.nx-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.nx-tile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 118px; padding: 14px 16px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.07); box-shadow: var(--nx-hl-inset); animation: nxRise 520ms var(--nx-spring) both; }
+.nx-tile:nth-child(2) { animation-delay: 60ms; } .nx-tile:nth-child(3) { animation-delay: 120ms; } .nx-tile:nth-child(4) { animation-delay: 180ms; }
+.nx-tile-l { color: var(--nx-text-muted); font-size: 14px; } .nx-tile strong { font: 500 38px/1 var(--nx-font); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.nx-pill { align-self: flex-start; margin-top: auto; padding: 4px 11px; border-radius: 999px; background: rgba(111,150,255,.13); color: var(--nx-cyan); font: 600 12px var(--nx-font); font-style: normal; white-space: nowrap; }
+.nx-pill-active { background: rgba(111,224,180,.14); color: var(--nx-success); } .nx-pill-cancelled { background: rgba(255,122,138,.13); color: #FF9AA6; } .nx-pill-finished { background: rgba(111,150,255,.13); color: var(--nx-cyan); } .nx-pill-other { background: rgba(255,255,255,.07); color: var(--nx-text-muted); }
+.nx-tile-gauge { align-items: center; padding-bottom: 8px; } .nx-tile-gauge .nx-tile-l { align-self: flex-start; }
+.nx-gauge { width: 100%; max-width: 150px; margin-top: 2px; } .nx-g-ticks line { stroke: rgba(255,255,255,.28); stroke-width: 1.4; stroke-linecap: round; }
+.nx-g-track, .nx-g-val { fill: none; stroke-width: 11; stroke-linecap: round; } .nx-g-track { stroke: rgba(255,255,255,.1); } .nx-g-val { stroke: var(--nx-cyan); filter: drop-shadow(0 0 6px rgba(111,150,255,.5)); animation: nxGauge 1.1s var(--nx-spring) .2s both; }
+@keyframes nxGauge { from { stroke-dashoffset: var(--len); } }
+.nx-g-num { margin-top: -34px; text-align: center; line-height: 1; } .nx-g-num strong { font: 500 26px var(--nx-font); } .nx-g-num small { display: block; margin-top: 3px; color: var(--nx-text-muted); font-size: 10px; letter-spacing: .12em; }
+.nx-rs-card { margin-bottom: 14px; padding: 16px; border-radius: 24px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018)); border: 1px solid rgba(255,255,255,.07); box-shadow: var(--nx-hl-inset); animation: nxRise 520ms var(--nx-spring) .2s both; }
+.nx-rs-card h3 { margin: 0; font: 500 19px var(--nx-font); } .nx-rs-card p { margin: 3px 0 0; color: var(--nx-text-muted); font-size: 13px; }
+.nx-bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; align-items: end; height: 150px; margin-top: 14px; }
+.nx-bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 6px; font-size: 10px; color: var(--nx-text-faint); }
+.nx-bar i { display: block; width: 100%; max-width: 14px; height: var(--h); border-radius: 999px; background: linear-gradient(180deg, #D4DEE4, rgba(255,255,255,.18)); transform-origin: bottom; animation: nxGrow 700ms var(--nx-spring) calc(var(--i) * 45ms + 250ms) both; }
+.nx-bar:last-child i, .nx-bar:hover i { background: linear-gradient(180deg, #C9D8FF, var(--nx-cyan) 40%, #022EDA); box-shadow: 0 0 14px rgba(111,150,255,.45); }
+@keyframes nxGrow { from { transform: scaleY(.02); opacity: 0; } }
+.nx-recent { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); } .nx-recent:first-of-type { margin-top: 10px; }
+.nx-recent strong { display: block; font: 600 14px var(--nx-font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; } .nx-recent small { color: var(--nx-text-muted); font-size: 12px; } .nx-recent .nx-pill { margin: 0; }
+.nx-skel { height: 118px; margin-bottom: 12px; border-radius: 22px; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.09), rgba(255,255,255,.04)); background-size: 200% 100%; animation: nxShimmer 1.4s linear infinite; } .nx-skel.tall { height: 200px; }
+@keyframes nxShimmer { to { background-position: -200% 0; } }
+@media (max-width: 1280px) { .nx-resumen { width: 340px; } .nx-conn { display: none; } .nx-prof-txt small { display: none; } }
+@media (max-width: 1100px) { .nx-resumen { display: none; } .nx-brand { display: none; } }
+@media (max-width: 900px) { .nx-resumen { display: none !important; } }
+
+/* Botones y campos con el lenguaje del video: píldora cian con texto oscuro / vidrio oscuro */
+.nx-btn, body .primary-btn, body button.login-btn { border-radius: 999px; }
+.nx-btn--primary { background: linear-gradient(180deg, #6f96ff, var(--nx-cyan)); color: #052431; box-shadow: 0 8px 22px rgba(111,150,255,.28); }
+.nx-btn--primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.nx-input, body input[type="text"], body input[type="search"], body select, body textarea { border-radius: 16px; }
+
+/* Tablas: contenedor redondeado, cabecera discreta, filas con acento cian al pasar el cursor */
+.nx-table-host, .nx-table, body #databaseExplorer .table-wrap, body .activity-table-wrap, body .data-table-wrap { border-radius: 24px; border: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018)); box-shadow: var(--nx-hl-inset); }
+.nx-table th, body #databaseExplorer table th, body .activity-table th { font: 600 11.5px var(--nx-font); letter-spacing: .08em; text-transform: uppercase; color: var(--nx-text-muted); background: rgba(255,255,255,.035); border-bottom: 1px solid rgba(255,255,255,.08); }
+.nx-table td, body #databaseExplorer table td, body .activity-table td { border-bottom: 1px solid rgba(255,255,255,.05); }
+.nx-table tbody tr, body #databaseExplorer table tbody tr, body .activity-table tbody tr { transition: background-color 160ms var(--nx-ease), box-shadow 160ms var(--nx-ease); }
+.nx-table tbody tr:hover, body #databaseExplorer table tbody tr:hover, body .activity-table tbody tr:hover { background: rgba(111,150,255,.07); box-shadow: inset 3px 0 0 var(--nx-cyan); }
+
+@media (prefers-reduced-motion: reduce) { .nx-resumen, .nx-pop, .nx-tile, .nx-rs-card, .nx-bar i, .nx-g-val, .nx-chip.is-active, .nx-bell-dot, body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible { animation: none !important; } .nx-chip, .nx-roundbtn { transition: none; } }
+
+/* Control segmentado (año), valores de barras y fuente del resumen */
+.nx-seg { display: inline-flex; padding: 3px; margin-left: auto; margin-right: 10px; border-radius: 999px; background: rgba(2,11,51,.6); border: 1px solid var(--nx-glass-border); }
+.nx-seg button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--nx-text-muted); font: 600 13px var(--nx-font); cursor: pointer; transition: background-color 200ms var(--nx-ease), color 200ms var(--nx-ease); }
+.nx-seg button[aria-pressed="true"] { background: linear-gradient(180deg, #5C86FF, #022EDA); color: #fff; box-shadow: 0 4px 14px rgba(2,46,218,.45); }
+.nx-resumen h2 { font-size: 20px; }
+.nx-bar b { font: 600 10px var(--nx-font); color: var(--nx-text-muted); font-variant-numeric: tabular-nums; }
+.nx-rs-src { margin: 4px 6px 8px; color: var(--nx-text-faint); font-size: 11.5px; line-height: 1.4; }
+.nx-resumen.is-collapsed .nx-seg { display: none; }
+
+/* =====================================================================
+   17. Paneles flotantes con el lenguaje del video: ficha de puesto/barrio, popups del mapa, diálogos
+   ===================================================================== */
+.nx-ico { width: 1.1em; height: 1.1em; flex: none; vertical-align: -.15em; }
+body .floating-puesto-card { top: 84px !important; bottom: 16px !important; right: 16px !important; width: min(392px, calc(100vw - 32px)); max-height: none !important; padding: 0 !important; border-radius: 30px !important; border: 1px solid var(--nx-glass-border) !important;
+  background: linear-gradient(180deg, rgba(14,42,156,.5), rgba(3,15,66,.86)) !important; box-shadow: var(--nx-hl-inset), 0 30px 80px rgba(0,0,0,.5) !important; overflow: hidden !important; display: flex; flex-direction: column; animation: nxPanelIn 420ms var(--nx-spring) both; }
+body .floating-puesto-card.hidden { display: none !important; animation: none; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { body .floating-puesto-card { -webkit-backdrop-filter: blur(26px) saturate(135%) !important; backdrop-filter: blur(26px) saturate(135%) !important; } }
+body .floating-puesto-card #floatingWidgetContent { overflow-y: auto; padding: 0 20px 20px; flex: 1; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+body .floating-puesto-card .dash-header { margin: 0 -20px 16px; padding: 22px 64px 18px 20px; background: radial-gradient(120% 140% at 0 0, rgba(79,123,255,.55), rgba(2,46,218,.18) 55%, transparent), linear-gradient(180deg, rgba(255,255,255,.05), transparent); border-bottom: 1px solid rgba(255,255,255,.07); }
+body .floating-puesto-card .dash-title-group { padding-right: 0; }
+body .floating-puesto-card .dash-title-group h3 { font: 500 22px/1.2 var(--nx-font) !important; letter-spacing: -.01em; margin-bottom: 10px; }
+body .floating-puesto-card .dash-badge { background: rgba(111,150,255,.16); border: 0; color: #CFDBFF !important; padding: 5px 12px; font-weight: 700; letter-spacing: .06em; margin: 0 6px 4px 0; }
+body .floating-puesto-card .floating-close-btn { position: absolute; top: 16px; right: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 14px !important; border: 1px solid var(--nx-glass-border) !important; background: rgba(2,11,51,.55) !important; color: var(--nx-text) !important; font-size: 15px; display: grid; place-items: center; cursor: pointer; transition: transform 200ms var(--nx-spring), border-color 160ms var(--nx-ease); }
+body .floating-puesto-card .floating-close-btn:hover { transform: rotate(90deg); border-color: var(--nx-cyan) !important; }
+body .floating-puesto-card .dash-circles-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+body .floating-puesto-card .dash-circle-item { padding: 12px 6px; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.07); box-shadow: var(--nx-hl-inset); text-align: center; transition: transform 240ms var(--nx-spring), border-color 160ms var(--nx-ease); }
+body .floating-puesto-card .dash-circle-item:hover { transform: translateY(-2px); border-color: rgba(111,150,255,.5); }
+body .floating-puesto-card .dash-circle-ring { width: auto; height: auto; border: 0 !important; background: none !important; box-shadow: none !important; }
+body .floating-puesto-card .dash-circle-ring span { font: 500 28px/1.1 var(--nx-font) !important; font-variant-numeric: tabular-nums; }
+body .floating-puesto-card .dash-circle-item.active .dash-circle-ring span { color: var(--nx-cyan) !important; }
+body .floating-puesto-card .dash-circle-item small { color: var(--nx-text-muted); font-size: 12px; }
+body .floating-puesto-card .dash-divider { background: rgba(255,255,255,.07); margin: 14px 0; }
+body .floating-puesto-card .dash-info-item .dash-icon, body .floating-puesto-card .dash-section-title .dash-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: rgba(111,150,255,.14); color: var(--nx-cyan); font-size: 18px; }
+body .floating-puesto-card .dash-section-title { display: flex; align-items: center; gap: 10px; font: 600 15px var(--nx-font); }
+body .floating-puesto-card .electoral-year-result, body .floating-puesto-card .electoral-mesa-details { border-radius: 18px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.035); }
+body .floating-puesto-card .electoral-post-kpis > div { border-radius: 16px; background: rgba(255,255,255,.05); }
+body .floating-puesto-card .dash-bar-fill, body .floating-puesto-card .dash-progress-row .dash-bar-fill { background: linear-gradient(90deg, #4F7BFF, #8FAEFF) !important; border-radius: 999px; }
+body .floating-puesto-card .excel-download-btn, body .floating-puesto-card .excel-download-btn:hover { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 14px; border: 0 !important; border-radius: 999px !important; background: linear-gradient(180deg, #5C86FF, #022EDA) !important; color: #fff !important; font: 700 15px var(--nx-font); box-shadow: 0 10px 26px rgba(2,46,218,.5) !important; cursor: pointer; transition: transform 200ms var(--nx-spring), filter 160ms var(--nx-ease); }
+body .floating-puesto-card .excel-download-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+body .floating-puesto-card .excel-download-btn:active { transform: scale(.98); }
+
+/* Popups y tooltips de Leaflet, y el selector de capas */
+body .leaflet-popup-content-wrapper, body .leaflet-tooltip { border-radius: 20px !important; border: 1px solid var(--nx-glass-border) !important; background: rgba(4,19,79,.92) !important; color: var(--nx-text) !important; box-shadow: var(--nx-hl-inset), 0 18px 48px rgba(0,0,0,.5) !important; font-family: var(--nx-font) !important; }
+body .leaflet-popup-tip { background: rgba(4,19,79,.92) !important; }
+body .leaflet-popup { animation: nxPanelIn 260ms var(--nx-spring) both; }
+body .leaflet-control-zoom, body .leaflet-bar { border: 1px solid var(--nx-glass-border) !important; border-radius: 16px !important; overflow: hidden; box-shadow: var(--nx-hl-inset), 0 10px 28px rgba(0,0,0,.35) !important; }
+body .leaflet-bar a { background: rgba(4,19,79,.8) !important; color: var(--nx-text) !important; border-color: rgba(255,255,255,.08) !important; } body .leaflet-bar a:hover { background: rgba(14,42,156,.8) !important; color: #fff !important; }
+
+/* Diálogos y paneles de módulo (modales, paneles de actividades/permisos): mismas esquinas, borde y entrada */
+body .modal-content, body .activity-panel, body .admin-permissions-card, body dialog, body [role="dialog"]:not(.nx-pop):not(.nx-resumen) { border-radius: 26px; border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-hl-inset), 0 28px 70px rgba(0,0,0,.45); }
+body .activity-panel, body .activity-stat-card { background: linear-gradient(180deg, rgba(14,42,156,.28), rgba(3,15,66,.5)); }
+body :is(.activity-stat-card, .electoral-post-card, .electoral-kpi, .admin-user-row, .mira-quick-item) { border-radius: 20px; transition: transform 240ms var(--nx-spring), border-color 160ms var(--nx-ease); }
+body :is(.activity-stat-card, .electoral-post-card, .admin-user-row, .mira-quick-item):hover { transform: translateY(-2px); border-color: rgba(111,150,255,.5); }
+
+/* Contención: ningún panel flota fuera de la ventana */
+body :is(.floating-puesto-card, .nx-resumen, .nx-pop, .mira-quick-panel, .mira-module-pin-gate, .leaflet-popup-content-wrapper) { max-width: calc(100vw - 24px); }
+body .mira-quick-panel, body .mira-module-pin-gate { max-height: calc(100dvh - 120px); overflow-y: auto; }
+@media (max-width: 900px) { body .floating-puesto-card { top: auto !important; left: 12px !important; right: 12px !important; bottom: 12px !important; width: auto; max-height: 78dvh !important; } }
+@media (prefers-reduced-motion: reduce) { body .floating-puesto-card, body .leaflet-popup { animation: none !important; } }
+
+/* Ajustes de la ficha y de la barra en pantallas medianas */
+body .floating-puesto-card .dash-circle-ring span, body .floating-puesto-card .dash-circle-ring.primary span, body .floating-puesto-card .dash-circle-item.active .dash-circle-ring span { border: 0 !important; background: none !important; box-shadow: none !important; width: auto !important; height: auto !important; border-radius: 0 !important; }
+body .floating-puesto-card .dash-title-group h3 .nx-ico { display: none; }
+@media (max-width: 1180px) {
+  .nx-top-search { flex: none; width: 52px; padding: 0; justify-content: center; } .nx-top-search span, .nx-top-search kbd { display: none; }
+  .nx-modnav { flex: 1; max-width: none; margin: 0; justify-content: flex-start; }
+}
+body .floating-puesto-card .dash-circle-item.active .dash-circle-ring, body .floating-puesto-card .dash-circle-ring.primary { border: 0 !important; background: none !important; box-shadow: none !important; width: auto !important; height: auto !important; }
+
+/* =====================================================================
+   18. Mapa visible, barra siempre arriba, módulos como ventana central, Estadística Electoral delgada,
+       estado de sesión en el avatar y despedida
+   ===================================================================== */
+/* 1) Mapa: sombra mínima para que se vea */
+body.nx-topnav-on #map .leaflet-tile-pane { filter: saturate(.92) brightness(.9) contrast(1.02); }
+body.nx-topnav-on #map::after { background: linear-gradient(180deg, rgba(2,11,51,.38) 0, transparent 14%), radial-gradient(130% 100% at 50% 50%, transparent 72%, rgba(2,11,51,.22) 100%); }
+
+/* 2) Barra superior: por encima de cualquier módulo, nunca más ancha que la ventana */
+body.nx-topnav-on .nx-topbar { z-index: 10050; left: 16px; right: 16px; max-width: none; width: auto; }
+.nx-modnav { flex: 1 1 auto; min-width: 0; max-width: none; margin: 0; overflow-x: auto; scrollbar-width: none; }
+.nx-brand, .nx-top-search, .nx-bellwrap, .nx-profwrap { flex: none; }
+.nx-brand { max-width: 250px; } .nx-brand strong, .nx-crumbs { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-top-search { width: 190px; }
+
+/* Controles de zoom de Leaflet: abajo de la barra y a la izquierda (antes quedaban detrás de "Mi cuenta") */
+body.nx-topnav-on .leaflet-top { top: 84px; }
+body.nx-topnav-on .leaflet-top.leaflet-right { right: auto; left: 0; }
+body.nx-topnav-on .leaflet-top.leaflet-right .leaflet-control { float: left; clear: left; margin: 0 0 10px 16px; }
+
+/* 3) Punto de estado en el avatar */
+.nx-avwrap { position: relative; flex: none; display: inline-flex; }
+.nx-presence { position: absolute; right: -2px; bottom: -2px; width: 15px; height: 15px; border-radius: 50%; border: 3px solid #04134F; background: var(--nx-success); box-shadow: 0 0 10px rgba(111,224,180,.6); transition: background-color 300ms var(--nx-ease), box-shadow 300ms var(--nx-ease); }
+.nx-presence[data-state="paused"] { background: #FFC857; box-shadow: 0 0 10px rgba(255,200,87,.55); }
+.nx-presence[data-state="offline"] { background: #FF7A8A; box-shadow: 0 0 10px rgba(255,122,138,.55); }
+.nx-pm-state { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12.5px var(--nx-font); color: var(--nx-success); }
+.nx-pm-state::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.nx-pm-state[data-state="paused"] { color: #FFC857; } .nx-pm-state[data-state="offline"] { color: #FF7A8A; }
+
+/* 4) Estadística Electoral: panel delgado a la derecha; plegado = ficha pequeña con los votos de Diana Morales (2023) */
+body .nx-resumen { top: 84px; right: 12px; bottom: 12px; width: 312px; padding: 16px; border-radius: 28px; }
+.nx-resumen > header { margin: 0 0 10px; } .nx-resumen h2 { font: 600 17px var(--nx-font); letter-spacing: 0; }
+.nx-resumen .nx-seg { align-self: flex-start; margin: 0 0 12px; }
+.nx-resumen .nx-tiles { gap: 10px; margin-bottom: 12px; } .nx-resumen .nx-tile { min-height: 104px; padding: 12px 14px; } .nx-resumen .nx-tile strong { font-size: 30px; }
+.nx-tile-wide { grid-column: 1 / -1; align-items: center; min-height: 0; } .nx-tile-wide .nx-gauge { max-width: 170px; }
+.nx-tile-foot { margin-top: 6px; color: var(--nx-text-muted); font-size: 12px; text-align: center; }
+.nx-rs-card { padding: 14px; margin-bottom: 12px; border-radius: 22px; } .nx-rs-card h3 { font-size: 16px; } .nx-rs-card p { font-size: 12px; line-height: 1.35; }
+.nx-hbars { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.nx-hbars li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; font-size: 12.5px; }
+.nx-hb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nx-text); } .nx-hbars b { font: 600 12.5px var(--nx-font); font-variant-numeric: tabular-nums; color: var(--nx-cyan); }
+.nx-hbars i { grid-column: 1 / -1; display: block; height: 7px; width: var(--w); border-radius: 999px; background: linear-gradient(90deg, #022EDA, #8FAEFF); transform-origin: left; animation: nxGrowX 700ms var(--nx-spring) calc(var(--i) * 70ms + 200ms) both; box-shadow: 0 0 10px rgba(111,150,255,.35); }
+@keyframes nxGrowX { from { transform: scaleX(.02); opacity: 0; } }
+.nx-skel.sm { height: 90px; }
+.nx-rs-mini { display: none; }
+.nx-resumen.is-collapsed { transform: none !important; width: auto; height: auto; bottom: auto; padding: 6px; border-radius: 999px; animation: nxPanelIn 320ms var(--nx-spring) both; }
+.nx-resumen.is-collapsed > header, .nx-resumen.is-collapsed > .nx-seg, .nx-resumen.is-collapsed > .nx-rs-body { display: none; }
+.nx-resumen.is-collapsed .nx-rs-mini { display: flex; align-items: center; gap: 12px; padding: 0 18px 0 0; border: 0; background: none; color: var(--nx-text); font-family: var(--nx-font); cursor: pointer; text-align: left; }
+.nx-rs-mini .nx-avatar { width: 46px; height: 46px; font-size: 14px; }
+.nx-rs-mini-txt { display: flex; flex-direction: column; line-height: 1.25; } .nx-rs-mini-txt small { color: var(--nx-text-muted); font-size: 11.5px; } .nx-rs-mini-txt span { font-size: 13px; color: var(--nx-text-muted); } .nx-rs-mini-txt b { font: 600 20px var(--nx-font); color: var(--nx-text); font-variant-numeric: tabular-nums; }
+.nx-resumen.is-collapsed:hover { border-color: rgba(111,150,255,.55); }
+
+/* 5) Módulos como ventana central + mapa desenfocado detrás (la barra superior queda visible) */
+.nx-backdrop { position: fixed; inset: 0; z-index: 2100; background: rgba(2,11,51,.34); -webkit-backdrop-filter: blur(12px) saturate(115%); backdrop-filter: blur(12px) saturate(115%); animation: nxFade 260ms var(--nx-ease) both; }
+.nx-backdrop[hidden] { display: none; }
+@keyframes nxFade { from { opacity: 0; } }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout {
+  position: fixed !important; z-index: 2200 !important; top: 92px !important; bottom: auto !important; left: 50% !important; right: auto !important;
+  width: min(820px, calc(100vw - 32px)) !important; max-width: min(820px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 112px) !important; display: flex; flex-direction: column;
+  border-radius: 28px !important; clip-path: none !important; transform: translate3d(0, 18px, 0) scale(.97) !important; transform-origin: top center !important;
+  transition: opacity 260ms var(--nx-ease), transform 420ms var(--nx-spring) !important;
+}
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout[data-mod="dropdown-base-datos-general"],
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout[data-mod="dropdown-puestos"] { width: min(1120px, calc(100vw - 32px)) !important; max-width: min(1120px, calc(100vw - 32px)) !important; }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout.is-visible { transform: translate3d(0, 0, 0) scale(1) !important; animation: none; }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout > .dropdown-content { flex: 1; min-height: 0; overflow-y: auto; max-height: none !important; width: auto !important; padding: 6px 22px 22px !important; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+.nx-win-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 12px 24px; flex: none; }
+.nx-win-title { font: 600 20px var(--nx-font); letter-spacing: -.01em; color: var(--nx-text); }
+.nx-win-actions { display: inline-flex; gap: 8px; }
+.nx-win-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.06); color: var(--nx-text); font: 600 13px var(--nx-font); cursor: pointer; transition: background-color 160ms var(--nx-ease), transform 200ms var(--nx-spring); }
+.nx-win-btn:hover { background: rgba(111,150,255,.22); } .nx-win-btn:active { transform: scale(.96); } .nx-win-btn svg { width: 17px; height: 17px; } .nx-win-btn.icon { width: 40px; padding: 0; justify-content: center; border-radius: 14px; }
+/* "Ver mapa": la ventana baja y deja libre el mapa */
+html body.nx-win-peek.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout.is-visible { transform: translate3d(0, calc(100dvh - 92px - 70px), 0) !important; }
+html body.nx-win-peek.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout > .dropdown-content { visibility: hidden; }
+/* Módulos de pantalla completa (Actividades, PQRS, Concejal, Permisos…): debajo de la barra, mapa desenfocado detrás */
+body.nx-topnav-on .activities-workspace, body.nx-topnav-on .admin-permissions-overlay { z-index: 2300 !important; padding-top: 92px !important; background: rgba(2,11,51,.34) !important; -webkit-backdrop-filter: blur(12px) saturate(115%) !important; backdrop-filter: blur(12px) saturate(115%) !important; }
+/* Ventana de espacio de trabajo = misma ventana de vidrio azul que "Control Administrativo" */
+html body.nx-topnav-on .activities-workspace:not(.hidden) {
+  position: fixed !important; inset: auto !important; top: 88px !important; bottom: 16px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important;
+  width: min(1120px, calc(100vw - 32px)) !important; max-width: none !important; height: auto !important; padding: 18px 22px 22px !important; overflow: auto !important;
+  border-radius: 28px !important; border: 1px solid var(--nx-glass-border) !important;
+  background: linear-gradient(150deg, rgba(14,42,156,.46), rgba(3,15,66,.62)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(130%) !important; backdrop-filter: blur(16px) saturate(130%) !important;
+  box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55) !important; animation: nxWinIn 420ms var(--nx-spring) both !important;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent;
+}
+@keyframes nxWinIn { from { opacity: 0; transform: translateX(-50%) translateY(18px) scale(.97); } }
+html body.nx-topnav-on .activities-workspace > * { max-width: 100% !important; }
+html body.nx-topnav-on .activities-workspace .activities-header { background: none !important; border: 0 !important; box-shadow: none !important; padding-left: 4px !important; }
+.nx-eyebrow { display: block; margin-bottom: 4px; font: 800 10.5px var(--nx-font); letter-spacing: .16em; text-transform: uppercase; color: #6F96FF; }
+.nx-win-head { display: flex; flex-direction: column; min-width: 0; }
+.nx-win-desc { margin: 3px 0 0; font: 400 13px/1.4 var(--nx-font); color: var(--nx-text-muted); }
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.mira-module-flyout { width: min(1120px, calc(100vw - 32px)) !important; max-width: min(1120px, calc(100vw - 32px)) !important; border: 1px solid var(--nx-glass-border) !important; background: linear-gradient(150deg, rgba(14,42,156,.46), rgba(3,15,66,.62)) !important; -webkit-backdrop-filter: blur(16px) saturate(130%) !important; backdrop-filter: blur(16px) saturate(130%) !important; }
+.nx-win-bar { border-bottom: 1px solid rgba(123,148,222,.16); padding: 22px 24px 16px 26px; align-items: flex-start; }
+
+
+/* 7) Despedida a pantalla completa */
+.nx-farewell { position: fixed; inset: 0; z-index: 2147483200; display: grid; place-items: center; padding: 24px; background: radial-gradient(90% 70% at 50% 20%, rgba(2,46,218,.5), transparent 70%), rgba(2,11,51,.82); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: nxFade 360ms var(--nx-ease) both; transition: opacity 240ms var(--nx-ease); font-family: var(--nx-font); }
+.nx-farewell.is-leaving { opacity: 0; }
+.nx-farewell-card { width: min(640px, 100%); padding: clamp(28px, 5vw, 52px); text-align: center; border-radius: 34px; color: var(--nx-text); background: linear-gradient(180deg, rgba(14,42,156,.55), rgba(3,15,66,.88)); border: 1px solid var(--nx-glass-border); box-shadow: var(--nx-hl-inset), 0 40px 100px rgba(0,0,0,.55); animation: nxPanelIn 520ms var(--nx-spring) both; }
+.nx-farewell-ic { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 20px; border-radius: 50%; background: rgba(111,150,255,.16); color: #B9CBFF; } .nx-farewell-ic svg { width: 40px; height: 40px; }
+.nx-farewell h1 { margin: 0 0 30px; font: 500 clamp(24px, 4vw, 36px)/1.25 var(--nx-font); letter-spacing: -.02em; }
+.nx-farewell-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nx-fw-btn { min-height: 56px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.07); color: var(--nx-text); font: 600 15px var(--nx-font); cursor: pointer; transition: transform 200ms var(--nx-spring), background-color 160ms var(--nx-ease); }
+.nx-fw-btn:hover { transform: translateY(-2px); background: rgba(111,150,255,.2); }
+.nx-fw-btn.primary { border: 0; background: linear-gradient(180deg, #5C86FF, #022EDA); color: #fff; box-shadow: 0 12px 30px rgba(2,46,218,.5); }
+@media (max-width: 560px) { .nx-farewell-actions { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .nx-farewell, .nx-farewell-card, .nx-backdrop, .nx-hbars i { animation: none !important; } }
+/* La ventana central se posiciona respecto al navegador (no respecto al riel oculto) y el desenfoque va debajo de ella */
+html body.nx-topnav-on.pmu-neomorphic #mainSidebar#mainSidebar { transform: none !important; will-change: auto !important; contain: none !important; }
+html body.nx-topnav-on.pmu-neomorphic #mainSidebar#mainSidebar .neo-tactile-sidebar { filter: none !important; transform: none !important; will-change: auto !important; contain: none !important; }
+.nx-backdrop { z-index: 900; }
+
+/* 9) Colorimetría unificada: botones principales en azul MIRA con texto blanco; secundarios en vidrio azul */
+body :is(.login-btn, .primary-btn, .terminal-btn):not(.secondary):not(.ghost):not(.hidden) { background: linear-gradient(180deg, #5C86FF, #022EDA) !important; color: #fff !important; border: 0 !important; box-shadow: 0 10px 26px rgba(2,46,218,.45) !important; }
+body :is(.login-btn, .primary-btn, .terminal-btn):not(.secondary):not(.ghost):hover { filter: brightness(1.08); }
+body :is(.login-btn.secondary, .secondary-btn, button.secondary, .activity-actions .secondary) { background: rgba(255,255,255,.06) !important; border: 1px solid var(--nx-glass-border) !important; color: var(--nx-text) !important; }
+body :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { background-color: rgba(2,11,51,.55); border-color: rgba(160,185,255,.22); color: var(--nx-text); }
+body :is(input, select, textarea):focus-visible { outline: 2px solid #6F96FF; outline-offset: 2px; border-color: #6F96FF; }
+body ::placeholder { color: #7387C4; }
+
+/* Etiquetas del menú superior: solo icono salvo que quepan todas (sin módulo abierto) o el módulo activo */
+.nx-chip span { display: none; }
+.nx-chip.is-active span { display: inline; }
+.nx-modnav.nx-names:not(.nx-has-active) .nx-chip span { display: inline; }
+.nx-modnav.nx-has-active .nx-chip:not(.is-active) span { display: none; }
+.nx-brand { display: none !important; }
+.nx-msgwrap { position: relative; flex: none; }
+
+@media (max-width: 900px) {
+  html body .activities-workspace:not(.hidden) { position: fixed !important; inset: 0 !important; transform: none !important; width: 100% !important; border-radius: 0 !important; padding: 12px 12px 18px !important; animation: none !important; }
+}
+
+/* Autorizar módulos (PIN): ventana central de vidrio con botón de cierre */
+.mira-pin-backdrop { position: fixed; inset: 0; z-index: 2147483000; background: rgba(2,11,51,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: nxFade 240ms var(--nx-ease) both; }
+.mira-pin-backdrop[hidden] { display: none !important; }
+html body .mira-module-pin-gate:not([hidden]) { position: fixed !important; z-index: 2147483001 !important; top: 50% !important; left: 50% !important; right: auto !important; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 32px)) !important; max-height: calc(100dvh - 32px); padding: 26px !important; border-radius: 28px !important; border: 1px solid var(--nx-glass-border) !important; background: linear-gradient(150deg, rgba(14,42,156,.55), rgba(3,15,66,.72)) !important; box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55) !important; animation: nxPinIn 380ms var(--nx-spring) both; }
+@keyframes nxPinIn { from { opacity: 0; transform: translate(-50%, -46%) scale(.96); } }
+.mira-module-pin-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.07); color: var(--nx-text); font-size: 22px; line-height: 1; cursor: pointer; }
+.mira-module-pin-close:hover { background: rgba(111,150,255,.25); }
+html body #miraModulePinSubmit { width: 100%; min-height: 46px; margin-top: 12px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #5C86FF, #022EDA); color: #fff; font: 700 14px var(--nx-font); cursor: pointer; box-shadow: 0 10px 26px rgba(2,46,218,.45); }
+
+/* Punto seleccionado: anillo pulsante mientras la ficha está abierta */
+.nx-pin-selected { z-index: 1000 !important; }
+.nx-pin-selected::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 2px solid #6F96FF; box-shadow: 0 0 22px rgba(111,150,255,.7); pointer-events: none; animation: nxPinPulse 1.6s ease-out infinite; }
+@keyframes nxPinPulse { from { transform: scale(.5); opacity: .95; } to { transform: scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nx-pin-selected::after { animation: none; } }
+/* Búsqueda compacta (solo icono) para dejar sitio a los nombres de los módulos */
+.nx-top-search span, .nx-top-search kbd { display: none !important; }
+.nx-top-search { width: 52px; height: 52px; padding: 0 !important; justify-content: center; border-radius: 50% !important; }
+.nx-chip { padding: 0 11px; gap: 7px; font-size: 12.5px; }
+html body .mira-module-pin-gate .mira-module-pin-close { position: absolute !important; top: 14px; right: 14px; width: 38px !important; height: 38px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border-radius: 12px !important; background: rgba(255,255,255,.08) !important; border: 1px solid var(--nx-glass-border) !important; box-shadow: none !important; color: var(--nx-text) !important; display: grid; place-items: center; }
+html body .mira-module-pin-gate .mira-module-pin-eyebrow { display: block; max-width: calc(100% - 52px); }
+
+/* ===== Mi cuenta y Mensajes (ventanas a pantalla completa) ===== */
+.nx-msgwrap[hidden] { display: none !important; }
+.nx-avatar.has-img { background-size: cover; background-position: center; color: transparent; }
+.nx-av { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(145deg, #2F5BFF, #022EDA) center/cover; color: #fff; font: 700 13px var(--nx-font); }
+.nx-av.xl { width: 112px; height: 112px; font-size: 36px; border: 2px solid rgba(111,150,255,.5); }
+html body .nx-appwin { position: fixed; z-index: 2400; top: 88px; bottom: 16px; left: 50%; transform: translateX(-50%); width: min(1120px, calc(100vw - 32px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; border: 1px solid var(--nx-glass-border); background: linear-gradient(150deg, rgba(14,42,156,.46), rgba(3,15,66,.62)); -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); box-shadow: var(--nx-hl-inset), 0 40px 110px rgba(0,0,0,.55); animation: nxWinIn 420ms var(--nx-spring) both; color: var(--nx-text); font-family: var(--nx-font); }
+html body .nx-appwin.nx-full { width: calc(100vw - 32px); }
+.nx-app-back { z-index: 2390 !important; position: fixed !important; inset: 0; background: rgba(2,11,51,.45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.nx-appwin .nx-win-bar { display: flex; justify-content: space-between; gap: 12px; flex: none; }
+.nx-appbody { flex: 1; min-height: 0; overflow: auto; padding: 18px 22px 22px; }
+.nx-prof-grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+.nx-card { border: 1px solid rgba(123,148,222,.2); border-radius: 20px; background: rgba(4,19,79,.55); padding: 18px; }
+.nx-prof-card { display: grid; gap: 12px; justify-items: stretch; }
+.nx-prof-av { display: grid; place-items: center; }
+.nx-field { display: grid; gap: 6px; font: 600 12px var(--nx-font); color: var(--nx-text-muted); }
+.nx-field input, .nx-t-search input, .nx-t-compose input { min-height: 44px; border-radius: 14px; border: 1px solid var(--nx-glass-border); background: rgba(2,11,51,.6); color: var(--nx-text); padding: 0 14px; font: 500 14px var(--nx-font); }
+.nx-row { display: flex; gap: 8px; }
+.nx-btn-sec, .nx-btn-pri { min-height: 42px; border-radius: 999px; padding: 0 18px; font: 700 13px var(--nx-font); cursor: pointer; display: inline-grid; place-items: center; }
+.nx-btn-sec { border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.07); color: var(--nx-text); }
+.nx-btn-pri { border: 0; background: linear-gradient(180deg, #5C86FF, #022EDA); color: #fff; box-shadow: 0 10px 26px rgba(2,46,218,.45); }
+.nx-msg { min-height: 18px; margin: 0; font-size: 12.5px; color: var(--nx-cyan); }
+.nx-mail, .nx-sub, .nx-empty { color: var(--nx-text-muted); font-size: 12.5px; }
+.nx-empty { padding: 18px; text-align: center; }
+.nx-req h3 { margin: 6px 0 8px; font: 700 15px var(--nx-font); }
+.nx-req-mod { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid rgba(123,148,222,.14); }
+.nx-req-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.nx-tag { border-radius: 999px; padding: 6px 12px; font: 600 12px var(--nx-font); border: 1px solid rgba(123,148,222,.3); background: rgba(255,255,255,.05); color: var(--nx-text-muted); }
+.nx-tag.ok { color: var(--nx-success); border-color: rgba(111,224,180,.4); }
+.nx-tag.wait { color: #F5C26B; border-color: rgba(245,194,107,.4); }
+.nx-tag.ask { cursor: pointer; color: var(--nx-text); }
+.nx-tag.ask:hover { background: rgba(111,150,255,.25); }
+/* Mensajes estilo Teams */
+.nx-appwin-teams .nx-appbody { padding: 0; display: flex; }
+.nx-teams { display: grid; grid-template-columns: 340px 1fr; flex: 1; min-height: 0; width: 100%; }
+.nx-t-list { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid rgba(123,148,222,.16); background: rgba(2,11,51,.35); }
+.nx-t-search { padding: 14px; }
+.nx-t-search input { width: 100%; }
+.nx-t-items { overflow: auto; padding: 0 8px 12px; display: grid; gap: 2px; align-content: start; }
+.nx-t-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border: 0; border-radius: 12px; background: none; color: var(--nx-text); text-align: left; cursor: pointer; position: relative; }
+.nx-t-item:hover { background: rgba(255,255,255,.06); }
+.nx-t-item.is-on { background: rgba(111,150,255,.2); box-shadow: inset 3px 0 0 #6F96FF; }
+.nx-t-txt { display: grid; min-width: 0; } .nx-t-txt strong { font-size: 14px; } .nx-t-txt small { color: var(--nx-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-t-badge { margin-left: auto; min-width: 20px; padding: 2px 6px; border-radius: 999px; background: #022EDA; color: #fff; font: 700 11px var(--nx-font); text-align: center; }
+.nx-t-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.nx-t-head { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid rgba(123,148,222,.16); min-height: 62px; }
+.nx-t-title { font: 700 16px var(--nx-font); }
+.nx-t-thread { flex: 1; overflow: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.nx-bubble { max-width: min(70%, 520px); align-self: flex-start; padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: rgba(255,255,255,.09); }
+.nx-bubble.mine { align-self: flex-end; border-radius: 16px 4px 16px 16px; background: linear-gradient(180deg, #2F5BFF, #022EDA); }
+.nx-bubble p { margin: 0; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-wrap; }
+.nx-bubble time { display: block; margin-top: 4px; font-size: 10.5px; opacity: .7; text-align: right; }
+.nx-t-compose { display: flex; gap: 10px; padding: 12px 18px 16px; border-top: 1px solid rgba(123,148,222,.16); }
+.nx-t-compose[hidden] { display: none; }
+.nx-t-compose input { flex: 1; }
+@media (max-width: 900px) {
+  html body .nx-appwin, html body .nx-appwin.nx-full { inset: 0; top: 0; bottom: 0; left: 0; transform: none; width: 100%; border-radius: 0; animation: none; }
+  .nx-appwin .nx-win-bar { padding: 16px; }
+  .nx-prof-grid, .nx-teams { grid-template-columns: 1fr; }
+  .nx-t-list { max-height: 38%; border-right: 0; border-bottom: 1px solid rgba(123,148,222,.16); }
+}
+
+/* ===== Pasada profesional: sin neones, texto de un solo tono, vidrio translúcido ===== */
+:root, body.theme-dark { --nx-cyan: #5B7FE8; --nx-success: #4FB38A; --nx-ink: #EAF0FF; --nx-text: #EAF0FF; --nx-text-muted: #EAF0FF; --nx-text-faint: #EAF0FF; --nx-solid-1: rgba(6,20,84,.58); }
+body.theme-dark *:not(svg):not(svg *):not(.leaflet-tile) { color: #EAF0FF !important; -webkit-text-fill-color: #EAF0FF !important; text-shadow: none !important; }
+body.theme-dark ::placeholder { color: rgba(234,240,255,.5) !important; -webkit-text-fill-color: rgba(234,240,255,.5) !important; }
+body.theme-dark .nx-ico, body.theme-dark .nx-chip svg, body.theme-dark .nx-roundbtn svg { color: #EAF0FF; }
+html body.nx-topnav-on .nx-topbar { left: auto !important; right: 16px !important; width: max-content !important; max-width: calc(100vw - 32px) !important; gap: 10px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background: rgba(6,20,84,.58) !important; box-shadow: 0 8px 28px rgba(0,0,0,.28) !important; }
+html body.nx-topnav-on .nx-modnav { flex: 0 1 auto !important; justify-content: flex-start; margin: 0; }
+.nx-chip.is-active { background: rgba(91,127,232,.4) !important; box-shadow: none !important; border: 1px solid rgba(160,185,255,.35); }
+.nx-presence, .nx-bell-dot { box-shadow: none !important; }
+.nx-pin-selected::after { border-color: #5B7FE8; box-shadow: none; }
+.nx-eyebrow { color: #EAF0FF; opacity: .75; }
+/* Paneles de espacios de trabajo y formularios: vidrio translúcido */
+html body.nx-topnav-on .activities-workspace .activity-panel, html body.nx-topnav-on .activities-workspace .activity-registration-card,
+html body .activity-registration-card, html body .activity-panel.activity-registration-card { background: rgba(8,27,107,.28) !important; border: 1px solid rgba(160,185,255,.22) !important; box-shadow: none !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html body .activity-registration-card input, html body .activity-registration-card select, html body .activity-registration-card textarea,
+html body .activities-workspace input, html body .activities-workspace select, html body .activities-workspace textarea { background: rgba(2,11,51,.4) !important; border: 1px solid rgba(160,185,255,.28) !important; }
+html body .inline-badge, html body .activity-public-pill { background: rgba(91,127,232,.18) !important; border: 1px solid rgba(160,185,255,.35) !important; box-shadow: none !important; }
+html body .activity-registration-card .activity-secondary-btn, html body .activity-lookup-btn { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(160,185,255,.3) !important; opacity: 1 !important; }
+html body .activity-registration-card button[type="submit"], html body #saveParticipantBtn, html body .activity-registration-card .login-btn { background: linear-gradient(180deg, #4F74E6, #1F45C9) !important; opacity: 1; }
+html body .activity-registration-card button:disabled { opacity: .55 !important; }
+
+.nx-hbars-all { max-height: 260px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+
+/* Móvil con sesión: botones de cuenta/mensajes en la cabecera y sin menú público encima */
+.mobile-ops-iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--nx-glass-border); background: rgba(255,255,255,.07); }
+body.pmu-neomorphic .mira-quick-toggle, body.pmu-neomorphic #miraQuickModulesToggle, body.pmu-neomorphic .mira-quick-modules { display: none !important; }
+.mobile-ops-header-actions { gap: 8px; }
+.mobile-ops-live { display: none; }
+.nx-top-search svg, .nx-top-search { color: #EAF0FF !important; stroke: currentColor; }
+
+/* ===== mira-mobile-nexus.css ===== */
+/* MIRA NEXUS · móvil y tablet. Se carga al final y define el diseño móvil definitivo. */
+/* ---- Pantalla "sin acceso" (todos los tamaños) ---- */
+.nx-lock { position: fixed; inset: 0; z-index: 2147482000; display: grid; place-items: center; padding: 24px; background: rgba(2,11,51,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: nxFade 260ms ease both; }
+.nx-lock-card { display: grid; justify-items: center; gap: 14px; max-width: 420px; text-align: center; padding: 36px 28px; border-radius: 28px; border: 1px solid var(--nx-glass-border, rgba(160,185,255,.3)); background: linear-gradient(150deg, rgba(14,42,156,.5), rgba(3,15,66,.7)); box-shadow: 0 40px 110px rgba(0,0,0,.55); }
+.nx-lock-ico { display: grid; place-items: center; width: 108px; height: 108px; border-radius: 50%; border: 1px solid rgba(160,185,255,.35); background: rgba(91,127,232,.18); }
+.nx-lock h2 { margin: 0; font: 700 22px var(--nx-font, system-ui); }
+.nx-lock p { margin: 0; font: 400 15px/1.5 var(--nx-font, system-ui); opacity: .9; }
+.nx-lock .nx-btn-pri { min-height: 46px; padding: 0 22px; }
+/* "Solicitudes y permisos" ya no vive dentro de los módulos: se abre desde el menú Permisos */
+#openAdminPermissionsBtn { display: none !important; }
+
+@media (max-width: 600px) {
+  /* ---- Centro de Operaciones móvil ---- */
+  html body .mobile-ops-card .mobile-ops-card-icon svg { width: 30px; height: 30px; color: #EAF0FF; }
+  html body #mobileOperationsHome .mobile-ops-card, html body #mobileOperationsHome .mobile-ops-card[class*="tone-"] { background: linear-gradient(160deg, rgba(20,52,170,.55), rgba(3,15,66,.82)) !important; border: 1px solid rgba(160,185,255,.28) !important; box-shadow: 0 18px 50px rgba(0,0,0,.4) !important; }
+  html body #mobileOperationsHome .mobile-ops-card-icon { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(160,185,255,.3) !important; box-shadow: none !important; }
+  html body .mobile-ops-header-actions { display: flex; align-items: center; gap: 8px; }
+  html body .mobile-ops-brand small { display: none; }
+
+  /* ---- Cabecera única de módulo ---- */
+  html body .mobile-ops-back.is-visible { display: flex !important; position: fixed !important; top: max(10px, env(safe-area-inset-top, 0px)) !important; left: 12px !important; right: 12px !important; width: auto !important; height: 48px !important; z-index: 3000 !important; align-items: center; gap: 8px; padding: 0 16px 0 10px !important; border-radius: 24px !important; border: 1px solid rgba(160,185,255,.3) !important; background: rgba(6,20,84,.7) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 26px rgba(0,0,0,.35) !important; color: #EAF0FF; }
+  html body .mobile-ops-back > b { font: 700 14px var(--nx-font, system-ui) !important; }
+  html body .mobile-ops-back .mobile-ops-modtitle { margin-left: auto; font: 600 13px var(--nx-font, system-ui); font-style: normal; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+  html body.pmu-neomorphic #mainSidebar .sidebar-header, html body #sidebarToggleBtn, html body #platformHomeBtn { display: none !important; }
+
+  /* ---- Ventana de módulo: misma ventana de vidrio que en escritorio ---- */
+  html body #app-container.mobile-operations-module-active #map, html body #app-container.mobile-operations-workspace-active #map { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; min-height: 0 !important; border-radius: 0 !important; z-index: 0 !important; filter: blur(3px) brightness(.7); }
+  html body #app-container.mobile-operations-module-active #mainSidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar {
+    transform: none !important; translate: none !important; display: flex !important; position: fixed !important; top: calc(max(10px, env(safe-area-inset-top, 0px)) + 58px) !important; left: 10px !important; right: 10px !important; bottom: 12px !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important; padding: 0 !important; margin: 0 !important; z-index: 2000 !important; background: transparent !important; overflow: hidden !important; }
+  html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar {
+    width: 100% !important; height: 100% !important; max-height: none !important; border-radius: 26px !important; border: 1px solid rgba(160,185,255,.3) !important; background: linear-gradient(150deg, rgba(14,42,156,.5), rgba(3,15,66,.7)) !important; -webkit-backdrop-filter: blur(16px) saturate(130%) !important; backdrop-filter: blur(16px) saturate(130%) !important; box-shadow: 0 30px 80px rgba(0,0,0,.5) !important; }
+  html body #app-container.mobile-operations-module-active #mainSidebar .sidebar-content, html body #app-container.mobile-operations-map-panel-active #mainSidebar .sidebar-content { padding: 16px 14px 18px !important; overflow-y: auto !important; }
+  html body #app-container.mobile-operations-module-active #mainSidebar details.mobile-ops-selected-module, html body #app-container.mobile-operations-map-panel-active #mainSidebar details.mobile-ops-selected-module { border: 0 !important; background: none !important; box-shadow: none !important; }
+
+  /* ---- Esfera de cristal con el mapa (InfoMIRA y Barrios) ---- */
+  html body #app-container.mobile-operations-map-panel-active #mainSidebar { bottom: 206px !important; }
+  html body #app-container.mobile-operations-map-panel-active #map { position: fixed !important; inset: auto !important; left: 50% !important; bottom: 18px !important; top: auto !important; right: auto !important; width: 172px !important; height: 172px !important; min-height: 0 !important; max-height: none !important; margin-left: -86px !important; border-radius: 50% !important; overflow: hidden !important; z-index: 2100 !important; border: 2px solid rgba(190,210,255,.6) !important; box-shadow: 0 0 0 7px rgba(91,127,232,.16), 0 18px 44px rgba(0,0,0,.6), inset 0 -22px 34px rgba(2,11,51,.5) !important; filter: none !important; }
+  html body #app-container.mobile-operations-map-panel-active::after { content: ""; position: fixed; left: 50%; bottom: 18px; width: 172px; height: 172px; margin-left: -86px; border-radius: 50%; z-index: 2101; pointer-events: none; background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.34), transparent 42%), radial-gradient(circle at 70% 88%, rgba(91,127,232,.25), transparent 50%); }
+
+  /* ---- Espacios de trabajo (Actividades, Concejal...) ---- */
+  html body .activities-workspace:not(.hidden) { padding: calc(max(10px, env(safe-area-inset-top, 0px)) + 60px) 10px 14px !important; }
+  html body #app-container.mobile-operations-workspace-active ~ .mobile-ops-back { display: none !important; }
+  html body .activities-workspace:not(.hidden) { background: linear-gradient(150deg, rgba(14,42,156,.55), rgba(3,15,66,.78)) !important; }
+  /* campos y desplegables de búsqueda: la lista no tapa el campo siguiente */
+  html body .activities-workspace .barrio-suggestions, html body .activities-workspace [role="listbox"] { position: static !important; max-height: 38dvh; overflow: auto; margin-top: 6px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  html body.nx-topnav-on .nx-topbar { right: 10px !important; }
+  html body.nx-topnav-on .nx-prof-txt, html body.nx-topnav-on .nx-profile-text { display: none; }
+  html body .nx-appwin, html body.nx-topnav-on .activities-workspace:not(.hidden) { width: calc(100vw - 20px) !important; }
+}
+@layer nx-keep {
+  .nx-lock, .mobile-ops-back.is-visible, #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar { -webkit-backdrop-filter: blur(14px) !important; backdrop-filter: blur(14px) !important; }
+}
+
+/* Tarjetas del carrusel: sólo la activa muestra contenido (sin texto fantasma de las de atrás) */
+@media (max-width: 600px) {
+  html body #mobileOperationsHome .mobile-ops-card:not(.is-active) > * { opacity: 0 !important; }
+}
+
+/* Control Administrativo en móvil: la cabecera se ajusta y no recorta el botón de cerrar */
+@media (max-width: 600px) {
+  html body .admin-permissions-header { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+  html body .admin-permissions-header-actions { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; width: 100% !important; }
+  html body .admin-permissions-header-actions > button { flex: 1 1 auto !important; min-width: 0 !important; }
+}
+
+/* ===== mira-identity.css ===== */
+/* MIRA · identidad visual: base grafito, azul sólo como acento de marca y un color propio por módulo.
+   Se carga al final: redefine la paleta sin tocar la lógica. */
+@layer nx-keep, nx-off;
+:root, body.theme-dark {
+  --id-bg: #0A0D14; --id-bg2: #10141E; --id-surface: rgba(20,24,35,.82); --id-surface-2: rgba(30,35,50,.78);
+  --id-line: rgba(255,255,255,.11); --id-line-2: rgba(255,255,255,.2); --id-ink: #EEF1F8; --id-muted: #AEB6C9;
+  --id-brand: #3F63F0; --id-brand-2: #2748C8; --mod: #5C86FF;
+  --nx-glass-border: var(--id-line-2); --nx-cyan: #7C93E6; --nx-solid-1: var(--id-surface);
+}
+body.theme-dark *:not(svg):not(svg *):not(.leaflet-tile) { color: var(--id-ink) !important; -webkit-text-fill-color: var(--id-ink) !important; }
+body.theme-dark ::placeholder { color: rgba(238,241,248,.5) !important; -webkit-text-fill-color: rgba(238,241,248,.5) !important; }
+html body.nx-topnav-on, html body.pmu-neomorphic { background-color: var(--id-bg) !important; }
+body.nx-topnav-on #map::after { background: linear-gradient(180deg, rgba(10,13,20,.45) 0, transparent 14%), radial-gradient(130% 100% at 50% 50%, transparent 70%, rgba(10,13,20,.3) 100%) !important; }
+
+/* ---------- Barra superior: menú central en su isla + utilidades en islas independientes ---------- */
+@media (min-width: 601px) {
+  html body.nx-topnav-on .nx-topbar { position: fixed !important; top: 14px !important; left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; display: block !important; pointer-events: none; height: 56px; }
+  html body.nx-topnav-on .nx-topbar > * { pointer-events: auto; }
+  html body.nx-topnav-on .nx-modnav { position: absolute !important; left: 50% !important; top: 0; transform: translateX(-50%); max-width: calc(100vw - 740px) !important; min-width: 120px; display: flex !important; align-items: center; gap: 4px; padding: 6px !important; border-radius: 999px; background: var(--id-surface) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08) !important; -webkit-backdrop-filter: blur(16px) saturate(120%); backdrop-filter: blur(16px) saturate(120%); overflow-x: auto; }
+  html body.nx-topnav-on .nx-utils { position: absolute; right: 16px; top: 0; display: flex; align-items: center; gap: 10px; }
+  html body.nx-topnav-on .nx-utils > *, html body.nx-topnav-on .nx-utils .nx-roundbtn, html body.nx-topnav-on .nx-utils .nx-top-search { flex: none; }
+  html body.nx-topnav-on .nx-top-search, html body.nx-topnav-on .nx-utils .nx-roundbtn, html body.nx-topnav-on .nx-utils .nx-msgbtn { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: var(--id-surface) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  html body.nx-topnav-on .nx-top-search span, html body.nx-topnav-on .nx-top-search kbd { display: none !important; }
+  html body.nx-topnav-on .nx-profile { height: 52px; border-radius: 999px; padding: 0 16px 0 8px; background: var(--id-surface) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); max-width: 230px; }
+}
+html body .nx-chip { border-radius: 999px; }
+html body .nx-chip svg { width: 18px; height: 18px; color: var(--id-ink); }
+html body .nx-chip svg [fill] { fill: var(--mod); }
+html body .nx-chip:hover { background: color-mix(in srgb, var(--mod) 18%, transparent) !important; }
+html body .nx-chip.is-active { background: color-mix(in srgb, var(--mod) 30%, transparent) !important; border: 1px solid color-mix(in srgb, var(--mod) 70%, transparent) !important; }
+html body .nx-chip.is-active svg { color: #fff; }
+
+/* ---------- Superficies neutras (sin azul de fondo) ---------- */
+html body .nx-appwin, html body .nx-lock-card, html body .admin-permissions-overlay > *, html body .floating-puesto-card,
+html body .nx-resumen, html body .nx-pop, html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible,
+html body .activities-workspace .activity-panel {
+  background: linear-gradient(155deg, rgba(34,40,58,.86), rgba(14,17,26,.92)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html body .nx-lock { background: rgba(6,8,13,.72) !important; }
+html body .nx-lock-ico { background: color-mix(in srgb, var(--mod, #5C86FF) 22%, transparent) !important; border-color: color-mix(in srgb, var(--mod, #5C86FF) 55%, transparent) !important; }
+html body .nx-btn-pri, html body .login-btn, html body #loginBtn { background: linear-gradient(180deg, #4C70F5, var(--id-brand-2)) !important; border: 1px solid rgba(255,255,255,.18) !important; box-shadow: 0 8px 22px rgba(39,72,200,.35) !important; }
+html body input, html body select, html body textarea { background: rgba(8,10,16,.55) !important; border-color: var(--id-line-2) !important; }
+html body input:focus, html body select:focus, html body textarea:focus { border-color: var(--mod, #5C86FF) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--mod, #5C86FF) 28%, transparent) !important; outline: none; }
+html body .nx-tag.ask, html body .inline-badge { background: color-mix(in srgb, var(--mod, #5C86FF) 18%, transparent) !important; border-color: color-mix(in srgb, var(--mod, #5C86FF) 45%, transparent) !important; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+  html body, html body #app-container, html body #mobileOperationsHome, html body.pmu-neomorphic { background: radial-gradient(120% 70% at 50% 0%, #1A2036 0%, var(--id-bg) 60%) !important; }
+  html body #mobileOperationsHome .mobile-ops-card, html body #mobileOperationsHome .mobile-ops-card[class*="tone-"] {
+    background: linear-gradient(165deg, color-mix(in srgb, var(--mod) 38%, #171B28) 0%, #0F121B 78%) !important; border: 1px solid color-mix(in srgb, var(--mod) 55%, transparent) !important; box-shadow: 0 22px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04) inset !important; }
+  html body #mobileOperationsHome .mobile-ops-card-icon { background: color-mix(in srgb, var(--mod) 25%, transparent) !important; border-color: color-mix(in srgb, var(--mod) 60%, transparent) !important; }
+  html body .mobile-ops-card .mobile-ops-card-icon svg { width: 32px; height: 32px; }
+  html body #mobileOperationsHome .mobile-ops-dots button.is-active, html body .mobile-ops-dot.is-active { background: var(--mod, #fff) !important; }
+  html body .mobile-ops-back.is-visible { background: rgba(18,22,32,.94) !important; border-color: var(--id-line-2) !important; }
+  html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar {
+    background: linear-gradient(160deg, rgba(34,40,58,.96), rgba(14,17,26,.98)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.6) !important; }
+  html body .nx-appwin { background: linear-gradient(160deg, rgba(34,40,58,.98), rgba(14,17,26,.99)) !important; }
+  /* animación de entrada de los módulos */
+  html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar { animation: idRise 420ms cubic-bezier(.2,.8,.2,1) both; }
+  html body #app-container.mobile-operations-workspace-active .activities-workspace:not(.hidden) { animation: idRise 420ms cubic-bezier(.2,.8,.2,1) both; }
+  html body .mobile-ops-back.is-visible { animation: idDrop 320ms cubic-bezier(.2,.8,.2,1) both; }
+  html body #app-container.mobile-operations-map-panel-active #map { animation: idPop 520ms cubic-bezier(.2,.9,.3,1.2) both; }
+}
+@keyframes idRise { from { opacity: 0; transform: translateY(26px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes idDrop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes idPop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; } }
+
+/* ---------- Nombres completos: sin recortes en fichas y listas ---------- */
+html body .leaflet-popup-content, html body .leaflet-tooltip, html body .territory-card-title, html body .ficha-title,
+html body [class*="ficha"] h1, html body [class*="ficha"] h2, html body [class*="ficha"] h3, html body [class*="ficha"] strong,
+html body .floating-puesto-card *, html body .barrio-name, html body .puesto-name { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; word-break: normal; }
+
+@layer nx-keep {
+  html body.nx-topnav-on .nx-modnav, html body.nx-topnav-on .nx-top-search, html body.nx-topnav-on .nx-utils .nx-roundbtn, html body.nx-topnav-on .nx-utils .nx-msgbtn, html body.nx-topnav-on .nx-profile { -webkit-backdrop-filter: blur(16px) saturate(120%) !important; backdrop-filter: blur(16px) saturate(120%) !important; }
+}
+
+html body .nx-chip svg { width: 22px; height: 22px; }
+html body .nx-chip { min-height: 40px; padding: 0 11px; }
+html body #map, html body .leaflet-container { background: var(--id-bg2) !important; }
+html body .nx-hbars i, html body .nx-bar i, html body [class*="nx-hbar"] i, html body .nx-hbar-fill { background: linear-gradient(90deg, #8B7BFF, #4CC9F0) !important; box-shadow: none !important; }
+html body .nx-bar:last-child i, html body .nx-bar:hover i { background: linear-gradient(180deg, #4CC9F0, #8B7BFF) !important; box-shadow: none !important; }
+html body .nx-seg button.is-on, html body .nx-yearpill .is-active, html body [class*="nx-year"] .is-active { background: linear-gradient(180deg, #8B7BFF, #5B48D6) !important; }
+.nx-prof-solo { grid-template-columns: minmax(0, 520px) !important; justify-content: center; }
+.nx-lock-ico svg { width: 56px !important; height: 56px !important; }
+
+/* Tarjeta de ingreso: centrada con márgenes automáticos (sin transform, que en iOS Safari quedaba sin aplicar y dejaba la tarjeta en una esquina) */
+html body .admin-login-modal, html body .admin-login-modal.is-open, html body .admin-login-modal:hover {
+  position: fixed !important; inset: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; margin: auto !important;
+  transform: none !important; translate: none !important; height: fit-content !important; max-height: calc(100dvh - 24px) !important; overflow-y: auto !important;
+  width: min(430px, calc(100vw - 24px)) !important; }
+html body .admin-login-modal { background: linear-gradient(160deg, rgba(30,35,52,.94), rgba(12,15,24,.96)) !important; border: 1px solid var(--id-line-2) !important; }
+
+@media (max-width: 600px) {
+  html body #mobileOperationsHome .mobile-ops-card::after { background: radial-gradient(80% 60% at 50% 100%, color-mix(in srgb, var(--mod) 45%, transparent), transparent 70%) !important; }
+  html body #mobileOperationsHome button.is-active[aria-label^="Ir al"] { background: var(--mod-active, #fff) !important; width: 22px; border-radius: 99px; }
+  html body .mobile-ops-header-title, html body .mobile-ops-header strong, html body .mobile-ops-header h1, html body .mobile-ops-header h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .mobile-ops-header { gap: 8px; }
+  html body .mobile-ops-header-actions { flex: none; }
+  html body .mobile-ops-top, html body .mobile-ops-header > div:first-child { min-width: 0; flex: 1 1 auto; }
+}
+html, html body { background-color: var(--id-bg) !important; }
+html body:not(.pmu-neomorphic) { background-image: radial-gradient(90% 55% at 50% 0%, #1B2238 0%, transparent 70%), radial-gradient(70% 40% at 50% 110%, rgba(63,99,240,.22), transparent 70%) !important; }
+@media (max-width: 600px) {
+  html body .mobile-ops-brand { min-width: 0; flex: 1 1 auto; }
+  html body .mobile-ops-brand > div { min-width: 0; }
+  html body .mobile-ops-brand h1 { font-size: 16px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+html body #app-container[class*="mobile-operations"], html body #app-container.mobile-operations-home-active { background: radial-gradient(120% 70% at 50% 0%, #1A2036 0%, #0A0D14 62%) !important; }
+html body #mobileOperationsHome.mobile-operations-home { background: radial-gradient(90% 50% at 50% 0%, rgba(124,147,230,.12), transparent 70%), linear-gradient(180deg, #11151F, #0A0D14) !important; }
+
+/* ---------- Módulos y espacios de trabajo: neutros con acento propio ---------- */
+html body .activities-workspace:not(.hidden) { background: linear-gradient(180deg, #11151F, #0A0D14) !important; border-color: var(--id-line-2) !important; --mod: #FF8A4C; }
+html body #concejalWorkspace:not(.hidden) { --mod: #5C86FF; }
+html body .activities-workspace:not(.hidden) .activity-panel, html body .activities-workspace:not(.hidden) .activity-workspace-header, html body .activities-workspace:not(.hidden) header,
+html body .activity-registration-card, html body .activity-panel.activity-registration-card { background: rgba(28,33,48,.78) !important; border-color: var(--id-line) !important; }
+html body .activity-folder { background: rgba(26,31,45,.82) !important; border-color: var(--id-line) !important; }
+html body .activity-folder button, html body #closeActivitiesPlaceholder, html body #closeConcejalModuleBtn, html body .activities-workspace .activity-tab, html body .activities-workspace [class*="tab"] {
+  background: rgba(255,255,255,.07) !important; border: 1px solid var(--id-line-2) !important; box-shadow: none !important; }
+html body .activities-workspace [class*="tab"].active, html body .activities-workspace [class*="tab"].is-active, html body .activities-workspace [class*="tab"][aria-selected="true"], html body .activities-workspace [class*="tab"][aria-pressed="true"] {
+  background: color-mix(in srgb, var(--mod) 30%, transparent) !important; border-color: color-mix(in srgb, var(--mod) 70%, transparent) !important; }
+html body #newActivityBtnAll, html body .activities-workspace .activity-primary-btn, html body .activities-workspace button[type="submit"] { background: linear-gradient(180deg, color-mix(in srgb, var(--mod) 92%, #fff 8%), color-mix(in srgb, var(--mod) 70%, #000)) !important; border: 1px solid rgba(255,255,255,.2) !important; box-shadow: 0 8px 22px color-mix(in srgb, var(--mod) 30%, transparent) !important; }
+html body #mainSidebar input, html body #mainSidebar select, html body #mainSidebar #miraResetBtn, html body .activities-workspace input, html body .activities-workspace select, html body .activities-workspace textarea { background-color: rgba(8,10,16,.6) !important; border-color: var(--id-line-2) !important; }
+html body #mainSidebar #miraSearchBtn { background: linear-gradient(180deg, #4C70F5, #2748C8) !important; }
+/* cada módulo del lateral/ventana con su color */
+html body details#dropdown-infomira { --mod: #FF7A9C; } html body details#dropdown-base-datos-general { --mod: #4CC9F0; } html body details#dropdown-testigos { --mod: #FFB547; }
+html body details#dropdown-puestos { --mod: #9A8BFF; } html body details#dropdown-barrios-puestos { --mod: #2DD4A8; } html body details#dropdown-actividades { --mod: #FF8A4C; }
+html body details#dropdown-concejal { --mod: #5C86FF; } html body details#dropdown-pqrs-admin { --mod: #A3E635; }
+html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-infomira[open], #dropdown-infomira.mobile-ops-selected-module) { border-top: 2px solid #FF7A9C !important; }
+html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-puestos.mobile-ops-selected-module) { border-top: 2px solid #9A8BFF !important; }
+html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-infomira.mobile-ops-selected-module) { border-top: 2px solid #FF7A9C !important; }
+html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar:has(#dropdown-barrios-puestos.mobile-ops-selected-module) { border-top: 2px solid #2DD4A8 !important; }
+html body .mobile-ops-modtitle { color: var(--id-ink) !important; }
+html body section#activitiesPlaceholder.activities-workspace, html body section#concejalWorkspace.activities-workspace { background: linear-gradient(180deg, #11151F, #0A0D14) !important; }
+html body section.activities-workspace .activities-header, html body section.activities-workspace .activity-view.activity-panel, html body section.activities-workspace div.activity-panel,
+html body section.activities-workspace .activity-card, html body section.activities-workspace .concejal-panel, html body section.activities-workspace article { background: rgba(28,33,48,.8) !important; border-color: var(--id-line) !important; }
+html body section.activities-workspace .activity-folder { background: rgba(38,44,62,.85) !important; }
+html body section.activities-workspace .folder-icon { background: color-mix(in srgb, var(--mod) 20%, transparent) !important; }
+html body section.activities-workspace .activity-folder button, html body section.activities-workspace .activities-tabs button, html body section.activities-workspace nav button { background-image: none !important; background-color: rgba(255,255,255,.07) !important; border-color: var(--id-line-2) !important; }
+html body section.activities-workspace .brand-pill { background: color-mix(in srgb, var(--mod) 20%, transparent) !important; border: 1px solid color-mix(in srgb, var(--mod) 55%, transparent) !important; box-shadow: none !important; }
+html body section.activities-workspace .hero-title-cyan { color: var(--mod) !important; -webkit-text-fill-color: var(--mod) !important; background: none !important; }
+html body section.activities-workspace .top-control-btn, html body section.activities-workspace .activity-mobile-tab, html body section.activities-workspace .concejal-register-choice, html body section.activities-workspace .activity-secondary-btn {
+  background: rgba(255,255,255,.07) !important; background-image: none !important; border: 1px solid var(--id-line-2) !important; box-shadow: none !important; }
+html body section.activities-workspace .activity-mobile-tab.active, html body section.activities-workspace .activity-mobile-tab.is-active, html body section.activities-workspace .activity-mobile-tab[aria-selected="true"], html body section.activities-workspace .concejal-register-choice.active, html body section.activities-workspace .concejal-register-choice.is-active, html body section.activities-workspace .concejal-register-choice[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--mod) 28%, transparent) !important; border-color: color-mix(in srgb, var(--mod) 70%, transparent) !important; }
+html body section.activities-workspace .concejal-mini-map-wrap, html body section.activities-workspace .activity-search, html body section.activities-workspace .activities-header, html body section.activities-workspace .activity-view { border-color: var(--id-line) !important; }
+html body section.activities-workspace .activity-search { background: rgba(8,10,16,.6) !important; }
+html body section.activities-workspace .login-btn { background: linear-gradient(180deg, color-mix(in srgb, var(--mod) 92%, #fff 8%), color-mix(in srgb, var(--mod) 70%, #000)) !important; }
+html body .activities-workspace:not(.hidden) { border-color: var(--id-line-2) !important; box-shadow: none !important; }
+
+/* Ficha de barrio/puesto: nombre completo, sobre el módulo y fuera de la esfera del mapa */
+html body #floatingPuestoWidget[data-kind] { background: linear-gradient(155deg, rgba(34,40,58,.94), rgba(14,17,26,.97)) !important; }
+html body #floatingPuestoWidget .territory-card-header h3, html body #floatingPuestoWidget h3, html body #floatingPuestoWidget strong { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  html body #floatingPuestoWidget[data-kind="territory"], html body #floatingPuestoWidget[data-kind] { z-index: 2600 !important; right: 10px !important; left: 10px !important; width: auto !important; bottom: 12px !important; max-height: 46vh !important; overflow-y: auto !important; }
+  html body #app-container.mobile-operations-map-panel-active #floatingPuestoWidget:not(.hidden) { bottom: 12px !important; }
+}
+
+/* ---------- Páginas públicas y PIN de equipo ---------- */
+html body main.signup-wrap, html body main.activity-public-shell, html body main.card, html body main.renewal-card { background: none !important; }
+html body .signup-card, html body main.card, html body .activity-public-card, html body .renewal-card, html body .mira-module-pin-gate {
+  background: linear-gradient(160deg, rgba(34,40,58,.94), rgba(12,15,24,.97)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html body:not(.pmu-neomorphic) { background-color: var(--id-bg) !important; }
+html body .signup-card .notice, html body .signup-card p[class*="note"], html body .signup-card > p { background: rgba(255,255,255,.05) !important; border-color: var(--id-line) !important; }
+html body .mira-module-pin-gate button[type="submit"], html body .signup-card button[type="submit"], html body .activity-public-form button[type="submit"], html body main.card button[type="submit"] { background: linear-gradient(180deg, #4C70F5, #2748C8) !important; }
+html body .mira-module-pin-gate input, html body .signup-card input, html body main.card input, html body .activity-public-form input, html body .activity-public-form select, html body .activity-public-form textarea { background: rgba(8,10,16,.6) !important; border: 1px solid var(--id-line-2) !important; }
+html body .mira-pin-backdrop { background: rgba(6,8,13,.72) !important; }
+html body:has(main.card), html body:has(.signup-card), html body:has(.renewal-card), html body:has(.activity-public-shell) { background-image: radial-gradient(90% 55% at 50% 0%, #1B2238 0%, transparent 70%) !important; background-color: var(--id-bg) !important; }
+html body main.card button, html body .renewal-card button, html body main.card button *, html body .signup-card button[type="submit"] { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body main.card a, html body .signup-card a { color: #B9C7FF !important; -webkit-text-fill-color: #B9C7FF !important; }
+html body #miraModulePinGate { background: linear-gradient(160deg, rgba(34,40,58,.96), rgba(12,15,24,.98)) !important; border: 1px solid var(--id-line-2) !important; }
+html body #miraModulePinGate input { background: rgba(8,10,16,.6) !important; border-color: var(--id-line-2) !important; }
+html body #miraModulePinGate button[type="submit"], html body #miraModulePinGate .mira-module-pin-submit { background: linear-gradient(180deg, #4C70F5, #2748C8) !important; box-shadow: 0 8px 22px rgba(39,72,200,.3) !important; }
+html:has(main.card), html:has(.signup-card), html:has(.renewal-card), html:has(.activity-public-shell) { background: var(--id-bg) !important; }
+html body:has(main.card)::before, html body:has(main.card)::after { background: none !important; }

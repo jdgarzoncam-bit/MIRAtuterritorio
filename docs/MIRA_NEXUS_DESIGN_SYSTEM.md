@@ -2,6 +2,14 @@
 
 Rama: `claude/mira-nexus-design-system` (QA; no toca `main`, PR #53 ni producción). Costo cero: sin librerías nuevas, sin fuentes remotas, sin paso de compilación.
 
+## Actualización 2026-12-16 · identidad visual y móvil (vigente sobre lo anterior)
+- **Paleta:** base grafito (`--id-bg #0A0D14`, superficies `rgba(20,24,35,.82)`, línea `rgba(255,255,255,.11/.2)`, texto `#EEF1F8`). El azul de marca (`#3F63F0` → `#2748C8`) queda sólo en acciones principales. Cada módulo tiene color propio (`--mod`): InfoMIRA `#FF7A9C`, Base de datos `#4CC9F0`, Testigos `#FFB547`, Info Electoral `#9A8BFF`, Barrios `#2DD4A8`, Actividades `#FF8A4C`, Concejal `#5C86FF`, PQRS `#A3E635`, Permisos `#CBD5E1`, Mapa `#F472B6` (fuente: `mira-icons.js` → `MIRA_MODCOLOR`).
+- **Íconos:** `mira-icons.js` (`MIRA_ICONS`), duotono: trazo `currentColor` + relleno `var(--mod)`. Los usan el menú de escritorio y el carrusel móvil.
+- **Barra superior (≥601 px):** menú de módulos centrado en su isla; búsqueda, mensajes, notificaciones y perfil en islas redondas independientes a la derecha.
+- **Móvil (≤600 px):** carrusel con tarjeta por módulo; cada módulo abre como ventana a pantalla completa con barra única "‹ Volver"; InfoMIRA y Barrios muestran el mapa en una esfera de cristal inferior; sin acceso → pantalla completa con candado (`MiraAccount.showLock`).
+- **Estilos:** `mira-nexus.css` + `mira-mobile-nexus.css` + `mira-identity.css` (+ `mira-mobile-performance.css`) se unen en `mira-bundle.css` con `npm run build:css`; el test `css-bundle` falla si el bundle está desactualizado. Capas: `@layer nx-keep, nx-off` (sólo lo listado en `nx-keep` conserva `backdrop-filter`).
+- **Reglas aprendidas:** no centrar tarjetas con `transform` (iOS Safari lo dejaba sin aplicar; usar `inset:0; margin:auto`); eventos `mira:authenticated`/`mira:signed-out` se emiten en `window`; la mensajería consulta cada 3 s con el chat abierto y cada 15 s en segundo plano.
+
 ## Referentes (inspiración, sin copiar)
 | Referente | Qué se tomó como criterio | Dónde se refleja |
 |---|---|---|

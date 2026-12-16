@@ -154,3 +154,21 @@ html body #floatingPuestoWidget .territory-card-header h3, html body #floatingPu
   html body #floatingPuestoWidget[data-kind="territory"], html body #floatingPuestoWidget[data-kind] { z-index: 2600 !important; right: 10px !important; left: 10px !important; width: auto !important; bottom: 12px !important; max-height: 46vh !important; overflow-y: auto !important; }
   html body #app-container.mobile-operations-map-panel-active #floatingPuestoWidget:not(.hidden) { bottom: 12px !important; }
 }
+
+/* ---------- Páginas públicas y PIN de equipo ---------- */
+html body main.signup-wrap, html body main.activity-public-shell, html body main.card, html body main.renewal-card { background: none !important; }
+html body .signup-card, html body main.card, html body .activity-public-card, html body .renewal-card, html body .mira-module-pin-gate {
+  background: linear-gradient(160deg, rgba(34,40,58,.94), rgba(12,15,24,.97)) !important; border: 1px solid var(--id-line-2) !important; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html body:not(.pmu-neomorphic) { background-color: var(--id-bg) !important; }
+html body .signup-card .notice, html body .signup-card p[class*="note"], html body .signup-card > p { background: rgba(255,255,255,.05) !important; border-color: var(--id-line) !important; }
+html body .mira-module-pin-gate button[type="submit"], html body .signup-card button[type="submit"], html body .activity-public-form button[type="submit"], html body main.card button[type="submit"] { background: linear-gradient(180deg, #4C70F5, #2748C8) !important; }
+html body .mira-module-pin-gate input, html body .signup-card input, html body main.card input, html body .activity-public-form input, html body .activity-public-form select, html body .activity-public-form textarea { background: rgba(8,10,16,.6) !important; border: 1px solid var(--id-line-2) !important; }
+html body .mira-pin-backdrop { background: rgba(6,8,13,.72) !important; }
+html body:has(main.card), html body:has(.signup-card), html body:has(.renewal-card), html body:has(.activity-public-shell) { background-image: radial-gradient(90% 55% at 50% 0%, #1B2238 0%, transparent 70%) !important; background-color: var(--id-bg) !important; }
+html body main.card button, html body .renewal-card button, html body main.card button *, html body .signup-card button[type="submit"] { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body main.card a, html body .signup-card a { color: #B9C7FF !important; -webkit-text-fill-color: #B9C7FF !important; }
+html body #miraModulePinGate { background: linear-gradient(160deg, rgba(34,40,58,.96), rgba(12,15,24,.98)) !important; border: 1px solid var(--id-line-2) !important; }
+html body #miraModulePinGate input { background: rgba(8,10,16,.6) !important; border-color: var(--id-line-2) !important; }
+html body #miraModulePinGate button[type="submit"], html body #miraModulePinGate .mira-module-pin-submit { background: linear-gradient(180deg, #4C70F5, #2748C8) !important; box-shadow: 0 8px 22px rgba(39,72,200,.3) !important; }
+html:has(main.card), html:has(.signup-card), html:has(.renewal-card), html:has(.activity-public-shell) { background: var(--id-bg) !important; }
+html body:has(main.card)::before, html body:has(main.card)::after { background: none !important; }

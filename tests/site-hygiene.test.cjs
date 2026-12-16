@@ -107,7 +107,7 @@ test("mira-nexus.css es autocontenido y respeta accesibilidad y movimiento reduc
     assert.ok(css.toUpperCase().includes(token), "falta el token " + token);
   }
   const html = read("index.html");
-  assert.match(html, /mira-nexus\.css\?v=/);
+  assert.match(html, /mira-bundle\.css\?v=/);
   assert.match(html, /mira-nexus\.js\?v=/);
 });
 
@@ -134,7 +134,7 @@ test("los módulos NEXUS cargados existen y la barra superior no define permisos
 });
 
 test("las páginas de cuenta cargan el sistema NEXUS y el traductor de errores de origen", () => {
-  for (const name of ["registro-usuario.html", "reset-password.html", "actividad.html"]) assert.match(read(name), /mira-nexus\.css/, name);
+  for (const name of ["registro-usuario.html", "reset-password.html", "actividad.html"]) assert.match(read(name), /mira-bundle\.css/, name);
   for (const name of ["index.html", "registro-usuario.html", "reset-password.html"]) assert.match(read(name), /mira-errors\.js/, name);
   const errs = read("mira-errors.js");
   assert.match(errs, /invalid\[ _\]origin/i);

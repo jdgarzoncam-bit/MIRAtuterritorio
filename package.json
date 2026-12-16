@@ -4,6 +4,7 @@
   "private": true,
   "description": "MIRA TU TERRITORIO — sitio estático (GitHub Pages) con Neon Auth y Neon Data API.",
   "scripts": {
+    "build:css": "node scripts/build-css.cjs",
     "check": "node scripts/check-syntax.cjs",
     "test": "node --test tests/*.test.cjs",
     "validate": "npm run check && npm test"
