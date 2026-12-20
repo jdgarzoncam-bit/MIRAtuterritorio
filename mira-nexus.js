@@ -178,8 +178,12 @@
     ["activitiesPlaceholder", "concejalWorkspace"].forEach(function (id) {
       var w = document.getElementById(id); if (w && !w.classList.contains("hidden")) click(id === "activitiesPlaceholder" ? "closeActivitiesPlaceholder" : "closeConcejalModuleBtn");
     });
-    if (keep !== "dropdown-infomira") click("miraResetBtn");
-    if (keep !== "dropdown-barrios-puestos") click("reset-barrios-filters");
+    function val(id) { var e = document.getElementById(id); return !!(e && e.value); }
+    var est = document.getElementById("miraEstadoSelect"), res = document.getElementById("miraInternalResultsContainer");
+    var dirtyMira = val("cuidadorSearchInput") || (est && est.selectedIndex > 0) || (res && res.children.length > 0);
+    var dirtyTerr = val("barriosSearchInput") || val("puestosSearchInput");
+    if (keep !== "dropdown-infomira" && dirtyMira) click("miraResetBtn");
+    if (keep !== "dropdown-barrios-puestos" && dirtyTerr) click("reset-barrios-filters");
     var fw = document.getElementById("floatingPuestoWidget"); if (fw) fw.classList.add("hidden");
     document.querySelectorAll("#mainSidebar details[open]").forEach(function (d) { if (d.id !== keep) d.open = false; });
     document.querySelectorAll("#mainSidebar .mira-module-flyout.is-visible").forEach(function (f) { var d = f.closest("details") || f.__dd; if (keep === "admin" || (d && !d.open)) f.classList.remove("is-visible"); });
@@ -426,7 +430,7 @@
   var actThrottle = 0;
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, onActivity, { passive: true, capture: true }); });
   window.addEventListener("mousemove", function () { var n = Date.now(); if (n - actThrottle > 4000) { actThrottle = n; if (presence === "online") lastActive = n; } }, { passive: true });
-  setInterval(evalPresence, 5000);
+  setInterval(function () { if (!document.hidden) evalPresence(); }, 8000);
   window.addEventListener("online", evalPresence); window.addEventListener("offline", evalPresence);
 
   /* --- Bienvenida (notificación) y despedida (pantalla completa) --- */
@@ -467,7 +471,7 @@
     document.addEventListener("toggle", sync, true);
     var fw = document.getElementById("floatingPuestoWidget");
     if (fw) new MutationObserver(sync).observe(fw, { attributes: true, attributeFilter: ["class"] });
-    setInterval(sync, 1500);
+    setInterval(function () { if (!document.hidden) sync(); }, 2500);
   }
   window.MiraNexus = window.MiraNexus || {}; window.MiraNexus.notify = notify;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
@@ -553,7 +557,7 @@
     if (sb) new MutationObserver(sync).observe(sb, cfg);
     document.querySelectorAll(".activities-workspace, .admin-permissions-overlay, #floatingPuestoWidget").forEach(function (el) { new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class", "style", "aria-hidden"] }); });
     window.addEventListener("resize", function () { var f = openFlyout(); if (f) { delete f.dataset.placed; sync(); } });
-    setInterval(sync, 800); sync();
+    setInterval(function () { if (!document.hidden) sync(); }, 2000); sync();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

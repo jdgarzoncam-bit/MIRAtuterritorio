@@ -1336,3 +1336,42 @@ html body #floatingPuestoWidget[data-kind] { max-height: calc(100dvh - 110px) !i
 html body #floatingPuestoWidget .territory-card-header, html body #floatingPuestoWidget .territory-card-header > div { min-width: 0; max-width: 100%; }
 html body #floatingPuestoWidget .territory-card-header h3 { font-size: 1.05rem; line-height: 1.3; word-break: normal; overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 430px) { html body .mobile-ops-brand-mark { display: none !important; } html body .mobile-ops-brand h1 { font-size: 17px !important; } }
+
+/* ---------- Móvil: sin desenfoque (se repinta en cada scroll); fondos opacos ---------- */
+@media (max-width: 900px), (hover: none) {
+  @layer nx-keep {
+    html body .nx-lock, html body .mobile-ops-back.is-visible, html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar,
+    html body .nx-appwin, html body .nx-pop, html body .mira-module-pin-gate, html body .floating-puesto-card, html body #floatingPuestoWidget, html body .admin-permissions-overlay, html body .nx-backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  }
+  html body .nx-lock { background: rgba(10,16,32,.88) !important; }
+  html body .mobile-ops-card { box-shadow: 0 10px 24px rgba(0,0,0,.4) !important; }
+  html body #app-container .neo-tactile-sidebar, html body .nx-appwin { box-shadow: 0 12px 30px rgba(0,0,0,.45) !important; }
+  html body .mobile-ops-carousel { will-change: scroll-position; -webkit-overflow-scrolling: touch; }
+  html body #mainSidebar .sidebar-content, html body .activities-workspace, html body .nx-t-thread, html body .nx-t-items { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; transform: translateZ(0); }
+}
+@media (prefers-reduced-motion: reduce) { html body * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+
+/* ===== Dinamismo cromático (sólo con la paleta oficial) ===== */
+html body .nx-appwin, html body .nx-lock-card, html body .admin-permissions-overlay > *, html body .floating-puesto-card, html body #floatingPuestoWidget[data-kind],
+html body.nx-topnav-on #mainSidebar .neo-tactile-sidebar > .mira-module-flyout.is-visible, html body .nx-resumen, html body .activities-workspace .activity-panel {
+  background: radial-gradient(120% 90% at 0% 0%, rgba(59,130,246,.26) 0%, transparent 55%), radial-gradient(90% 70% at 100% 100%, rgba(29,78,216,.30) 0%, transparent 60%), linear-gradient(160deg, #17223B, #0F172A) !important; }
+html body .nx-appwin::before, html body .admin-permissions-overlay > *::before, html body.nx-topnav-on .mira-module-flyout.is-visible::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 2px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, transparent, #3B82F6 20%, #93C5FD 50%, #3B82F6 80%, transparent); pointer-events: none; z-index: 2; }
+html body .nx-eyebrow, html body [class*="eyebrow"], html body .inline-badge, html body .brand-pill { color: var(--pal-soft) !important; -webkit-text-fill-color: var(--pal-soft) !important; letter-spacing: .12em; }
+html body .nx-appwin h2, html body .nx-win-bar h2, html body .activities-header h1, html body .nx-lock h2 { background: linear-gradient(90deg, #F8FAFF, #93C5FD); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent !important; color: transparent !important; }
+html body .nx-g-val, html body .nx-rs-card strong, html body .nx-tile b, html body .nx-kpi, html body [class*="stat"] > strong { color: var(--pal-soft) !important; -webkit-text-fill-color: var(--pal-soft) !important; }
+html body .nx-rs-card, html body .nx-tile, html body [class*="stat-card"], html body .activity-folder, html body .territory-card-fields > div { background: linear-gradient(160deg, rgba(59,130,246,.14), rgba(15,23,42,.55)) !important; border: 1px solid rgba(147,197,253,.22) !important; }
+html body .nx-rs-card:hover, html body .nx-tile:hover, html body .activity-folder:hover { border-color: rgba(147,197,253,.55) !important; transform: translateY(-2px); transition: transform 180ms ease, border-color 180ms ease; }
+html body .nx-hbars i, html body .nx-hbar-fill { background: linear-gradient(90deg, #1D4ED8, #3B82F6 55%, #93C5FD) !important; }
+html body .nx-chip.is-active { box-shadow: 0 6px 20px rgba(59,130,246,.45) !important; }
+html body .nx-chip svg [fill]:not([fill="none"]) { fill: var(--mod, #3B82F6); fill-opacity: .55; }
+html body .nx-chip:hover svg { color: #fff; }
+html body button.nx-btn-sec, html body .activity-secondary-btn, html body .nx-tag { background: rgba(59,130,246,.14) !important; border: 1px solid rgba(147,197,253,.38) !important; }
+html body button.nx-btn-sec:hover, html body .activity-secondary-btn:hover { background: rgba(59,130,246,.28) !important; }
+html body ::selection { background: rgba(59,130,246,.5); }
+html body .nx-t-item.is-on { background: linear-gradient(90deg, rgba(59,130,246,.3), transparent) !important; }
+html body.nx-topnav-on #map::after { background: radial-gradient(70% 50% at 20% 0%, rgba(29,78,216,.28), transparent 70%), radial-gradient(60% 50% at 90% 100%, rgba(59,130,246,.2), transparent 70%), linear-gradient(180deg, rgba(15,23,42,.5) 0, transparent 16%) !important; }
+@media (max-width: 600px) {
+  html body #mobileOperationsHome .mobile-ops-card, html body #mobileOperationsHome .mobile-ops-card[class*="tone-"] { background: radial-gradient(100% 70% at 0% 0%, color-mix(in srgb, var(--mod) 55%, transparent), transparent 62%), linear-gradient(165deg, #1B2C55, #0F172A 85%) !important; border-color: color-mix(in srgb, var(--mod) 65%, transparent) !important; }
+  html body #mobileOperationsHome .mobile-ops-card-icon { background: color-mix(in srgb, var(--mod) 30%, transparent) !important; border-color: color-mix(in srgb, var(--mod) 70%, transparent) !important; }
+  html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar { background: radial-gradient(120% 60% at 0% 0%, rgba(59,130,246,.28), transparent 55%), linear-gradient(160deg, #1B2C55, #0F172A 70%) !important; }
+}

@@ -16,8 +16,8 @@
     "mobile-map": s('<path' + F + ' d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>')
   };
   window.MIRA_MODCOLOR = {
-    "dropdown-infomira": "#93C5FD", "dropdown-base-datos-general": "#3B82F6", "dropdown-testigos": "#93C5FD",
-    "dropdown-puestos": "#3B82F6", "dropdown-barrios-puestos": "#93C5FD", "dropdown-actividades": "#3B82F6",
-    "dropdown-concejal": "#93C5FD", "dropdown-pqrs-admin": "#3B82F6", "admin-permissions": "#DBEAFE", "mobile-map": "#93C5FD"
+    "dropdown-infomira": "#3B82F6", "dropdown-base-datos-general": "#93C5FD", "dropdown-testigos": "#1D4ED8",
+    "dropdown-puestos": "#DBEAFE", "dropdown-barrios-puestos": "#3B82F6", "dropdown-actividades": "#93C5FD",
+    "dropdown-concejal": "#1D4ED8", "dropdown-pqrs-admin": "#DBEAFE", "admin-permissions": "#3B82F6", "mobile-map": "#93C5FD"
   };
 })();
