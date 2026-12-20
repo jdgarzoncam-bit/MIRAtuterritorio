@@ -8,7 +8,7 @@
 
   const modules = [...content.querySelectorAll(':scope > details.custom-dropdown')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let busy = false;
+  let busy = false, pending = null;
 
   function setState(module, open) {
     module.classList.toggle('pmu-module-active', open);
@@ -27,9 +27,10 @@
 
   content.addEventListener('click', async event => {
     const summary = event.target.closest(':scope > details.custom-dropdown > summary');
-    if (!summary || !content.contains(summary) || busy) return;
+    if (!summary || !content.contains(summary)) return;
     event.preventDefault();
     event.stopPropagation();
+    if (busy) { pending = summary; return; } // no se pierden clics durante la animación
 
     const selected = summary.parentElement;
     const shouldOpen = !selected.open;
@@ -39,7 +40,7 @@
         if (module !== selected && module.open) {
           const body = module.querySelector(':scope > .dropdown-content');
           await animate(body,
-            [{opacity:1,transform:'translateY(0)',filter:'blur(0)'},{opacity:0,transform:'translateY(-6px)',filter:'blur(3px)'}],
+            [{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-6px)'}],
             145,'ease-in');
           module.open = false;
           setState(module, false);
@@ -50,18 +51,19 @@
         setState(selected, true);
         const body = selected.querySelector(':scope > .dropdown-content');
         await animate(body,
-          [{opacity:0,transform:'translateY(-8px)',filter:'blur(4px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],
+          [{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],
           260,'cubic-bezier(.2,.75,.25,1)');
       } else {
         const body = selected.querySelector(':scope > .dropdown-content');
         await animate(body,
-          [{opacity:1,transform:'translateY(0)',filter:'blur(0)'},{opacity:0,transform:'translateY(-5px)',filter:'blur(3px)'}],
+          [{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-5px)'}],
           145,'ease-in');
         selected.open = false;
         setState(selected, false);
       }
     } finally {
       busy = false;
+      if (pending) { const next = pending; pending = null; next.click(); }
     }
   }, true);
 

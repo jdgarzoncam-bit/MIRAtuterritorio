@@ -285,3 +285,11 @@ html body.nx-topnav-on #map::after { background: radial-gradient(70% 50% at 20% 
   html body #mobileOperationsHome .mobile-ops-card-icon { background: color-mix(in srgb, var(--mod) 30%, transparent) !important; border-color: color-mix(in srgb, var(--mod) 70%, transparent) !important; }
   html body #app-container.mobile-operations-module-active #mainSidebar > .neo-tactile-sidebar, html body #app-container.mobile-operations-map-panel-active #mainSidebar > .neo-tactile-sidebar { background: radial-gradient(120% 60% at 0% 0%, rgba(59,130,246,.28), transparent 55%), linear-gradient(160deg, #1B2C55, #0F172A 70%) !important; }
 }
+
+/* 2026-12-20 — objetivos táctiles mínimos de 44 px en móvil (auditoría) */
+@media (max-width:600px){
+  #cuidadorSearchInput,#miraEstadoSelect,#miraSearchBtn,#miraResetBtn,#electoralYearFilter,
+  #reset-barrios-filters,#closeActivitiesPlaceholder,#activitiesArchiveSearch,#newActivityBtnAll,
+  #concejalWorkspace button,#activitiesPlaceholder button,#mobileOpsExit{min-height:44px;min-width:44px}
+  #miraSearchBtn,#miraResetBtn,#reset-barrios-filters,#closeActivitiesPlaceholder{min-width:44px}
+}

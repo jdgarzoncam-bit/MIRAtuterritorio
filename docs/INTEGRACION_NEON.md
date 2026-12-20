@@ -73,3 +73,8 @@ El commit `5c4ecad6adf4b4b71d398347dca44a5f3c493603` renovó la versión de cach
 - Políticas y estado real: PostgreSQL en Neon `production`.
 - Historial de despliegue: GitHub Actions, workflow `pages.yml`.
 - Este documento es un registro operativo; no reemplaza las políticas activas ni autoriza ejecutar SQL.
+
+
+---
+## Actualización 2026-12-20
+- Veredicto: vigente (endpoints y reglas de no-secretos correctos); conteos de 2026-11-28 desactualizados; añadir 'Invalid origin' (dominios de confianza de Neon Auth).

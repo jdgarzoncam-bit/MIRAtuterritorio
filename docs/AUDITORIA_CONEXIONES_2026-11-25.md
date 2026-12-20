@@ -33,3 +33,8 @@
 - No se ejecutaron migraciones de esquema ni cambios de RLS/grants.
 - No se copiaron datos QA sobre producción.
 - No se eliminaron fichas de personas.
+
+
+---
+## Actualización 2026-12-20
+- Veredicto: histórico. El pendiente de RLS quedó resuelto (2026-12-16); `docs/neon-security.sql` es un borrador retirado, no aplicar.

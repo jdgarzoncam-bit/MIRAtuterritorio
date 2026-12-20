@@ -36,3 +36,6 @@ Licencias: Geist (SIL OFL 1.1) y Lucide (ISC) permiten uso libre; en esta fase *
 | 6 | Control administrativo | Ya existen aprobar/suspender/reactivar, roles, matriz de permisos por módulo y auditoría con RLS. **Falta** revocar sesiones: Neon Auth lo hace con su API de administración (clave de servidor), que no puede vivir en el frontend | Requiere una función de borde/servidor y tu autorización |
 
 Siguientes pasos sugeridos: conectar la tabla a «Base de datos general» (lectura paginada en servidor con `fetchPage`), luego Actividades y Testigos; activar el visor de esquema en QA dentro de Control administrativo.
+
+## Actualización 2026-12-20
+Paleta oficial única: #0F172A, #1D4ED8, #3B82F6, #93C5FD, #DBEAFE, #F8FAFF. Los colores por módulo (`MIRA_MODCOLOR`) ciclan solo estos tonos. Objetivo táctil mínimo en móvil: 44 px. Tras editar cualquier CSS fuente: `node scripts/build-css.cjs`.

@@ -147,3 +147,11 @@ Revisión visual a 390 px con datos simulados (sin desbordes horizontales en los
 3. Prueba de extremo a extremo de los correos (registro y restablecimiento) y SMTP propio.
 4. Decidir el enmascaramiento de datos en `public_lookup_participant` y la limpieza de `infomira_red`.
 5. Plan de pago de Neon si se necesitan snapshots programados y ramas protegidas.
+
+
+---
+## Actualización 2026-12-20 (validación contra el estado actual)
+- RLS: las 3 tablas que aquí figuran sin RLS (`participant_access_*`) ya lo tienen; 25/25 tablas de `mira` con RLS.
+- Conteos vigentes: 2 actividades (aquí 1), 356 eventos de auditoría (aquí 202), 616 personas, 636 InfoMIRA.
+- Ramas de Neon: varias listadas como obsoletas ya están archivadas; sigue pendiente proteger la rama de producción.
+- Veredicto: vigente como línea base histórica; las cifras deben leerse con esta actualización. Ver `ANALISIS_PROFUNDO_2026-12-20.md`.
