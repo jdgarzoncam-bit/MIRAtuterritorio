@@ -1394,3 +1394,19 @@ html body.nx-topnav-on #map::after { background: radial-gradient(70% 50% at 20% 
   small,b,label,strong{font-size:max(12px,var(--nx-fs,12px))!important}
   #closeActivitiesPlaceholder,#mobileOpsExit,.mobile-ops-ico,#concejalBarrioInput,#activitiesPlaceholder [role=tab],#activitiesPlaceholder .activities-tab,#activitiesPlaceholder input,#activitiesPlaceholder button{min-height:44px!important}
 }
+
+/* Centro de notificaciones (ventana) */
+.nx-notifs{display:grid;gap:10px;padding:4px 2px}
+.nx-notifrow{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(23,34,59,.82);border:1px solid rgba(147,197,253,.18)}
+.nx-notifrow.is-new{border-color:#3B82F6;background:linear-gradient(135deg,rgba(29,78,216,.28),rgba(23,34,59,.82))}
+.nx-notifrow strong{display:block;font-size:15px}
+.nx-notifrow p{margin:4px 0;font-size:13.5px;line-height:1.4;opacity:.9}
+.nx-notifrow time{font-size:12px;opacity:.7}
+.nx-notif-dot-m{position:absolute;top:6px;right:6px}
+.nx-pop-all{display:block;width:100%;margin-top:6px;text-align:center;min-height:40px}
+.nx-pendreq{display:grid;gap:10px;margin-bottom:12px}
+.nx-pend-h{margin:0;font-size:15px;color:#93C5FD}
+.nx-pend-act{display:flex;gap:8px;margin-top:10px}
+.nx-pend-act button{min-height:44px;flex:1}
+.nx-pend-note{margin:0;font-size:12.5px;opacity:.75}
+@media (max-width:600px){.mobile-ops-brand h1{font-size:15px;white-space:normal;line-height:1.15}}

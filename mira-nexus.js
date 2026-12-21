@@ -284,7 +284,8 @@
     var box = $(".nx-notif", bar), dot = $(".nx-bell-dot", bar);
     dot.hidden = unread === 0;
     box.innerHTML = '<div class="nx-pop-h"><strong>Notificaciones</strong>' + (notes.length ? '<button type="button" class="nx-pop-link" data-clear>Limpiar</button>' : "") + "</div>" +
-      (notes.length ? notes.map(function (n) { return '<div class="nx-note"><span class="nx-note-ic nx-note-' + n.kind + '"></span><div><strong>' + esc(n.title) + "</strong><small>" + esc(n.text) + '</small></div><time>' + esc(n.time) + "</time></div>"; }).join("") : '<p class="nx-pop-empty">Sin notificaciones nuevas.</p>');
+      (notes.length ? notes.map(function (n) { return '<div class="nx-note"><span class="nx-note-ic nx-note-' + n.kind + '"></span><div><strong>' + esc(n.title) + "</strong><small>" + esc(n.text) + '</small></div><time>' + esc(n.time) + "</time></div>"; }).join("") : '<p class="nx-pop-empty">Sin notificaciones nuevas.</p>') +
+      '<button type="button" class="nx-pop-link nx-pop-all" data-all>Ver historial completo</button>';
   }
   function notify(title, text, kind) {
     notes.unshift({ title: title, text: text || "", kind: kind || "info", time: new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }) });
@@ -302,7 +303,7 @@
     renderNotes();
     bell.addEventListener("click", function () { togglePop(bell, notif); if (!notif.hidden) { unread = 0; renderNotes(); } });
     prof.addEventListener("click", function () { fillProfile(); togglePop(prof, menu); });
-    notif.addEventListener("click", function (e) { if (e.target.closest("[data-clear]")) { notes = []; unread = 0; renderNotes(); } });
+    notif.addEventListener("click", function (e) { if (e.target.closest("[data-all]")) { togglePop(bell, notif, false); if (window.MiraAccount && window.MiraAccount.openNotifications) window.MiraAccount.openNotifications(); return; } if (e.target.closest("[data-clear]")) { notes = []; unread = 0; renderNotes(); } });
     $(".nx-pm-logout", bar).addEventListener("click", function () { var h = document.getElementById("platformHomeBtn"); if (h) h.click(); });
     document.addEventListener("click", function (e) { if (!e.target.closest(".nx-bellwrap,.nx-profwrap")) togglePop(bell, notif, false), togglePop(prof, menu, false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { togglePop(bell, notif, false); togglePop(prof, menu, false); } });

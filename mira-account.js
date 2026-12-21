@@ -179,6 +179,52 @@
     var n = convos.reduce(function (s, c) { return s + Number(c.unread || 0); }, 0), dot = $(".nx-msg-dot"); if (dot) dot.hidden = n === 0;
   }
 
+  /* ---------- centro de notificaciones (móvil y escritorio) ---------- */
+  var notifRows = [], SEEN_KEY = "miraNotifSeenAt";
+  function seenAt() { try { return Number(localStorage.getItem(SEEN_KEY) || 0); } catch (e) { return 0; } }
+  function markSeen() { try { localStorage.setItem(SEEN_KEY, String(Date.now())); } catch (e) {} }
+  function unreadNotifs() { var t = seenAt(); return notifRows.filter(function (r) { return !r.read_at || Date.parse(r.created_at) > t; }).filter(function (r) { return Date.parse(r.created_at) > t; }).length; }
+  function updateNotifDot() {
+    var n = unreadNotifs();
+    document.querySelectorAll(".nx-notif-dot-m").forEach(function (d) { d.hidden = n === 0; });
+  }
+  function fmtWhen(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("es-CO", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  function openNotifications() {
+    var body = document.createElement("div"); body.className = "nx-notifs";
+    body.innerHTML = '<p class="nx-empty">Cargando notificaciones…</p>';
+    openWin("notifs", "Notificaciones", "MIRA TU TERRITORIO · AVISOS", "Solicitudes, respuestas y avisos de la plataforma.", body);
+    var render = function () {
+      body.innerHTML = notifRows.length ? notifRows.map(function (r) {
+        return '<article class="nx-notifrow' + (Date.parse(r.created_at) > seenAt() ? " is-new" : "") + '"><span class="nx-note-ic nx-note-' + (r.kind === "request" ? "warn" : "info") + '"></span><div><strong>' + esc(r.title) + "</strong><p>" + esc(r.body || "") + "</p><time>" + esc(fmtWhen(r.created_at)) + "</time></div></article>";
+      }).join("") : '<p class="nx-empty">Sin notificaciones por ahora. Cuando alguien solicite un permiso o recibas una respuesta, aparecerá aquí.</p>';
+    };
+    var isAdm = account && account.role === "admin";
+    var pendBox = document.createElement("section"); pendBox.className = "nx-pendreq"; pendBox.hidden = true;
+    var histBox = document.createElement("div");
+    var loadPending = function () {
+      if (!isAdm) return;
+      api("list_pending_access_requests").then(function (rows) {
+        rows = rows || [];
+        if (!rows.length) { pendBox.hidden = true; return; }
+        pendBox.hidden = false;
+        pendBox.innerHTML = '<h3 class="nx-pend-h">Solicitudes pendientes (' + rows.length + ")</h3>" + rows.map(function (r) {
+          var what = r.kind === "role" ? "cambio de rol a " + esc(r.requested_role || "") : "permiso " + esc(r.action_key || "") + " en " + esc(r.module_key || "");
+          return '<article class="nx-notifrow is-new"><div><strong>' + esc(r.requester_name || r.requester_email || "Usuario") + "</strong><p>Solicita " + what + (r.note ? ". Nota: " + esc(r.note) : "") + "</p><time>" + esc(fmtWhen(r.created_at)) + '</time><div class="nx-pend-act"><button type="button" class="nx-btn-pri" data-res="1" data-id="' + esc(r.id) + '">Aprobar</button><button type="button" class="nx-btn" data-res="0" data-id="' + esc(r.id) + '">Rechazar</button></div></div></article>';
+        }).join("") + '<p class="nx-pend-note">Al aprobar, el solicitante recibe aviso; luego aplica el cambio en el módulo Permisos.</p>';
+      }).catch(function () { pendBox.hidden = true; });
+    };
+    pendBox.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-res]"); if (!b) return; b.disabled = true;
+      api("resolve_access_request", { p_id: b.dataset.id, p_approve: b.dataset.res === "1" }).then(function () { toast("Solicitud " + (b.dataset.res === "1" ? "aprobada" : "rechazada"), "Se notificó al solicitante."); loadPending(); }).catch(function (er) { b.disabled = false; toast("No se pudo resolver", er.message || ""); });
+    });
+    body.innerHTML = ""; body.appendChild(pendBox); body.appendChild(histBox);
+    body = histBox; body.innerHTML = '<p class="nx-empty">Cargando notificaciones…</p>'; loadPending();
+    api("list_my_notifications", { p_limit: 50 }).then(function (rows) {
+      notifRows = rows || []; render(); markSeen(); updateNotifDot();
+      if (notifRows.some(function (r) { return !r.read_at; })) api("mark_notifications_read").catch(function () {});
+    }).catch(function () { body.innerHTML = '<p class="nx-empty">No fue posible cargar las notificaciones. Revisa tu conexión.</p>'; });
+  }
+
   /* ---------- notificaciones del servidor ---------- */
   var fastT = 0, busy = false;
   function fastPoll() {
@@ -190,6 +236,7 @@
   function poll() {
     if (!available) return;
     api("list_my_notifications", { p_limit: 20 }).then(function (rows) {
+      notifRows = rows || []; updateNotifDot();
       var fresh = (rows || []).filter(function (r) { return !r.read_at && !seen[r.id]; }).reverse();
       fresh.forEach(function (r) { seen[r.id] = 1; if (window.MiraNexus && window.MiraNexus.notify) window.MiraNexus.notify(r.title, r.body, r.kind === "request" ? "warn" : "info"); });
       if (fresh.length) api("mark_notifications_read").catch(function () {});
@@ -216,8 +263,9 @@
   function mountMobile() {
     var box = $(".mobile-ops-header-actions"); if (!box || box.dataset.acc) return; box.dataset.acc = "1";
     var exit = $(".mobile-ops-exit", box);
-    [["Mi cuenta", '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', openProfile], ["Mensajes", '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', openMessages]].forEach(function (d) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "mobile-ops-iconbtn"; b.setAttribute("aria-label", d[0]); b.innerHTML = ico(d[1]);
+    [["Mi cuenta", '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', openProfile], ["Notificaciones", '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>', openNotifications], ["Mensajes", '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', openMessages]].forEach(function (d) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "mobile-ops-iconbtn"; b.setAttribute("aria-label", d[0]); b.innerHTML = ico(d[1]) + (d[0] === "Notificaciones" ? '<i class="nx-bell-dot nx-notif-dot-m" hidden></i>' : "");
+      b.style.position = "relative";
       b.addEventListener("click", d[2]); box.insertBefore(b, exit);
     });
   }
@@ -228,5 +276,5 @@
   window.addEventListener("mira:authenticated", function () { setTimeout(start, 600); });
   window.addEventListener("mira:signed-out", function () { clearInterval(pollT); closeWin(); account = null; available = null; seen = {}; });
   if (window.MIRA_CURRENT_USER) setTimeout(start, 800);
-  window.MiraAccount = { openProfile: openProfile, openMessages: openMessages, showLock: showLock };
+  window.MiraAccount = { openNotifications: openNotifications, openProfile: openProfile, openMessages: openMessages, showLock: showLock };
 })();
