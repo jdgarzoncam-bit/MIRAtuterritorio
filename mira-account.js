@@ -205,7 +205,7 @@
       if (!isAdm) return;
       api("list_pending_access_requests").then(function (rows) {
         rows = rows || []; pendRows = {}; rows.forEach(function (r) { pendRows[r.id] = r; });
-        if (!rows.length) { pendBox.hidden = true; return; }
+        if (!rows.length) { pendBox.hidden = false; pendBox.innerHTML = '<h3 class="nx-pend-h">Solicitudes pendientes (0)</h3><p class="nx-pend-note">No hay solicitudes pendientes. Cuando un usuario pida un permiso, aparecerá aquí con los botones Aprobar y Rechazar.</p>'; return; }
         pendBox.hidden = false;
         pendBox.innerHTML = '<h3 class="nx-pend-h">Solicitudes pendientes (' + rows.length + ")</h3>" + rows.map(function (r) {
           var what = r.kind === "role" ? "cambio de rol a " + esc(r.requested_role || "") : "permiso de " + esc((ACTIONS[r.action_key] || r.action_key || "").toLowerCase()) + " en " + esc(r.module_key || "");
