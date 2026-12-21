@@ -61,3 +61,9 @@ Método: pruebas automatizadas con Playwright (datos simulados, Leaflet simulado
 
 ## 5. Orden recomendado
 1. Verificar PIN en servidor (T13). 2. Paginación de InfoMIRA (T6). 3. Dominio de Neon Auth (T15, autorización). 4. Fallback GeoJSON propio (T9). 5. Dividir `app.js` y escapar `innerHTML` (T4). 6. Área táctil de casillas y fuente mínima (T14). 7. SRI/autoalojar SheetJS y Leaflet (T11). 8. Limpiar referencias y archivos sin uso (T8, T10). 9. Probar en iPhone y Leaflet real.
+
+## Actualización (mismo día, tarde)
+- T13 resuelto: bloqueo del PIN corregido y aplicado en producción (ver migrations/qa/README.md).
+- T9 resuelto (respaldo GeoJSON del propio sitio). T10 resuelto (archivos sin uso eliminados del repositorio).
+- Rama de producción de Neon: la protección no está disponible en el plan gratuito (HTTP 422).
+- T15: dominios de confianza actuales = solo `https://jdgarzoncam-bit.github.io`; falta conocer el dominio adicional desde el que aparece el error.

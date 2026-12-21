@@ -150,6 +150,8 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
     } catch (error) {
       let msg = String(error?.message || "").replace(/^\[Neon Data API[^\]]*\]\s*/, "").trim();
       if (/c[oó]digo de acceso no es correcto/i.test(msg)) msg = "El PIN es incorrecto. Verifica los 10 dígitos e intenta de nuevo.";
+      else if (/invalid origin|origin/i.test(msg)) msg = "Este sitio no está autorizado para iniciar sesión desde esta dirección. Abre la plataforma desde el enlace oficial de GitHub Pages.";
+      else if (/failed to fetch|networkerror|load failed/i.test(msg)) msg = "Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.";
       else if (/no est[aá] configurado/i.test(msg)) msg = "El acceso por PIN no está habilitado en este momento. Contacta al administrador.";
       setStatus(msg || "No fue posible validar el PIN.");
     } finally {
