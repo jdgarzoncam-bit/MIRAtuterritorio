@@ -186,30 +186,7 @@
    resizeMap();
   };
   window.MIRA_SHOW_MOBILE_MODULES=showOperationsHome;
-  document.getElementById('landingModulesBtn')?.addEventListener('click',()=>{
-   const modulesMenu=document.getElementById('miraQuickModules');
-   const modulesToggle=document.getElementById('miraQuickModulesToggle');
-   if(!modulesMenu||!modulesToggle){
-    console.error('[MIRA módulos] No se encontró el menú centralizado.');
-    return;
-   }
-   modulesMenu.classList.remove('hidden');
-   modulesToggle.click();
-   // Si tras el toque no aparece ni el PIN ni el panel, se avisa y se muestra qué falló (en vez de no hacer nada).
-   setTimeout(()=>{
-    const gate=document.getElementById('miraModulePinGate');
-    const panel=document.getElementById('miraQuickModulesPanel')||modulesMenu.querySelector('.mira-quick-panel');
-    if((gate&&!gate.hidden)||(panel&&!panel.classList.contains('hidden')))return;
-    document.getElementById('miraModulesFallback')?.remove();
-    const box=document.createElement('div');box.id='miraModulesFallback';box.setAttribute('role','alert');
-    box.style.cssText='position:fixed;left:16px;right:16px;bottom:24px;z-index:2147483000;background:#0F172A;color:#F8FAFF;border:1px solid #3B82F6;border-radius:16px;padding:16px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5)';
-    const errs=(window.__miraErrors||[]).slice(-3).join(' · ');
-    box.innerHTML='<strong>Los módulos no terminaron de cargar.</strong><br>Cierra esta pestaña y abre de nuevo el enlace, o pulsa Recargar.'+(errs?'<br><small style="opacity:.7">Detalle: '+errs.replace(/</g,'&lt;')+'</small>':'')+'<div style="margin-top:12px;display:flex;gap:8px"><button type="button" id="miraFbReload" style="min-height:44px;flex:1;border-radius:12px;border:0;background:#1D4ED8;color:#fff;font-weight:700">Recargar</button><button type="button" id="miraFbClose" style="min-height:44px;flex:1;border-radius:12px;border:1px solid #3B82F6;background:transparent;color:#F8FAFF">Cerrar</button></div>';
-    document.body.appendChild(box);
-    box.querySelector('#miraFbReload').onclick=()=>location.reload();
-    box.querySelector('#miraFbClose').onclick=()=>box.remove();
-   },600);
-  });
+  // El botón Módulos de la portada se gestiona en landing-modules.js (carga asincrónica, independiente de Leaflet).
   const restorePublicLanding=()=>{
    // La restauración inicial de Neon puede emitir mira:signed-out antes de
    // que el usuario envíe el formulario. No cancelar la intención de login.

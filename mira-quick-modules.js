@@ -281,3 +281,5 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
   restoreModulesFromNavigation();
   window.addEventListener("pageshow", restoreModulesFromNavigation);
 }
+window.__miraQuickReady = true;
+window.dispatchEvent(new Event("mira:quick-ready"));
