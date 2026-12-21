@@ -198,24 +198,40 @@
         return '<article class="nx-notifrow' + (Date.parse(r.created_at) > seenAt() ? " is-new" : "") + '"><span class="nx-note-ic nx-note-' + (r.kind === "request" ? "warn" : "info") + '"></span><div><strong>' + esc(r.title) + "</strong><p>" + esc(r.body || "") + "</p><time>" + esc(fmtWhen(r.created_at)) + "</time></div></article>";
       }).join("") : '<p class="nx-empty">Sin notificaciones por ahora. Cuando alguien solicite un permiso o recibas una respuesta, aparecerá aquí.</p>';
     };
-    var isAdm = account && account.role === "admin";
+    var isAdm = account && account.role === "admin", pendRows = {};
     var pendBox = document.createElement("section"); pendBox.className = "nx-pendreq"; pendBox.hidden = true;
     var histBox = document.createElement("div");
     var loadPending = function () {
       if (!isAdm) return;
       api("list_pending_access_requests").then(function (rows) {
-        rows = rows || [];
+        rows = rows || []; pendRows = {}; rows.forEach(function (r) { pendRows[r.id] = r; });
         if (!rows.length) { pendBox.hidden = true; return; }
         pendBox.hidden = false;
         pendBox.innerHTML = '<h3 class="nx-pend-h">Solicitudes pendientes (' + rows.length + ")</h3>" + rows.map(function (r) {
-          var what = r.kind === "role" ? "cambio de rol a " + esc(r.requested_role || "") : "permiso " + esc(r.action_key || "") + " en " + esc(r.module_key || "");
+          var what = r.kind === "role" ? "cambio de rol a " + esc(r.requested_role || "") : "permiso de " + esc((ACTIONS[r.action_key] || r.action_key || "").toLowerCase()) + " en " + esc(r.module_key || "");
           return '<article class="nx-notifrow is-new"><div><strong>' + esc(r.requester_name || r.requester_email || "Usuario") + "</strong><p>Solicita " + what + (r.note ? ". Nota: " + esc(r.note) : "") + "</p><time>" + esc(fmtWhen(r.created_at)) + '</time><div class="nx-pend-act"><button type="button" class="nx-btn-pri" data-res="1" data-id="' + esc(r.id) + '">Aprobar</button><button type="button" class="nx-btn" data-res="0" data-id="' + esc(r.id) + '">Rechazar</button></div></div></article>';
-        }).join("") + '<p class="nx-pend-note">Al aprobar, el solicitante recibe aviso; luego aplica el cambio en el módulo Permisos.</p>';
+        }).join("") + '<p class="nx-pend-note">Al aprobar un permiso se aplica automáticamente y el solicitante recibe aviso. Los cambios de rol se hacen en el módulo Permisos.</p>';
       }).catch(function () { pendBox.hidden = true; });
     };
     pendBox.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-res]"); if (!b) return; b.disabled = true;
-      api("resolve_access_request", { p_id: b.dataset.id, p_approve: b.dataset.res === "1" }).then(function () { toast("Solicitud " + (b.dataset.res === "1" ? "aprobada" : "rechazada"), "Se notificó al solicitante."); loadPending(); }).catch(function (er) { b.disabled = false; toast("No se pudo resolver", er.message || ""); });
+      var b = e.target.closest("[data-res]"); if (!b) return;
+      var card = b.closest("article"), act = b.closest(".nx-pend-act"), ok = b.dataset.res === "1", req = pendRows[b.dataset.id] || {};
+      var say = function (msg, cls) { act.innerHTML = '<span class="nx-pend-state ' + (cls || "") + '">' + esc(msg) + "</span>"; };
+      act.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); say("Procesando…");
+      var apply = Promise.resolve(false);
+      if (ok && req.kind === "permission" && req.profile_id && window.MIRA_DATA && window.MIRA_DATA.setModulePermission) {
+        apply = window.MIRA_DATA.setModulePermission(req.profile_id, req.module_key, req.action_key, true).then(function () { return true; });
+      }
+      apply.then(function (applied) {
+        return api("resolve_access_request", { p_id: b.dataset.id, p_approve: ok }).then(function () {
+          say(!ok ? "Solicitud rechazada. Se avisó al solicitante." : applied ? "Aprobada y permiso aplicado. Se avisó al solicitante." : "Aprobada. Aplica el cambio de rol en el módulo Permisos.", "ok");
+          toast("Solicitud " + (ok ? "aprobada" : "rechazada"), "Se notificó al solicitante.");
+          setTimeout(loadPending, 2500);
+        });
+      }).catch(function (er) {
+        act.innerHTML = '<span class="nx-pend-state err">No se pudo completar: ' + esc((er && er.message) || "error de conexión") + '</span><button type="button" class="nx-btn" data-retry>Reintentar</button>';
+        act.querySelector("[data-retry]").addEventListener("click", loadPending);
+      });
     });
     body.innerHTML = ""; body.appendChild(pendBox); body.appendChild(histBox);
     body = histBox; body.innerHTML = '<p class="nx-empty">Cargando notificaciones…</p>'; loadPending();
