@@ -127,6 +127,14 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
       setStatus("Verificando autorización…", "success");
       const verifier = await derivePinVerifier(pinInput.value.trim());
       const result = await MIRA_DATA.verifyParticipantAccessPin(verifier);
+      if (result?.status === "invalid") {
+        const left = Number(result.attempts_left);
+        throw new Error(`El PIN es incorrecto.${Number.isFinite(left) ? ` Te quedan ${left} intento${left === 1 ? "" : "s"}.` : ""}`);
+      }
+      if (result?.status === "locked") {
+        const mins = Math.max(1, Math.ceil(Number(result.retry_after_seconds || 900) / 60));
+        throw new Error(`Demasiados intentos. Espera ${mins} minuto${mins === 1 ? "" : "s"} antes de intentar nuevamente.`);
+      }
       if (result?.status !== "ok" || !result?.access_token) {
         throw new Error("No fue posible validar el PIN.");
       }

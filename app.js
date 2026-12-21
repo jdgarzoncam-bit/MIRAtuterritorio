@@ -3168,12 +3168,25 @@ function inicializarSistemaMapa() {
         let ultimaConsulta = [];
         let searchRequest = 0;
         const loadAllInfoMiraPages = async ({cedula="",search=""}={}) => {
-            const pageSize=100,all=[];
-            for(let offset=0;offset<5000;offset+=pageSize){
+            // Primera página sola (la mayoría de búsquedas cabe en ella); si está llena,
+            // las siguientes se piden en lotes paralelos de 4 conservando el orden.
+            const pageSize=100,maxRows=5000,batch=4,all=[];
+            const fetchPage=async offset=>{
                 const page=await window.MIRA_DATA.listInfoMiraDirectory({cedula,search,limit:pageSize,offset});
                 if(!Array.isArray(page)) throw new Error("Neon devolvió una respuesta inválida del directorio InfoMIRA.");
-                all.push(...page);
-                if(page.length<pageSize) return all;
+                return page;
+            };
+            const first=await fetchPage(0);
+            all.push(...first);
+            if(first.length<pageSize) return all;
+            for(let offset=pageSize;offset<maxRows;offset+=pageSize*batch){
+                const offsets=[];
+                for(let k=0;k<batch&&offset+k*pageSize<maxRows;k++) offsets.push(offset+k*pageSize);
+                const pages=await Promise.all(offsets.map(fetchPage));
+                for(const page of pages){
+                    all.push(...page);
+                    if(page.length<pageSize) return all;
+                }
             }
             throw new Error("InfoMIRA superó el límite de seguridad de paginación (5.000 registros).");
         };
