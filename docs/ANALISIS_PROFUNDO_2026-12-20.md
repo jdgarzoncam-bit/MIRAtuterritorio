@@ -73,3 +73,6 @@ Método: pruebas automatizadas con Playwright (datos simulados, Leaflet simulado
 - Notificaciones en móvil: no existía la campana → añadida (historial servidor + punto de aviso).
 - **Hueco funcional:** existía `resolve_access_request` pero ninguna función listaba las solicitudes pendientes para el administrador ni la interfaz las mostraba. Migración `migrations/qa/20261220_admin_list_access_requests.sql` probada en la rama temporal; **pendiente de autorización para producción**. La interfaz ya está lista y se oculta sola si la función no existe.
 - `app.js`: la lista de puestos ya no usa `innerHTML` con datos; el resto de usos con datos dinámicos ya escapa (`escapeActivityHtml`/`escInfo`); el resto son plantillas estáticas.
+- T4 (parcial): el módulo Concejal salió de `app.js` (4.110 → 3.724 líneas) a `concejal.js` (388 líneas, se carga justo después y usa los globales `map`, `poligonosPorNombre`, `escapeActivityHtml`). Probado: 61 pruebas, barrido de escritorio (26 botones, 0 errores) y apertura/historial en móvil.
+- Migración `20261220_admin_list_access_requests.sql` aplicada en producción (autorizada 2026-12-20; EXECUTE solo `authenticated`).
+- Exportación Excel: el código está entrelazado con cuatro módulos distintos; separarlo exige refactor por módulo (no se hizo para no arriesgar funciones que hoy exportan bien).
