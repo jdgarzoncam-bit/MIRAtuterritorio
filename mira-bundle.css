@@ -1383,3 +1383,14 @@ html body.nx-topnav-on #map::after { background: radial-gradient(70% 50% at 20% 
   #concejalWorkspace button,#activitiesPlaceholder button,#mobileOpsExit{min-height:44px;min-width:44px}
   #miraSearchBtn,#miraResetBtn,#reset-barrios-filters,#closeActivitiesPlaceholder{min-width:44px}
 }
+
+/* 2026-12-20 — casillas con área táctil de 44 px y texto mínimo de 12 px en móvil */
+@media (max-width:600px){
+  label:has(>input[type=checkbox]),label:has(>input[type=radio]),.territory-filter-row label{
+    min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer}
+  small,label,.territory-filter-name,.nx-t-meta,.mobile-ops-card small{font-size:max(12px,1em)}
+}
+@media (max-width:600px){
+  small,b,label,strong{font-size:max(12px,var(--nx-fs,12px))!important}
+  #closeActivitiesPlaceholder,#mobileOpsExit,.mobile-ops-ico,#concejalBarrioInput,#activitiesPlaceholder [role=tab],#activitiesPlaceholder .activities-tab,#activitiesPlaceholder input,#activitiesPlaceholder button{min-height:44px!important}
+}

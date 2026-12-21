@@ -2035,7 +2035,7 @@ function inicializarSistemaMapa() {
 
         const fuentes = [
             new URL('./barrios_poligonos_kml_aportado.geojson?v=20261114-territory-svg-recovery-2', document.baseURI).href,
-            'https://raw.githubusercontent.com/jdgarzoncam-bit/MIRAtuterritorio/preview/neon-qa-control-admin/barrios_poligonos_kml_aportado.geojson'
+            new URL('./barrios_poligonos_kml_aportado.geojson', document.baseURI).href
         ];
         const errores = [];
         let data = null;
