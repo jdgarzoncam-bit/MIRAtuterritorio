@@ -1338,7 +1338,10 @@ function inicializarDropdownPuestosCustom() {
         filtrados.forEach(puesto => {
             const item = document.createElement('div');
             item.className = 'puesto-dropdown-item';
-            item.innerHTML = `<strong>📍 Zona ${puesto.zona} · Puesto ${puesto.numero}: ${puesto.nombre}</strong><small>${puesto.direccion}</small>`;
+            const strong = document.createElement('strong'), small = document.createElement('small');
+            strong.textContent = `Zona ${puesto.zona} · Puesto ${puesto.numero}: ${puesto.nombre}`;
+            small.textContent = String(puesto.direccion ?? '');
+            item.append(strong, small);
 
             item.addEventListener('click', function() {
                 inputPuesto.value = puesto.nombre;
@@ -1872,7 +1875,7 @@ function inicializarSistemaMapa() {
                 poligonosPorNombre[nombre] = layer;
                 const construirFichaPopup = () => `
                     <div style="min-width:240px;max-width:310px;font-family:system-ui,sans-serif;color:#172033">
-                      <strong style="display:block;font-size:14px;margin-bottom:9px">🏘️ ${escapeActivityHtml(nombre)}</strong>
+                      <strong style="display:block;font-size:14px;margin-bottom:9px">${escapeActivityHtml(nombre)}</strong>
                       <div style="font-size:12px;line-height:1.65">
                         <div><b>Líder del barrio:</b> <span>${escapeActivityHtml(feature.properties?.lider || feature.properties?.LIDER || 'Por registrar')}</span></div>
                         <div><b>JAC:</b> <span>${escapeActivityHtml(feature.properties?.jac || feature.properties?.JAC || 'Por registrar')}</span></div>
@@ -2709,7 +2712,7 @@ function inicializarSistemaMapa() {
                             <path d="M50 0 C22.4 0 0 22.4 0 50 C0 80 50 120 50 120 C50 120 100 80 100 50 C100 22.4 77.6 0 50 0 Z" fill="url(#pinGradDark_${puesto.id})"/>
                             <circle cx="50" cy="46" r="30" fill="#050817" />
                         </svg>
-                        <span style="position: absolute; top: 11px; font-size: 16px;">🗳️</span>
+                        
                     </div>
                 `,
                 iconSize: [44, 52],

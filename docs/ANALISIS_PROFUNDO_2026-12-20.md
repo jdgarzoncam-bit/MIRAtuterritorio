@@ -67,3 +67,9 @@ Método: pruebas automatizadas con Playwright (datos simulados, Leaflet simulado
 - T9 resuelto (respaldo GeoJSON del propio sitio). T10 resuelto (archivos sin uso eliminados del repositorio).
 - Rama de producción de Neon: la protección no está disponible en el plan gratuito (HTTP 422).
 - T15: dominios de confianza actuales = solo `https://jdgarzoncam-bit.github.io`; falta conocer el dominio adicional desde el que aparece el error.
+
+## Actualización (noche)
+- Botón "Módulos" de la portada móvil: quedaba una capa fija vacía tras cerrar el PIN que bloqueaba los toques → corregido (`mira-quick-modules.js`).
+- Notificaciones en móvil: no existía la campana → añadida (historial servidor + punto de aviso).
+- **Hueco funcional:** existía `resolve_access_request` pero ninguna función listaba las solicitudes pendientes para el administrador ni la interfaz las mostraba. Migración `migrations/qa/20261220_admin_list_access_requests.sql` probada en la rama temporal; **pendiente de autorización para producción**. La interfaz ya está lista y se oculta sola si la función no existe.
+- `app.js`: la lista de puestos ya no usa `innerHTML` con datos; el resto de usos con datos dinámicos ya escapa (`escapeActivityHtml`/`escInfo`); el resto son plantillas estáticas.
