@@ -70,11 +70,22 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
   pinBackdrop.hidden = true;
   document.body.appendChild(pinBackdrop);
   document.body.appendChild(pinGate); // fuera del menú: así se centra y queda por encima del fondo
-  pinBackdrop.addEventListener("click", () => hidePinGate());
+  function dismissPinGate() {
+    // Cerrar el PIN sin autorizar también cierra el menú: si no, queda una capa vacía encima de la portada.
+    hidePinGate();
+    syncAuthorization();
+    if (!authorized) {
+      menu.classList.remove("is-mobile-open");
+      if (isMobileMenu()) menu.classList.add("hidden"); // si no, la capa fija cubre la portada y bloquea los toques
+      panel.classList.add("hidden");
+      updateMobileMenuLabel(false);
+    }
+  }
+  pinBackdrop.addEventListener("click", () => dismissPinGate());
   const pinClose = document.getElementById("miraModulePinClose");
-  if (pinClose) pinClose.addEventListener("click", () => hidePinGate());
+  if (pinClose) pinClose.addEventListener("click", () => dismissPinGate());
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !pinGate.hidden) hidePinGate();
+    if (event.key === "Escape" && !pinGate.hidden) dismissPinGate();
   });
 
   function showPinGate() {
@@ -167,11 +178,14 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
     event.preventDefault();
     event.stopImmediatePropagation();
     const mobile = isMobileMenu();
+    // Menú "abierto" pero vacío (sin PIN visible ni panel): se trata como cerrado y se vuelve a abrir.
+    const emptyOpen = mobile && menu.classList.contains("is-mobile-open") && pinGate.hidden && panel.classList.contains("hidden");
     const opening = mobile
-      ? !menu.classList.contains("is-mobile-open")
+      ? (emptyOpen || !menu.classList.contains("is-mobile-open"))
       : panel.classList.contains("hidden");
     if (!opening) {
       menu.classList.remove("is-mobile-open");
+      if (mobile && document.body.classList.contains("mira-mobile-public-landing")) menu.classList.add("hidden");
       panel.classList.add("hidden");
       hidePinGate();
       updateMobileMenuLabel(false);
@@ -195,7 +209,7 @@ if (!menu || !toggle || !panel || !pinGate || !pinInput || !pinSubmit || !regist
       event.preventDefault();
       authorize();
     }
-    if (event.key === "Escape") hidePinGate();
+    if (event.key === "Escape") dismissPinGate();
   });
 
   registerButton.addEventListener("click", () => {
